@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#17101c" />
 <link rel="icon" href="data:," />
 <title>Puzzle Flo et Sara</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,18 +12,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#dff2fb; --bg2:#fff3e2; --card:#ffffff; --ink:#22304a; --muted:#5b6b85;
-    --coral:#ff6b6b; --coral-dark:#e14b4b; --teal:#12b5a5; --sun:#ffb703;
-    --violet:#7c6bd9; --pink:#ff8fab; --line:#e3ecf5;
-    --shadow:0 10px 30px rgba(34,70,110,.14);
-    --pastel1:#ffe3e3; --pastel2:#d9f4ef; --pastel3:#fff0cf; --pastel4:#e9e4ff;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#101c30; --bg2:#1a2440; --card:#1d2a44; --ink:#f2f6ff; --muted:#a9b8d0;
-      --line:#31435f; --shadow:0 10px 30px rgba(0,0,0,.4);
-      --pastel1:#4a2c38; --pastel2:#173f3c; --pastel3:#4a3a17; --pastel4:#322c57;
-    }
+    --bg:#17101c; --bg2:#201426; --card:#2a1c33; --card2:#342341;
+    --ink:#f7eef5; --muted:#c9aec9; --coral:#ff5c7a; --coral-dark:#c93a58;
+    --teal:#2dd4bf; --sun:#ffc24b; --violet:#a78bfa; --pink:#ff8fab;
+    --line:#4a3560; --shadow:0 14px 36px rgba(0,0,0,.45);
+    --pastel1:#47263a; --pastel2:#173f3c; --pastel3:#4a3a17; --pastel4:#382a52;
+    --pill:rgba(34,21,44,.88);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -30,51 +25,41 @@
     margin:0; color:var(--ink);
     font-family:"Nunito",system-ui,sans-serif; font-size:17px; line-height:1.45;
     background:
-      radial-gradient(circle at 12% 0%, rgba(255,183,3,.28), transparent 34%),
-      radial-gradient(circle at 95% 12%, rgba(255,143,171,.30), transparent 36%),
+      radial-gradient(circle at 12% 0%, rgba(255,92,122,.16), transparent 36%),
+      radial-gradient(circle at 95% 10%, rgba(167,139,250,.18), transparent 38%),
       linear-gradient(180deg,var(--bg),var(--bg2));
     min-height:100vh;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  .wrap{max-width:920px; margin:0 auto; padding:18px 16px 44px}
+  .wrap{max-width:920px; margin:0 auto; padding:14px 16px 44px}
   h1,h2,h3{font-family:"Baloo 2","Nunito",sans-serif; line-height:1.12; margin:0}
   button{font-family:inherit; cursor:pointer; min-height:44px}
   button:focus-visible, a:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
 
-  /* ---------- Hero ---------- */
+  /* ---------- Hero compact ---------- */
   .hero{
-    background:var(--card); border-radius:28px; box-shadow:var(--shadow);
-    overflow:hidden; display:grid; grid-template-columns:1.15fr .85fr;
+    background:var(--card); border:1px solid var(--line); border-radius:24px;
+    box-shadow:var(--shadow); overflow:hidden;
+    display:grid; grid-template-columns:1fr 190px;
   }
-  .hero-text{padding:28px 28px 24px}
-  .hero h1{font-size:clamp(2rem,6vw,3.1rem); font-weight:800}
+  .hero-text{padding:18px 22px 16px}
+  .hero h1{font-size:clamp(1.7rem,5vw,2.4rem); font-weight:800}
   .hero h1 .heart{color:var(--coral)}
-  .route{font-weight:900; color:var(--teal); margin:8px 0 10px; font-size:1.05rem}
-  .hero p{margin:0 0 12px; color:var(--muted); font-weight:700}
-  .how{
-    background:var(--pastel3); border-radius:16px; padding:12px 16px;
-    font-weight:800; font-size:.98rem;
-  }
-  .hero img{width:100%; height:100%; object-fit:cover; object-position:center 16%; display:block; min-height:240px}
-  .hero-cta{margin-top:14px; font-size:1.08rem; padding:13px 24px}
+  .route{font-weight:900; color:var(--teal); margin:4px 0 6px; font-size:1rem}
+  .hero p{margin:0 0 10px; color:var(--muted); font-weight:700; font-size:.98rem}
+  .how{background:var(--pastel4); border-radius:14px; padding:10px 14px; font-weight:800; font-size:.95rem}
+  .hero img{width:100%; height:100%; object-fit:cover; object-position:center 16%; display:block; min-height:170px}
+  .hero-cta{margin-top:12px; font-size:1rem; padding:11px 20px}
   @media (max-width:640px){
-    .hero{grid-template-columns:1fr}
-    .hero img{order:-1; height:185px; min-height:0}
-    .hero-text{padding:18px 20px 20px}
-    .hero-cta{width:100%}
+    .hero{grid-template-columns:1fr 118px}
+    .hero-text{padding:14px 16px}
+    .hero img{min-height:150px}
+    .how{display:none}
+    .hero-cta{padding:10px 14px; font-size:.95rem}
   }
 
   /* ---------- Panels ---------- */
-  .panel{
-    display:block; background:var(--card); border-radius:28px; box-shadow:var(--shadow);
-    padding:26px; margin-top:18px;
-  }
-  @keyframes pop{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-  }
-  .panel h2{font-size:1.9rem; font-weight:800; margin-bottom:4px}
-  .panel .intro{color:var(--muted); font-weight:700; margin:0 0 18px}
+  .panel{display:block; margin-top:14px}
   .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
   .spacer{flex:1}
   .btn{
@@ -83,129 +68,120 @@
     transition:transform .1s ease;
   }
   .btn:active{transform:translateY(3px); box-shadow:0 1px 0 var(--coral-dark)}
-  .btn.alt{background:var(--teal); box-shadow:0 4px 0 #0b8577}
-  .btn.alt:active{box-shadow:0 1px 0 #0b8577}
-  .btn.ghost{background:var(--line); color:var(--ink); box-shadow:none}
-  .seg{display:inline-flex; background:var(--line); border-radius:999px; padding:4px; gap:4px}
+  .btn.alt{background:#0d9488; box-shadow:0 4px 0 #0b6e64}
+  .btn.alt:active{box-shadow:0 1px 0 #0b6e64}
+  .btn.ghost{background:var(--card2); color:var(--ink); box-shadow:none; border:1px solid var(--line)}
+  .seg{display:inline-flex; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:4px; gap:4px}
   .seg button{border:none; background:transparent; border-radius:999px; padding:8px 18px; font-weight:900; color:var(--muted); font-size:.98rem; white-space:nowrap}
   @media (max-width:520px){
-    .panel{padding:20px 16px}
     .seg button{padding:8px 12px; font-size:.9rem}
     .btn{padding:10px 16px}
   }
-  .seg button.on{background:var(--card); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.15)}
-  .stats{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0}
-  .stat{background:var(--line); border-radius:14px; padding:8px 16px; font-weight:900}
-  .stat span{color:var(--coral-dark)}
+  .seg button.on{background:var(--coral); color:#fff}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 12px}
+  .stat{background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:8px 16px; font-weight:900}
+  .stat span{color:var(--pink)}
   .stat .stat-label{color:inherit}
-  @media (prefers-color-scheme: dark){.stat span{color:var(--pink)}}
   .win{
-    display:none; margin-top:18px; background:var(--pastel2); border-radius:18px;
-    padding:16px 20px; font-weight:900; font-size:1.1rem; text-align:center;
+    display:none; position:absolute; z-index:40; left:50%; top:64px; transform:translateX(-50%);
+    width:max-content; max-width:calc(100% - 24px); text-align:center;
+    background:var(--pill); border:1px solid var(--teal); border-radius:999px;
+    padding:10px 22px; font-weight:900; font-size:1.05rem; box-shadow:var(--shadow);
+    pointer-events:none;
   }
   .win.show{display:block}
 
-  /* ---------- Puzzle (vraies pièces) ---------- */
-  .pz-chooser{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px}
-  @media (min-width:760px){.pz-chooser{grid-template-columns:repeat(6,1fr); gap:9px} .pz-chooser button{font-size:.82rem}}
-  @media (min-width:1100px){.pz-chooser{grid-template-columns:repeat(11,1fr)}}
-  .pz-chooser button{
-    border:3px solid transparent; background:var(--line); border-radius:18px; padding:6px;
-    color:var(--ink); font-weight:900; font-size:.95rem; line-height:1.2;
-    display:flex; flex-direction:column; gap:6px; align-items:stretch;
+  /* ---------- Planche plein écran, esprit Tanggle ----------
+     Une seule grande surface sombre : le cadre au centre, les pièces
+     libres éparpillées tout autour sur le même plateau. On glisse le
+     fond pour se déplacer, on zoome à la molette ou au pincement. */
+  #panel-puzzle{width:100vw; margin-left:calc(50% - 50vw)}
+  .pz-viewport{
+    position:relative; overflow:hidden; height:calc(100dvh - 10px); min-height:480px;
+    background:#1e1327; overscroll-behavior:contain;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   }
-  .pz-chooser img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; display:block}
-  .pz-chooser button.on{border-color:var(--coral)}
-  @media (max-width:520px){.pz-chooser{gap:8px} .pz-chooser button{font-size:.78rem; padding:4px}}
-  /* Le puzzle prend toute la largeur de l'écran : cadre géant sur
-     ordinateur (plateau de pièces à droite), pleine largeur sur téléphone. */
-  #panel-puzzle{
-    width:min(1340px,calc(100vw - 14px));
-    margin-left:calc(50% - min(670px,50vw - 7px));
-    padding:22px;
+  .pz-viewport:fullscreen{height:100%; border:none}
+  .pz-stage{
+    position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform;
+    background:
+      radial-gradient(circle, rgba(255,255,255,.055) 1.6px, transparent 1.7px) 0 0/46px 46px,
+      radial-gradient(ellipse at 50% 42%, #2b1a3a 0%, #1e1327 72%);
   }
-  #panel-puzzle .intro{max-width:920px}
-  #panel-puzzle:fullscreen{overflow:auto; background:var(--card); width:auto; margin:0; padding:12px}
-  @media (max-width:640px){#panel-puzzle{padding:16px 8px}}
-  .pz-scroll{margin:8px auto 0; width:100%}
-  .pz-scroll.zoomed{
-    overflow:auto; max-height:max(340px, calc(100dvh - 92px)); border-radius:14px;
-    -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  .pz-board-bg{
+    position:absolute; z-index:0; border-radius:8px; overflow:hidden;
+    background:#170e21; border:2px solid #6b4d86;
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
   }
-  .pz-scroll.zoomed .pz-stage{margin:0}
-  .pz-stage{position:relative; margin:0 auto}
+  .pz-ghost{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.16; transition:opacity .25s ease}
   .pz-canvas{
     position:absolute; left:0; top:0; z-index:5; display:block;
     touch-action:none; cursor:grab; -webkit-touch-callout:none;
     user-select:none; -webkit-user-select:none; outline:none;
   }
   .pz-canvas.dragging{cursor:grabbing}
-  .pz-canvas:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
-  /* Barre de zoom : collée en haut de l'écran pendant qu'on joue,
-     pour agrandir les pièces sans descendre tout en bas de la page. */
-  .pz-zoombar{
-    position:sticky; top:8px; z-index:90;
-    display:flex; align-items:center; gap:10px;
-    max-width:880px; margin:0 auto 12px; padding:8px 12px;
-    background:var(--card); border:3px solid var(--violet); border-radius:999px;
-    box-shadow:var(--shadow); font-weight:900;
+  .pz-canvas:focus-visible{outline:3px solid var(--teal); outline-offset:-3px}
+  .pz-progressline{position:absolute; z-index:30; left:0; right:0; top:0; height:4px; background:rgba(255,255,255,.08); pointer-events:none}
+  .pz-progressline i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--coral)); transition:width .35s ease}
+  .pz-pill{
+    position:absolute; z-index:35; display:flex; align-items:center; gap:2px;
+    background:var(--pill); border:1px solid rgba(255,255,255,.16); border-radius:999px;
+    box-shadow:0 10px 28px rgba(0,0,0,.45); backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px); padding:4px;
   }
-  .pz-zoombar .pz-zoom-label{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
-  .pz-zoombar .pz-zoom-label svg{width:26px; height:26px; flex:none}
-  .pz-zoombar > button{
-    width:48px; height:48px; min-height:48px; flex:none; border-radius:50%;
-    border:none; background:var(--violet); color:#fff;
-    font-size:1.55rem; font-weight:900; line-height:1; padding:0;
-    box-shadow:0 3px 0 #5748b8;
+  .pz-pill button{
+    border:none; background:transparent; color:var(--ink); border-radius:999px;
+    min-height:44px; padding:8px 13px; font-weight:900; font-size:.94rem;
+    display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
   }
-  .pz-zoombar > button:active{transform:translateY(2px); box-shadow:0 1px 0 #5748b8}
-  .pz-zoombar > button:disabled{background:var(--line); color:var(--muted); box-shadow:none; cursor:default}
-  .pz-zoombar input[type="range"]{
-    flex:1; min-width:56px; height:48px; margin:0; cursor:pointer;
-    accent-color:var(--violet);
-  }
-  .pz-zoombar #pz-zoom-text{min-width:52px; text-align:center; font-size:1.08rem; white-space:nowrap}
-  .pz-zoombar .pz-zoom-reset{
-    width:auto; height:48px; border-radius:999px; padding:0 16px; flex:none;
-    background:var(--line); color:var(--ink); font-size:.98rem; box-shadow:none;
-  }
-  @media (max-width:560px){
-    .pz-zoombar{gap:5px; padding:6px 8px}
-    .pz-zoombar .pz-zoom-label{display:none}
-    .pz-zoombar > button{width:44px; height:44px; min-height:44px}
-    .pz-zoombar input[type="range"]{min-width:32px}
-    .pz-zoombar .pz-zoom-reset{height:44px; padding:0 8px; font-size:.85rem}
-    .pz-zoombar #pz-fullscreen{font-size:1.15rem; padding:0 10px}
-    .pz-zoombar .pz-fs-label{display:none}
-    .pz-zoombar #pz-zoom-text{min-width:44px; font-size:1rem}
-  }
-  @media (max-width:380px){
-    .pz-zoombar{gap:3px; padding:5px 6px}
-    .pz-zoombar > button{width:40px; height:40px; min-height:40px; font-size:1.35rem}
-    .pz-zoombar input[type="range"]{min-width:24px; height:40px}
-    .pz-zoombar .pz-zoom-reset{height:40px; padding:0 8px; font-size:.85rem}
-    .pz-zoombar #pz-zoom-text{min-width:40px; font-size:.92rem}
-  }
-  .pz-board-bg{
-    position:absolute; left:0; top:0; border-radius:14px; z-index:0;
-    overflow:hidden; background:var(--line); border:4px solid var(--violet);
-    box-shadow:0 14px 34px rgba(34,70,110,.20);
-  }
-  .pz-ghost{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.22; transition:opacity .25s ease}
-  .pz-tray-bg{
-    position:absolute; border-radius:14px; z-index:0;
-    background:var(--pastel4); border:3px dashed var(--violet);
-  }
-  .pz-tray-label{position:absolute; z-index:1; font-weight:900; color:var(--ink); font-size:1.02rem; text-align:center}
+  .pz-pill button:hover{background:rgba(255,92,122,.20)}
+  .pz-pill button.on{background:var(--coral); color:#fff}
+  .pz-pill button:disabled{opacity:.38; cursor:default}
+  .pz-pill button:disabled:hover{background:transparent}
+  .pz-pill svg{width:19px; height:19px; flex:none}
+  .pz-progress-pill{left:12px; top:12px; padding:9px 16px; font-weight:900; pointer-events:none}
+  .pz-progress-pill #pz-pct{color:var(--pink); font-size:1.12rem}
+  .pz-progress-pill #pz-good{color:var(--muted); font-size:.9rem; margin-left:7px}
+  .pz-toolbar{right:12px; top:12px; flex-wrap:wrap; justify-content:flex-end; max-width:calc(100% - 168px)}
+  .pz-zoom-pill{right:12px; bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .pz-zoom-pill button{padding:8px 12px; font-size:1.15rem}
+  .pz-zoom-pill #pz-zoom-text{min-width:52px; text-align:center; font-weight:900}
+  .pz-zoom-pill .pz-zoom-reset{font-size:.92rem}
   .pz-banner{
-    background:var(--pastel1); border:3px solid var(--coral); border-radius:16px;
-    padding:12px 16px; font-weight:900; font-size:1.05rem; text-align:center; margin:0 0 14px;
+    position:absolute; z-index:34; left:12px;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    max-width:min(430px,calc(100% - 250px)); margin:0; pointer-events:none;
+    background:var(--pill); border:1px solid rgba(255,255,255,.14); border-radius:18px;
+    padding:10px 16px; font-weight:800; font-size:.93rem; color:var(--ink);
+    box-shadow:0 10px 28px rgba(0,0,0,.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   }
-  .pz-sub{font-family:"Baloo 2","Nunito",sans-serif; font-size:1.25rem; font-weight:800; margin:22px 0 10px}
-  /* reprise de la partie sauvegardée sur l'appareil */
+  .pz-preview{
+    position:absolute; right:12px; top:70px; width:min(240px,44vw); aspect-ratio:1; object-fit:cover;
+    border-radius:14px; display:none; z-index:33; box-shadow:var(--shadow);
+    border:2px solid rgba(255,255,255,.75); pointer-events:none;
+  }
+  .pz-preview.show{display:block}
+  .pz-slot-marker{
+    position:absolute; border:4px solid var(--sun); border-radius:10px; z-index:70;
+    pointer-events:none; display:none; animation:pz-pulse .5s ease-in-out infinite alternate;
+  }
+  @keyframes pz-pulse{from{opacity:.45} to{opacity:1}}
+  @media (max-width:760px){
+    .pz-toolbar{max-width:calc(100% - 24px); top:64px}
+    .pz-preview{top:122px}
+    .pz-banner{max-width:calc(100% - 24px); bottom:calc(68px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size:.88rem; padding:8px 13px}
+    .win{top:122px}
+  }
+  @media (max-width:430px){
+    .pz-pill button{padding:8px 9px; font-size:.88rem; gap:5px}
+    .pz-pill svg{width:17px; height:17px}
+    .pz-progress-pill{padding:8px 13px}
+  }
+  .pz-below{max-width:920px; margin:0 auto; padding:18px 16px 4px}
+  .pz-sub{font-family:"Baloo 2","Nunito",sans-serif; font-size:1.3rem; font-weight:800; margin:22px 0 10px}
   .pz-resume{
-    display:none; margin-top:18px; background:var(--pastel3);
-    border:3px solid var(--teal); border-radius:24px; box-shadow:var(--shadow);
+    display:none; margin-top:14px; background:var(--card);
+    border:2px solid var(--teal); border-radius:24px; box-shadow:var(--shadow);
     padding:20px 24px;
   }
   .pz-resume.show{display:block}
@@ -214,9 +190,19 @@
   .pz-resume .btn{font-size:1.05rem; padding:12px 22px}
   @media (max-width:520px){.pz-resume{padding:18px} .pz-resume .btn{flex:1}}
   .pz-save-status{color:var(--muted); font-weight:800; margin:12px 0 0; min-height:1.45em}
-  /* ---------- Puzzle avec sa propre photo ---------- */
+  .pz-chooser{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 16px}
+  @media (min-width:760px){.pz-chooser{grid-template-columns:repeat(6,1fr); gap:9px} .pz-chooser button{font-size:.82rem}}
+  @media (min-width:1100px){.pz-chooser{grid-template-columns:repeat(11,1fr)}}
+  .pz-chooser button{
+    border:3px solid transparent; background:var(--card2); border-radius:18px; padding:6px;
+    color:var(--ink); font-weight:900; font-size:.95rem; line-height:1.2;
+    display:flex; flex-direction:column; gap:6px; align-items:stretch;
+  }
+  .pz-chooser img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; display:block}
+  .pz-chooser button.on{border-color:var(--coral)}
+  @media (max-width:520px){.pz-chooser{gap:8px} .pz-chooser button{font-size:.78rem; padding:4px}}
   .pz-upload{
-    background:var(--pastel2); border:3px dashed var(--teal); border-radius:20px;
+    background:var(--card); border:2px dashed var(--teal); border-radius:20px;
     padding:18px; margin:0 0 16px; transition:background .15s ease, border-color .15s ease;
   }
   .pz-upload.drag{background:var(--pastel3); border-color:var(--sun)}
@@ -243,24 +229,10 @@
   .pz-crop-controls p{margin:0 0 10px}
   .pz-crop .row{gap:8px}
   .pz-crop .btn{padding:8px 16px; font-size:.95rem}
-  .pz-preview{
-    position:absolute; right:10px; top:10px; width:36%; max-width:220px; aspect-ratio:1; object-fit:cover;
-    border-radius:14px; display:none; z-index:80; box-shadow:var(--shadow);
-    border:3px solid #fff; pointer-events:none;
-  }
-  .pz-preview.show{display:block}
-  .pz-board-bg.dark{background:#22304a; border-color:#22304a}
-  .pz-slot-marker{
-    position:absolute; border:4px solid var(--sun); border-radius:10px; z-index:70;
-    pointer-events:none; display:none; animation:pz-pulse .5s ease-in-out infinite alternate;
-  }
-  @keyframes pz-pulse{from{opacity:.45} to{opacity:1}}
-  /* ---------- Progression, astuce, compte à rebours discret ---------- */
-  .progress{height:14px; background:var(--line); border-radius:999px; overflow:hidden; margin:14px 0 20px}
-  .progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--sun)); border-radius:999px; transition:width .35s ease}
-  .tip{text-align:center; color:var(--muted); font-weight:800; margin:14px 0 0}
+  .tip{color:var(--muted); font-weight:800; margin:16px 0 0}
   .countdown{
-    margin-top:18px; background:var(--card); border-radius:24px; box-shadow:var(--shadow);
+    margin-top:18px; background:var(--card); border:1px solid var(--line);
+    border-radius:24px; box-shadow:var(--shadow);
     padding:14px 22px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;
   }
   .countdown .days{
@@ -271,22 +243,22 @@
   .countdown p{margin:2px 0 0; color:var(--muted); font-weight:800}
   .countdown .when{font-weight:900; color:var(--teal)}
 
-  /* ---------- Jouer ensemble en direct (pair-à-pair) ---------- */
+  /* ---------- Salon synchronisé, discret et replié ---------- */
   .live{
     margin-top:14px; background:var(--card); border-radius:22px; box-shadow:var(--shadow);
-    padding:14px 18px; border:2px solid var(--teal);
+    padding:12px 18px; border:1px solid var(--line);
   }
   .live.open{padding:20px 22px}
   .live-body{display:none}
   .live.open .live-body{display:block}
-  .live h2{font-size:1.15rem}
+  .live h2{font-size:1.12rem}
   .live-toggle{margin-left:auto; padding:7px 16px; font-size:.95rem}
   .live-teaser{color:var(--muted); font-weight:750; margin:4px 0 0; font-size:.95rem}
   .live.open .live-teaser{display:none}
   .live-head{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
   .presence{
     display:inline-flex; align-items:center; gap:9px; border-radius:999px;
-    background:var(--line); padding:8px 15px; font-weight:900;
+    background:var(--bg); border:1px solid var(--line); padding:8px 15px; font-weight:900;
   }
   .presence-dot{width:14px; height:14px; border-radius:50%; background:#9aa7ba; flex:none}
   .presence.waiting .presence-dot{background:var(--sun)}
@@ -294,7 +266,7 @@
   .presence.online .presence-dot{background:#2fbf71; box-shadow:0 0 0 5px rgba(47,191,113,.18)}
   .live-intro{color:var(--muted); font-weight:750; margin:8px 0 18px}
   .live-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
-  @media (max-width:700px){.live{padding:20px 16px}.live-grid{grid-template-columns:1fr}}
+  @media (max-width:700px){.live{padding:16px}.live-grid{grid-template-columns:1fr}}
   .live-box{background:var(--pastel4); border-radius:20px; padding:18px}
   .live-box.join{background:var(--pastel2)}
   .live-box h3{font-size:1.3rem; margin-bottom:5px}
@@ -302,7 +274,7 @@
   .live-name{margin:0 0 16px}
   .room-code{
     display:none; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px;
-    background:var(--card); border:3px dashed var(--violet); border-radius:16px; padding:10px 12px;
+    background:var(--bg); border:3px dashed var(--violet); border-radius:16px; padding:10px 12px;
   }
   .room-code.show{display:flex}
   .room-code output{
@@ -311,8 +283,8 @@
   }
   .live-join-row{display:flex; gap:9px; flex-wrap:wrap}
   .live-join-row input,.chat-form input{
-    min-height:48px; border:3px solid var(--line); border-radius:999px;
-    background:var(--card); color:var(--ink); font:inherit; font-weight:900; padding:9px 16px;
+    min-height:48px; border:2px solid var(--line); border-radius:999px;
+    background:var(--bg); color:var(--ink); font:inherit; font-weight:900; padding:9px 16px;
   }
   .live-join-row input{flex:1; min-width:150px; text-transform:uppercase; letter-spacing:.14em; text-align:center}
   .live-status{min-height:1.5em; font-weight:900; margin:14px 0 0}
@@ -326,29 +298,32 @@
   }
   .chat-msg{
     max-width:82%; border-radius:18px; padding:9px 13px; font-weight:800;
-    background:var(--line); justify-self:start; overflow-wrap:anywhere;
+    background:var(--card2); justify-self:start; overflow-wrap:anywhere;
   }
-  .chat-msg.mine{background:var(--teal); color:#fff; justify-self:end}
+  .chat-msg.mine{background:#0d9488; color:#fff; justify-self:end}
   .chat-msg.system{justify-self:center; background:var(--pastel3); color:var(--ink); text-align:center; font-size:.94rem}
   .chat-msg small{display:block; opacity:.78; font-size:.78rem; margin-bottom:1px}
   .chat-form{display:flex; gap:9px; flex-wrap:wrap}
   .chat-form input{flex:1; min-width:180px}
   .remote-cursor{
     position:absolute; z-index:85; display:none; pointer-events:none;
-    transform:translate(-2px,-2px); color:#fff; font-weight:900; font-size:.82rem;
-    filter:drop-shadow(0 2px 3px rgba(20,20,45,.35));
+    transform-origin:0 0; color:#fff; font-weight:900; font-size:.82rem;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
   }
   .remote-cursor.show{display:block}
   .remote-cursor svg{display:block; width:24px; height:24px}
   .remote-cursor span{
-    display:inline-block; margin:-3px 0 0 15px; background:var(--violet);
+    display:inline-block; margin:-3px 0 0 15px; background:#7c6bd9;
     border-radius:999px; padding:2px 9px; white-space:nowrap;
   }
 
   footer{text-align:center; color:var(--muted); font-weight:800; margin-top:30px}
-
   .confetti{position:fixed; top:-40px; z-index:50; pointer-events:none; font-size:26px; animation:fall 2.6s ease-in forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(340deg); opacity:.7}}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .pz-slot-marker{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -358,10 +333,10 @@
     <div class="hero-text">
       <h1>Flo <span class="heart">♥</span> Sara</h1>
       <div class="route">Arras ⇄ Salou · votre puzzle à deux</div>
-      <p>Un vrai puzzle à pièces qui s’emboîtent, de 100 à 3&nbsp;000 pièces, avec 10 belles images au choix ou vos propres photos — à faire ensemble, même de loin.</p>
-      <div class="how">Créez une salle avec un code, voyez quand l’autre est là, discutez et faites le <strong>même puzzle en direct</strong>&nbsp;: chaque pièce attrapée et posée apparaît tout de suite sur l’autre écran&nbsp;!</div>
+      <p>Un vrai puzzle à pièces qui s’emboîtent, de 100 à 3&nbsp;000 pièces, sur un grand plateau plein écran — à faire ensemble, même de loin.</p>
+      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et faites le <strong>même puzzle en direct</strong>&nbsp;: chaque pièce posée apparaît tout de suite sur l’autre écran&nbsp;!</div>
       <div class="row">
-        <button type="button" class="btn hero-cta" id="hero-puzzle">Voir les pièces du puzzle ↓</button>
+        <button type="button" class="btn hero-cta" id="hero-puzzle">Jouer au puzzle ↓</button>
         <button type="button" class="btn alt hero-cta" id="hero-photo">Puzzle avec ma photo</button>
       </div>
     </div>
@@ -439,47 +414,61 @@
   </section>
 
   <!-- ============ PUZZLE ============ -->
-  <section class="panel open" id="panel-puzzle">
-    <h2>Vrais puzzles à pièces</h2>
-    <p class="intro">Comme sur les grands sites de puzzle, de 100 à 3 000 pièces, en plein écran&nbsp;: le cadre est géant, les pièces sont dans le plateau violet à côté (en dessous sur téléphone). Glisse une pièce près de sa place : elle s'y accroche toute seule, avec un petit «&nbsp;clic&nbsp;». Deux pièces voisines qui se touchent au bon endroit s'emboîtent et bougent ensemble, comme un vrai puzzle. Bouton <strong>⛶ Plein écran</strong> pour encore plus grand (tourne ton téléphone&nbsp;!), zoom jusqu'à 800&nbsp;% avec la barre violette, et tu peux transformer ta propre photo en puzzle, juste sous le plateau&nbsp;!</p>
-    <p class="pz-banner" id="pz-banner">Tes pièces sont dans le plateau violet, à côté du cadre (en dessous sur téléphone).<br />Glisse-les sur le cadre : près de leur place, elles s'accrochent toutes seules&nbsp;!</p>
-    <div class="pz-zoombar" role="group" aria-label="Zoom du puzzle : agrandir les pièces">
-      <span class="pz-zoom-label" aria-hidden="true">
-        <svg viewBox="0 0 48 48" fill="none"><circle cx="20" cy="20" r="12" stroke="#7c6bd9" stroke-width="5"/><path d="M29 29L42 42" stroke="#7c6bd9" stroke-width="6" stroke-linecap="round"/><path d="M20 14v12M14 20h12" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/></svg>
-        <span>Zoom</span>
-      </span>
-      <button type="button" id="pz-zoom-out" aria-label="Dézoomer : pièces plus petites">−</button>
-      <input type="range" id="pz-zoom-range" min="0" max="100" step="1" value="0" aria-label="Niveau de zoom du puzzle" />
-      <span id="pz-zoom-text">100%</span>
-      <button type="button" id="pz-zoom-in" aria-label="Zoomer : pièces plus grandes">+</button>
-      <button type="button" class="pz-zoom-reset" id="pz-zoom-reset">Tout voir</button>
-      <button type="button" class="pz-zoom-reset" id="pz-fullscreen" aria-label="Puzzle en plein écran (tourne ton téléphone pour un puzzle géant)">⛶<span class="pz-fs-label"> Plein écran</span></button>
-    </div>
-    <div class="pz-scroll" id="pz-scroll">
+  <section class="panel open" id="panel-puzzle" aria-label="Puzzle">
+    <div class="pz-viewport" id="pz-scroll">
       <div class="pz-stage" id="pz-stage">
-        <div class="pz-board-bg">
+        <div class="pz-board-bg" id="pz-board-bg">
           <img class="pz-ghost" id="pz-ghost" alt="" />
         </div>
-        <div class="pz-tray-label" id="pz-tray-label">Plateau des pièces — glisse-les sur le cadre</div>
-        <div class="pz-tray-bg" id="pz-tray-bg"></div>
-        <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces du plateau violet vers le cadre. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
+        <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
         <div class="pz-slot-marker" id="pz-slot-marker"></div>
-        <img class="pz-preview" id="pz-preview" alt="Modèle complet du puzzle" />
         <div class="remote-cursor" id="live-remote-cursor" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="#7c6bd9" stroke="#fff" stroke-width="1.6"/></svg>
           <span id="live-remote-cursor-name">Sara</span>
         </div>
       </div>
+      <div class="pz-progressline" aria-hidden="true"><i id="pz-bar"></i></div>
+      <div class="pz-pill pz-progress-pill" aria-live="polite">
+        <span id="pz-pct">0%</span><span id="pz-good">0/100 pièces</span>
+      </div>
+      <div class="pz-pill pz-toolbar" role="group" aria-label="Outils du puzzle">
+        <button type="button" id="pz-model" aria-label="Voir ou cacher l’image modèle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
+          <span id="pz-model-label">Aperçu</span>
+        </button>
+        <button type="button" id="pz-edges" aria-label="Mettre en avant les pièces de bord">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>
+          <span id="pz-edges-label">Bords d’abord</span>
+        </button>
+        <button type="button" id="pz-tidy" aria-label="Ranger les pièces libres autour du cadre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Ranger</span>
+        </button>
+        <button type="button" id="pz-shuffle" aria-label="Mélanger les pièces libres autour du cadre">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l10 12h4"/><path d="m19 15 3 3-3 3"/><path d="M4 18h4l2.5-3"/><path d="M13.5 9 18 6h4"/><path d="m19 3 3 3-3 3"/></svg>
+          <span>Mélanger</span>
+        </button>
+        <button type="button" id="pz-fullscreen" aria-label="Puzzle en plein écran">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg>
+          <span class="pz-fs-label">Plein écran</span>
+        </button>
+      </div>
+      <img class="pz-preview" id="pz-preview" alt="Modèle complet du puzzle" />
+      <div class="win" id="pz-win" aria-live="polite"></div>
+      <p class="pz-banner" id="pz-banner">Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.</p>
+      <div class="pz-pill pz-zoom-pill" role="group" aria-label="Zoom du plateau">
+        <button type="button" id="pz-zoom-out" aria-label="Dézoomer">−</button>
+        <span id="pz-zoom-text">100%</span>
+        <button type="button" id="pz-zoom-in" aria-label="Zoomer">+</button>
+        <button type="button" class="pz-zoom-reset" id="pz-zoom-reset" aria-label="Voir tout le plateau">Tout voir</button>
+      </div>
     </div>
+    <div class="pz-below">
     <div class="stats">
-      <div class="stat">Pièces placées : <span id="pz-good">0/100</span></div>
-      <div class="stat">Avancé : <span id="pz-pct">0%</span></div>
       <div class="stat">Temps : <span id="pz-time">0:00</span></div>
       <div class="stat">Essais : <span id="pz-moves">0</span></div>
       <div class="stat">Meilleur temps : <span id="score-puzzle">—</span> <small id="score-puzzle-detail"></small></div>
     </div>
-    <div class="progress"><i id="pz-bar"></i></div>
-    <div class="win" id="pz-win" aria-live="polite"></div>
     <p class="pz-save-status" id="pz-save-status" aria-live="polite"></p>
     <div class="row" style="margin-top:8px">
       <button type="button" class="btn ghost" id="pz-erase-save">Effacer la sauvegarde et recommencer</button>
@@ -541,20 +530,16 @@
         <button type="button" data-cols="60" data-rows="50">3 000 pièces</button>
       </div>
       <div class="spacer"></div>
-      <button type="button" class="btn alt" id="pz-shuffle">Nouveau mélange</button>
       <button type="button" class="btn ghost" id="daily-puzzle">Puzzle du jour</button>
       <span id="daily-puzzle-name" style="font-weight:800; color:var(--muted)"></span>
     </div>
     <div class="row" style="margin-top:10px">
-      <button type="button" class="btn ghost" id="pz-model">Aperçu</button>
       <button type="button" class="btn ghost" id="pz-ghost-btn">Sans aide</button>
       <button type="button" class="btn ghost" id="pz-hint">Indice</button>
-      <button type="button" class="btn ghost" id="pz-edges">Bords d'abord</button>
-      <button type="button" class="btn ghost" id="pz-tidy">Ranger le plateau</button>
-      <button type="button" class="btn ghost" id="pz-bg">Fond sombre</button>
       <button type="button" class="btn ghost" id="pz-sound">Son : oui</button>
     </div>
-    <p class="tip">Astuce comme sur les grands sites de puzzle : assemble d'abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu'à leur place. Dans une salle en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur violet. Pour mieux voir les pièces, touche «&nbsp;⛶ Plein écran&nbsp;», zoome jusqu'à 800&nbsp;% avec la barre violette, pince avec deux doigts, ou Ctrl + molette sur ordinateur. Quand c'est zoomé, glisse une zone vide pour te déplacer, et si tu tiens une pièce près du bord de l'écran, la vue défile toute seule pour la porter jusqu'au cadre. «&nbsp;Tout voir&nbsp;» remet le puzzle entier à l'écran.</p>
+    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur violet.</p>
+    </div>
   </section>
 
   <section class="countdown" aria-label="Compte à rebours avant de vous voir">
@@ -664,8 +649,7 @@ function pzClick(big){
 
 /* ---------- retour au puzzle (seul jeu de la page) ---------- */
 function openGame(){
-  if(typeof pzPieces!=="undefined"&&pzPieces.length) pzLayout();
-  $("pz-banner").scrollIntoView({behavior:"smooth", block:"start"});
+  $("pz-scroll").scrollIntoView({behavior:"smooth", block:"start"});
 }
 $("hero-puzzle").addEventListener("click",openGame);
 
@@ -744,6 +728,7 @@ function livePositionRemoteCursor(){
   }
   el.style.left=(liveRemoteCursorPos.x*pzM.B)+"px";
   el.style.top=(liveRemoteCursorPos.y*pzM.B)+"px";
+  el.style.transform="translate(-2px,-2px) scale("+(1/Math.max(pzZoom,0.05))+")";
   $("live-remote-cursor-name").textContent=liveRemoteName||liveOtherName();
   el.classList.add("show");
 }
@@ -771,7 +756,7 @@ function liveCleanupPeer(){
   if(liveConn){ try{ liveConn.close(); }catch(err){} liveConn=null; }
   if(livePeer){ try{ livePeer.destroy(); }catch(err){} livePeer=null; }
   liveRole=""; liveCode=""; liveRemoteName=""; liveAwaitingSnapshot=false;
-  $("pz-banner").innerHTML="Tes pièces sont dans le plateau violet, à côté du cadre (en dessous sur téléphone).<br />Glisse-les sur le cadre : près de leur place, elles s'accrochent toutes seules&nbsp;!";
+  $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
   $("live-room-code").classList.remove("show");
   $("live-code").textContent="";
   $("live-disconnect").hidden=true;
@@ -918,8 +903,8 @@ function liveApplyPiece(data){
   }
   var oldBox=pzM?pzExpand(pzBox(piece),8):null;
   piece.mode=data.mode;
-  if(typeof data.fx==="number") piece.fx=Math.max(0,Math.min(2.5,data.fx));
-  if(typeof data.fy==="number") piece.fy=Math.max(0,Math.min(4,data.fy));
+  if(typeof data.fx==="number") piece.fx=Math.max(-0.2,Math.min(2.6,data.fx));
+  if(typeof data.fy==="number") piece.fy=Math.max(-0.2,Math.min(2.6,data.fy));
   if(data.slot>=0&&data.slot<pzPieces.length) piece.slot=Math.floor(data.slot);
   if(data.z>0){ piece.z=data.z; if(piece.z>pzZ) pzZ=piece.z; }
   piece.remoteDragging=data.type==="drag";
@@ -1044,7 +1029,7 @@ function liveSetupConnection(conn){
     liveRemoteDragIndex=-1;
     liveHideRemoteCursor();
     liveStopHeartbeat();
-    $("pz-banner").innerHTML="Tes pièces sont dans le plateau violet, à côté du cadre (en dessous sur téléphone).<br />Glisse-les sur le cadre : près de leur place, elles s'accrochent toutes seules&nbsp;!";
+    $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
     $("live-go-puzzle").hidden=true;
     if(liveRole==="host"){
       liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
@@ -1271,7 +1256,8 @@ var pzSeconds=0, pzTimer=null, pzGhost=true, pzZ=100, pzM=null, pzDone=false;
 var pzStage=$("pz-stage"), pzScroll=$("pz-scroll"), pzCanvas=$("pz-canvas");
 var pzCtx=pzCanvas.getContext("2d");
 var pzStatic=document.createElement("canvas"), pzStaticCtx=pzStatic.getContext("2d");
-var pzScaleF=1, pzZoom=1, pzDrag=null, pzPan=null;
+var pzScaleF=1, pzZoom=0.5, pzZoomBase=0.5, pzDrag=null, pzPan=null;
+var pzCam={tx:0,ty:0}, pzCamTouched=false, pzSharpenTimer=null;
 var pzPointers={}, pzPinch=null, pzAutoScrollId=null;
 var pzHintPiece=null, pzKeyPiece=null, pzEdgesOnly=false;
 var pzImage=null, pzImageSrc="";
@@ -1300,7 +1286,8 @@ function pzReadSavedGame(){
   var s=storageGet(PZ_SAVE_KEY);
   if(!s) return null;
   function bad(){ storageRemove(PZ_SAVE_KEY); return null; }
-  if(s.v!==1||!pzValidPuzzleSize(s.cols,s.rows)) return bad();
+  if((s.v!==1&&s.v!==2)||!pzValidPuzzleSize(s.cols,s.rows)) return bad();
+  s.legacy=(s.v===1);
   var total=s.cols*s.rows;
   if(s.total!==total) return bad();
   if(!(s.moves>=0)||!(s.seconds>=0)||!(s.placed>=0)||s.placed>total) return bad();
@@ -1374,7 +1361,7 @@ function pzSaveGame(){
   var entry=PUZZLES[pzImg], total=pzCols*pzRows, save;
   if(entry.custom){
     /* pas d'image gardée : juste de quoi prévenir au retour */
-    save={v:1,kind:"custom",cols:pzCols,rows:pzRows,total:total,
+    save={v:2,kind:"custom",cols:pzCols,rows:pzRows,total:total,
           placed:pzPlaced,moves:pzMoves,seconds:pzSeconds,savedAt:Date.now()};
   }else{
     var modes="",edges="",slots=[],loose={};
@@ -1385,7 +1372,7 @@ function pzSaveGame(){
       if(piece.mode==="loose")
         loose[i]=[Math.round(piece.fx*100000)/100000,Math.round(piece.fy*100000)/100000,piece.z];
     });
-    save={v:1,kind:"builtin",imageId:entry.id,cols:pzCols,rows:pzRows,total:total,
+    save={v:2,kind:"builtin",imageId:entry.id,cols:pzCols,rows:pzRows,total:total,
           placed:pzPlaced,moves:pzMoves,seconds:pzSeconds,z:pzZ,savedAt:Date.now(),
           modes:modes,edges:edges,slots:slots,loose:loose};
   }
@@ -1465,7 +1452,7 @@ $("pz-erase-save").addEventListener("click",function(){
   pzClearSavedGame();
   pzStartNewGame(Math.random);
   pzSaveStatus("Sauvegarde effacée et puzzle recommencé. La nouvelle partie sera sauvegardée automatiquement dès ton premier essai.");
-  $("pz-banner").scrollIntoView({behavior:"smooth",block:"start"});
+  $("pz-scroll").scrollIntoView({behavior:"smooth",block:"start"});
 });
 /* fermer ou quitter la page : on garde le temps et les positions à jour */
 document.addEventListener("visibilitychange",function(){
@@ -1485,7 +1472,7 @@ function pzInitSavedGame(){
 /* Toutes les pièces sont dessinées sur UN seul canvas (avec une copie
    statique en cache pendant qu'on glisse une pièce) : en 1 000, 2 000
    ou 3 000 pièces, un élément par pièce planterait l'affichage,
-   comme le plateau violet vide vu en 100 pièces. */
+   comme un plateau vide vu en 100 pièces. */
 function pzEnsureImage(src){
   if(pzImageSrc!==src){
     pzImageSrc=src;
@@ -1496,58 +1483,59 @@ function pzEnsureImage(src){
   }
   return (pzImage&&pzImage.complete&&pzImage.naturalWidth)?pzImage:null;
 }
+/* Le plateau est un monde fixe : le cadre (1000 unités) au centre,
+   et les pièces libres éparpillées tout autour, sur la même surface.
+   La caméra (déplacement + zoom) ne fait que regarder ce monde,
+   comme sur les grands sites de puzzle. */
 function pzMetrics(){
-  var avail=pzScroll.clientWidth||320;
-  var wide=avail>=860;
-  var gap=Math.round(18*Math.min(pzZoom,1.6));
-  /* Sur ordinateur, le cadre prend presque tout l'écran et le plateau
-     des pièces vit à sa droite, sans écraser l'image. Sur téléphone,
-     le cadre fait toute la largeur et le plateau passe en dessous,
-     avec des pièces plus grandes que dans le cadre pour les attraper
-     facilement au doigt. */
-  var trayW0=wide?Math.max(300,Math.min(460,avail*0.34)):avail;
-  var B0=wide?Math.min(920,avail-trayW0-gap):avail;
-  if(wide) trayW0=avail-B0-gap;
-  var B=Math.round(B0*pzZoom);
-  var trayW=Math.round(trayW0*pzZoom);
-  var pw=B/pzCols, ph=B/pzRows, tabX=pw*0.27, tabY=ph*0.27;
-  var total=Math.max(1,pzPieces.length||pzCols*pzRows);
-  /* Taille des pièces dans le plateau : grandes et lisibles en
-     100 pièces, plus petites en 3 000 pour que le plateau reste
-     parcourable (le zoom sert alors à les agrandir). */
-  var trayTargetH=wide?B*0.92:B*1.9;
-  var ideal=Math.sqrt(trayW*trayTargetH/total);
-  var trayScale=ideal/(Math.sqrt(pw*ph)*1.14);
-  trayScale=Math.max(0.6,Math.min(trayScale,78/Math.max(pw,ph),2.4));
-  var slotW=pw*trayScale*1.14+3, slotH=ph*trayScale*1.14+3;
-  var perRow=Math.max(1,Math.floor((trayW-8)/slotW));
-  var trayRows=Math.ceil(total/perRow);
-  var labelH=Math.round(38*Math.min(pzZoom,1.4));
-  var trayX=wide?B+gap:0;
-  var trayTop=wide?labelH:B+labelH;
-  var trayH=trayRows*slotH+16;
-  return {B:B,B0:B0,pw:pw,ph:ph,tabX:tabX,tabY:tabY,trayScale:trayScale,
-          slotW:slotW,slotH:slotH,perRow:perRow,trayTop:trayTop,trayH:trayH,
-          trayX:trayX,trayW:trayW,wide:wide,labelH:labelH,
-          stageW:wide?B+gap+trayW:B,
-          stageH:wide?Math.max(B,trayTop+trayH):trayTop+trayH};
+  var B=1000, pw=B/pzCols, ph=B/pzRows, tabX=pw*0.27, tabY=ph*0.27;
+  var total=pzCols*pzRows;
+  var cellW=pw*1.24+4, cellH=ph*1.24+4;
+  var mx=Math.max(2,Math.round(pzCols*0.18)), my=Math.max(2,Math.round(pzRows*0.18));
+  function cellsFor(mx,my){
+    var ox=mx*cellW, oy=my*cellH, cells=[], gx, gy;
+    for(gy=0;gy<pzRows+2*my;gy++) for(gx=0;gx<pzCols+2*mx;gx++){
+      var cx=(gx+0.5)*cellW, cy=(gy+0.5)*cellH;
+      if(cx>ox-cellW*0.16&&cx<ox+B+cellW*0.16&&cy>oy-cellH*0.16&&cy<oy+B+cellH*0.16) continue;
+      cells.push({x:cx,y:cy});
+    }
+    return cells;
+  }
+  var cells=cellsFor(mx,my), guard=0;
+  while(cells.length<total&&guard++<80){
+    if(mx/pzCols<my/pzRows) mx++; else my++;
+    cells=cellsFor(mx,my);
+  }
+  /* positions d'éparpillement réparties sur tout le tour du cadre,
+     avec un léger décalage propre à chaque emplacement */
+  var scatter=[];
+  for(var i=0;i<total;i++){
+    var cell=cells[Math.floor(i*cells.length/total)]||{x:mx*cellW,y:my*cellH};
+    var h=((i+1)*2654435761)>>>0;
+    scatter.push({
+      x:cell.x+(((h%100)/100)-0.5)*cellW*0.34,
+      y:cell.y+((((h>>8)%100)/100)-0.5)*cellH*0.34
+    });
+  }
+  return {B:B,pw:pw,ph:ph,tabX:tabX,tabY:tabY,
+          ox:mx*cellW,oy:my*cellH,cellW:cellW,cellH:cellH,scatter:scatter,
+          stageW:(pzCols+2*mx)*cellW, stageH:(pzRows+2*my)*cellH};
 }
 function pzCenter(piece){
   var m=pzM;
-  if(piece.mode==="placed") return {x:(piece.c+0.5)*m.pw, y:(piece.r+0.5)*m.ph, scale:1};
+  if(piece.mode==="placed") return {x:m.ox+(piece.c+0.5)*m.pw, y:m.oy+(piece.r+0.5)*m.ph, scale:1};
   if(piece.mode==="loose") return {x:piece.fx*m.B, y:piece.fy*m.B, scale:1};
-  var col=piece.slot%m.perRow, row=Math.floor(piece.slot/m.perRow);
-  var usedW=m.perRow*m.slotW, x0=m.trayX+(m.trayW-usedW)/2;
-  return {x:x0+col*m.slotW+m.slotW/2, y:m.trayTop+8+row*m.slotH+m.slotH/2, scale:m.trayScale};
+  var pos=m.scatter[piece.slot%m.scatter.length]||{x:m.ox+m.B/2,y:m.oy+m.B/2};
+  return {x:pos.x, y:pos.y, scale:1};
 }
 /* La pièce tenue garde exactement la taille de sa place dans le cadre
    (on voit le tenon entrer dans la mortaise) ; seules les toutes
    petites pièces grossissent un peu sous le doigt, et elles reviennent
    à leur vraie taille dès qu'elles approchent de leur place. */
-function pzDragScale(){ return pzM.pw>=30?1:Math.min(1.55,30/pzM.pw); }
+function pzDragScale(){ return Math.max(1,Math.min(1.9,46/(pzM.pw*pzZoom))); }
 function pzInTray(x,y){
   var m=pzM;
-  return x>=m.trayX-6&&x<=m.trayX+m.trayW+6&&y>=m.trayTop-14;
+  return x<m.ox||x>m.ox+m.B||y<m.oy||y>m.oy+m.B;
 }
 function pzBox(piece){
   var m=pzM, ctr=pzCenter(piece), s=piece.dragging?pzDragScale():ctr.scale;
@@ -1624,9 +1612,9 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
      pour garder l'affichage fluide. */
   if(piece.dragging||piece.remoteDragging||(piece.mode!=="placed"&&pzPieces.length<=1000)){
     ctx.save();
-    ctx.shadowColor=piece.dragging?"rgba(20,20,45,.38)":"rgba(20,20,45,.22)";
-    ctx.shadowBlur=piece.dragging?14:6;
-    ctx.shadowOffsetY=piece.dragging?9:3;
+    ctx.shadowColor=piece.dragging?"rgba(0,0,0,.5)":"rgba(0,0,0,.34)";
+    ctx.shadowBlur=piece.dragging?24:10;
+    ctx.shadowOffsetY=piece.dragging?15:5;
     ctx.fillStyle="#fff"; ctx.fill();
     ctx.restore();
   }
@@ -1644,7 +1632,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
       (m.pw+2*m.tabX)/m.B*S, (m.ph+2*m.tabY)/m.B*S,
       dx-0.6,dy-0.6,dw+1.2,dh+1.2);
   }else{
-    ctx.fillStyle="#e9e4ff"; ctx.fillRect(dx,dy,dw,dh);
+    ctx.fillStyle="#382a52"; ctx.fillRect(dx,dy,dw,dh);
   }
   ctx.restore();
   ctx.save();
@@ -1661,7 +1649,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
      d'un bloc. Pièce libre : contour net et léger reflet sur le
      dessus, on voit bien sa forme et son relief. */
   ctx.strokeStyle=piece.remoteDragging?"#7c6bd9":(hot?"#ffb703":
-    (piece.mode==="placed"?"rgba(20,20,45,.055)":"rgba(20,20,45,.60)"));
+    (piece.mode==="placed"?"rgba(10,5,20,.10)":"rgba(15,8,28,.65)"));
   ctx.lineWidth=hot?3.5:(piece.mode==="placed"?1:Math.max(1.2,Math.min(2.4,m.pw*s*0.05)));
   ctx.stroke();
   if(piece.mode!=="placed"&&pzPieces.length<=1000){
@@ -1674,10 +1662,10 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
 function pzDrawGrid(ctx){
   var m=pzM, i;
   ctx.save();
-  ctx.strokeStyle="rgba(34,48,74,.09)"; ctx.lineWidth=1;
+  ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.lineWidth=1;
   ctx.beginPath();
-  for(i=1;i<pzCols;i++){ ctx.moveTo(i*m.pw,0); ctx.lineTo(i*m.pw,m.B); }
-  for(i=1;i<pzRows;i++){ ctx.moveTo(0,i*m.ph); ctx.lineTo(m.B,i*m.ph); }
+  for(i=1;i<pzCols;i++){ ctx.moveTo(m.ox+i*m.pw,m.oy); ctx.lineTo(m.ox+i*m.pw,m.oy+m.B); }
+  for(i=1;i<pzRows;i++){ ctx.moveTo(m.ox,m.oy+i*m.ph); ctx.lineTo(m.ox+m.B,m.oy+i*m.ph); }
   ctx.stroke();
   ctx.restore();
 }
@@ -1771,49 +1759,100 @@ function pzDraw(){
     }
   }
 }
+function pzCanvasScale(){
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  var cap=Math.sqrt(12000000/(pzM.stageW*pzM.stageH));
+  return Math.max(0.45,Math.min(pzZoom*dpr,cap,2.2));
+}
 function pzLayout(){
   pzM=pzMetrics();
-  pzScroll.classList.toggle("zoomed",pzZoom>1);
   pzStage.style.width=pzM.stageW+"px";
   pzStage.style.height=pzM.stageH+"px";
-  var boardBg=document.querySelector(".pz-board-bg");
+  var boardBg=$("pz-board-bg");
+  boardBg.style.left=pzM.ox+"px";
+  boardBg.style.top=pzM.oy+"px";
   boardBg.style.width=pzM.B+"px";
   boardBg.style.height=pzM.B+"px";
-  var tray=$("pz-tray-bg");
-  tray.style.left=pzM.trayX+"px";
-  tray.style.top=pzM.trayTop+"px";
-  tray.style.width=pzM.trayW+"px";
-  tray.style.height=pzM.trayH+"px";
-  var label=$("pz-tray-label");
-  label.style.left=pzM.trayX+"px";
-  label.style.width=pzM.trayW+"px";
-  label.style.top=(pzM.wide?4:pzM.B+6)+"px";
-  var preview=$("pz-preview");
-  var previewW=Math.min(220,pzM.B*0.36);
-  preview.style.width=previewW+"px";
-  preview.style.left=(pzM.B-previewW-10)+"px";
-  preview.style.right="auto";
   pzCanvas.style.width=pzM.stageW+"px";
   pzCanvas.style.height=pzM.stageH+"px";
-  var dpr=Math.min(2,window.devicePixelRatio||1);
-  pzScaleF=Math.min(dpr,Math.sqrt(18000000/(pzM.stageW*pzM.stageH)));
-  if(pzScaleF<0.5) pzScaleF=0.5;
+  pzScaleF=pzCanvasScale();
   pzCanvas.width=Math.round(pzM.stageW*pzScaleF);
   pzCanvas.height=Math.round(pzM.stageH*pzScaleF);
   pzStatic.width=pzCanvas.width;
   pzStatic.height=pzCanvas.height;
   pzRenderStatic();
+  pzApplyCam();
   livePositionRemoteCursor();
 }
+/* Caméra : on déplace et on zoome la vue sur le plateau, sans jamais
+   bouger les pièces. Le point regardé reste sous les doigts. */
+function pzClampCam(){
+  if(!pzM) return;
+  var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480, margin=90;
+  var w=pzM.stageW*pzZoom, h=pzM.stageH*pzZoom;
+  pzCam.tx=w<=vw?(vw-w)/2:Math.max(vw-w-margin,Math.min(margin,pzCam.tx));
+  pzCam.ty=h<=vh?(vh-h)/2:Math.max(vh-h-margin,Math.min(margin,pzCam.ty));
+}
+function pzApplyCam(){
+  pzClampCam();
+  pzStage.style.transform="translate("+pzCam.tx+"px,"+pzCam.ty+"px) scale("+pzZoom+")";
+  pzZoomUI();
+  if(liveRemoteCursorPos) livePositionRemoteCursor();
+}
+function pzFitK(factorW,factorH){
+  var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
+  return Math.min(vw/(pzM.B*factorW),vh/(pzM.B*factorH));
+}
+function pzCenterOn(k,cx,cy){
+  pzZoom=k;
+  pzCam.tx=(pzScroll.clientWidth||320)/2-cx*k;
+  pzCam.ty=(pzScroll.clientHeight||480)/2-cy*k;
+  pzApplyCam();
+  pzSharpenSoon();
+}
+/* Vue de départ : le cadre en grand, les pièces visibles tout autour */
+function pzFitBoard(){
+  if(!pzM) return;
+  pzZoomBase=pzFitK(1.12,1.16);
+  pzCamTouched=false;
+  pzCenterOn(pzZoomBase,pzM.ox+pzM.B/2,pzM.oy+pzM.B/2);
+}
+function pzFitWorld(){
+  if(!pzM) return;
+  var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
+  var k=Math.min(vw/pzM.stageW,vh/pzM.stageH)*0.985;
+  pzCamTouched=true;
+  pzCenterOn(k,pzM.stageW/2,pzM.stageH/2);
+}
+function pzZoomMin(){
+  if(!pzM) return 0.05;
+  var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
+  return Math.min(vw/pzM.stageW,vh/pzM.stageH)*0.9;
+}
+function pzZoomMax(){
+  if(!pzM) return 4;
+  return Math.max(pzZoomBase*1.6,Math.min(150/pzM.pw,pzZoomBase*8));
+}
+/* Après un zoom, on redessine le plateau à la netteté de l'écran */
+function pzSharpenSoon(){
+  clearTimeout(pzSharpenTimer);
+  pzSharpenTimer=setTimeout(function(){
+    if(!pzM||!pzPieces.length) return;
+    var target=pzCanvasScale();
+    if(Math.abs(target-pzScaleF)/pzScaleF<0.08) return;
+    pzScaleF=target;
+    pzCanvas.width=Math.round(pzM.stageW*pzScaleF);
+    pzCanvas.height=Math.round(pzM.stageH*pzScaleF);
+    pzStatic.width=pzCanvas.width;
+    pzStatic.height=pzCanvas.height;
+    pzRenderStatic();
+  },170);
+}
 function pzStats(){
-  $("pz-good").textContent=pzPlaced+"/"+pzPieces.length;
+  $("pz-good").textContent=pzPlaced+"/"+pzPieces.length+" pièces";
   $("pz-pct").textContent=(pzPieces.length?Math.round(pzPlaced/pzPieces.length*100):0)+"%";
   $("pz-moves").textContent=pzMoves;
   $("pz-bar").style.width=(pzPieces.length?pzPlaced/pzPieces.length*100:0)+"%";
-  var left=pzPieces.length-pzPlaced;
-  $("pz-tray-label").textContent=left
-    ? "Plateau des pièces — "+left+" restante"+(left>1?"s":"")
-    : "Plateau vide : puzzle terminé !";
 }
 function pzTimeFmt(s){ return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
 function pzStartTimer(){
@@ -1825,19 +1864,21 @@ function pzStartTimer(){
   },1000);
 }
 function pzEdgesLabel(){
-  $("pz-edges").textContent=pzEdgesOnly?"Toutes les pièces":"Bords d'abord";
+  $("pz-edges-label").textContent=pzEdgesOnly?"Toutes les pièces":"Bords d’abord";
+  $("pz-edges").classList.toggle("on",pzEdgesOnly);
 }
 function pzBuild(rand,restore){
+  pzM=pzMetrics();
   var src=PUZZLES[pzImg].src;
   $("pz-ghost").src=src; $("pz-preview").src=src;
   document.querySelectorAll("#pz-chooser button[data-pz]").forEach(function(b){
     b.classList.toggle("on",parseInt(b.getAttribute("data-pz"),10)===pzImg);
   });
-  $("pz-banner").innerHTML=PUZZLES[pzImg].custom
-    ? "Ta photo est en puzzle ! Tes pièces sont dans le plateau violet, à côté du cadre (en dessous sur téléphone).<br />Glisse-les sur le cadre : près de leur place, elles s'accrochent toutes seules !"
-    : "Tes pièces sont dans le plateau violet, à côté du cadre (en dessous sur téléphone).<br />Glisse-les sur le cadre : près de leur place, elles s'accrochent toutes seules&nbsp;!";
+  $("pz-banner").textContent=PUZZLES[pzImg].custom
+    ? "Ta photo est en puzzle ! Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer."
+    : "Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
   pzUpdateCropRow();
-  $("pz-preview").classList.remove("show"); $("pz-model").textContent="Aperçu";
+  $("pz-preview").classList.remove("show"); $("pz-model-label").textContent="Aperçu"; $("pz-model").classList.remove("on");
   $("pz-win").className="win"; $("pz-win").textContent="";
   $("pz-slot-marker").style.display="none";
   pzPlaced=restore?restore.placed:0;
@@ -1859,8 +1900,8 @@ function pzBuild(rand,restore){
         mode:modeChar==="p"?"placed":(modeChar==="l"?"loose":"tray"),
         slot:restore.slots[rIdx],
         z:loosePos&&loosePos[2]>0?loosePos[2]:10+restore.slots[rIdx],
-        fx:loosePos?Math.max(0,Math.min(2.5,loosePos[0]||0)):0,
-        fy:loosePos?Math.max(0,Math.min(3,loosePos[1]||0)):0,
+        fx:loosePos?Math.max(-0.2,Math.min(2.6,(loosePos[0]||0)+(restore.legacy?pzM.ox/pzM.B:0))):0,
+        fy:loosePos?Math.max(-0.2,Math.min(2.6,(loosePos[1]||0)+(restore.legacy?pzM.oy/pzM.B:0))):0,
         dragging:false,
         edge:(r===0||c===0||r===pzRows-1||c===pzCols-1),
         e:{
@@ -1896,10 +1937,10 @@ function pzBuild(rand,restore){
   pzEnsureImage(src);
   pzEdgesLabel();
   pzLayout(); pzStats();
-  /* repositionne une fois la mise en page stabilisée, au cas où la
-     largeur du plateau n'était pas encore la bonne au premier calcul */
+  pzFitBoard();
+  /* la hauteur du plateau peut encore bouger au premier affichage */
   if(window.requestAnimationFrame) requestAnimationFrame(function(){
-    if(pzPieces.length&&pzM&&pzZoom===1&&Math.abs(pzM.stageW-(pzScroll.clientWidth||0))>2) pzLayout();
+    if(pzPieces.length&&!pzCamTouched) pzFitBoard();
   });
 }
 function pzNewGame(rand){ pzPieces=[]; pzBuild(rand); }
@@ -1915,11 +1956,11 @@ function pzStartNewGame(rand){
   liveBroadcastSnapshot("new-game");
 }
 function pzDailyRand(){ return rng(hashStr("puzzle2-"+todayKey()+"-"+PUZZLES[pzImg].id+"-"+pzCols+"x"+pzRows)); }
-function pzSlotCenter(piece){ return {x:(piece.c+0.5)*pzM.pw, y:(piece.r+0.5)*pzM.ph}; }
+function pzSlotCenter(piece){ return {x:pzM.ox+(piece.c+0.5)*pzM.pw, y:pzM.oy+(piece.r+0.5)*pzM.ph}; }
 /* Accrochage franc et tolérant, comme sur les grands sites :
    près de sa place, la pièce y saute toute seule. */
-function pzSnap(){ return Math.min(104,Math.max(pzM.pw*1.08,pzM.ph*1.08,40)); }
-function pzNeighborSnapDist(){ return Math.min(92,Math.max(pzM.pw*0.92,pzM.ph*0.92,36)); }
+function pzSnap(){ return Math.max(pzM.pw*0.6,Math.min(pzM.pw*1.15,52/pzZoom)); }
+function pzNeighborSnapDist(){ return Math.max(pzM.pw*0.5,Math.min(pzM.pw,44/pzZoom)); }
 /* Pièces déjà emboîtées entre elles : elles forment un groupe qui
    se déplace d'un bloc, comme sur un vrai puzzle. */
 function pzGroupOf(piece){
@@ -2052,14 +2093,9 @@ function pzDropPiece(piece,group){
       pzRenderStatic(pzUnionRegion(before,pzGroupRegion(group))); pzStats();
       pzSnapEffect(ctr.x,ctr.y,group);
     }else{
-      var c2=pzCenter(piece);
-      /* un groupe assemblé ne se démonte jamais dans le plateau :
-         il reste emboîté, posé là où on l'a lâché */
-      if(group.length===1&&pzInTray(c2.x,c2.y)){
-        group.forEach(function(p2){ p2.mode="tray"; });
-      }else{
-        group.forEach(function(p2){ p2.mode="loose"; });
-      }
+      /* la pièce reste posée là où on l'a lâchée, autour du cadre
+         comme dessus ; « Ranger » la remettra en ordre */
+      group.forEach(function(p2){ p2.mode="loose"; });
       pzRenderStatic(pzUnionRegion(before,pzGroupRegion(group))); pzStats();
     }
   }
@@ -2068,7 +2104,7 @@ function pzDropPiece(piece,group){
 }
 function pzPos(ev){
   var rect=pzCanvas.getBoundingClientRect();
-  return {x:ev.clientX-rect.left, y:ev.clientY-rect.top};
+  return {x:(ev.clientX-rect.left)/pzZoom, y:(ev.clientY-rect.top)/pzZoom};
 }
 /* Pièce sous le doigt : la plus haute si on touche vraiment une pièce,
    sinon la plus proche (en 3 000 pièces, elles sont toutes petites). */
@@ -2080,7 +2116,8 @@ function pzHit(x,y){
     var ctr=pzCenter(piece), s=ctr.scale;
     var bw=(pzM.pw+2*pzM.tabX)*s, bh=(pzM.ph+2*pzM.tabY)*s;
     var dx=Math.abs(x-ctr.x), dy=Math.abs(y-ctr.y);
-    if(dx>Math.max(bw/2,32)||dy>Math.max(bh/2,32)) continue;
+    var tol=Math.max(30/pzZoom,pzM.pw*0.55);
+    if(dx>Math.max(bw/2,tol)||dy>Math.max(bh/2,tol)) continue;
     var exact=(dx<=bw/2&&dy<=bh/2);
     var score=exact?-piece.z:10000+Math.hypot(dx,dy);
     if(score<bestScore){ bestScore=score; best=piece; }
@@ -2091,7 +2128,7 @@ function pzShowMarker(piece,show){
   var marker=$("pz-slot-marker");
   if(!show){ marker.style.display="none"; return; }
   marker.style.display="block";
-  marker.style.left=(piece.c*pzM.pw)+"px"; marker.style.top=(piece.r*pzM.ph)+"px";
+  marker.style.left=(pzM.ox+piece.c*pzM.pw)+"px"; marker.style.top=(pzM.oy+piece.r*pzM.ph)+"px";
   marker.style.width=pzM.pw+"px"; marker.style.height=pzM.ph+"px";
 }
 function pzStopAutoScroll(){
@@ -2145,30 +2182,22 @@ function pzDragMove(clientX,clientY){
     pzBroadcastGroup(pzDrag.group,"drag");
   }
 }
-/* Pièce tenue près d'un bord : la vue défile toute seule, pour pouvoir
-   porter une pièce du plateau jusqu'au cadre même en zoomant fort. */
+/* Pièce tenue près d'un bord : la vue glisse toute seule, pour
+   porter une pièce de l'autre bout du plateau jusqu'au cadre. */
 function pzAutoScrollStep(){
   pzAutoScrollId=null;
   if(!pzDrag) return;
-  var margin=54, maxSpeed=18, vx=0, vy=0;
+  var margin=56, maxSpeed=16, vx=0, vy=0;
   function speed(dist){ return Math.min(maxSpeed,Math.max(2,dist/margin*maxSpeed)); }
-  if(pzZoom>1){
-    var r=pzScroll.getBoundingClientRect();
-    if(pzDrag.cx<r.left+margin) vx=-speed(r.left+margin-pzDrag.cx);
-    else if(pzDrag.cx>r.right-margin) vx=speed(pzDrag.cx-(r.right-margin));
-    if(pzDrag.cy<r.top+margin) vy=-speed(r.top+margin-pzDrag.cy);
-    else if(pzDrag.cy>r.bottom-margin) vy=speed(pzDrag.cy-(r.bottom-margin));
-    if(vx||vy){
-      pzScroll.scrollLeft+=vx; pzScroll.scrollTop+=vy;
-      pzDragMove(pzDrag.cx,pzDrag.cy);
-    }
-  }else{
-    if(pzDrag.cy<margin) vy=-speed(margin-pzDrag.cy);
-    else if(pzDrag.cy>window.innerHeight-margin) vy=speed(pzDrag.cy-(window.innerHeight-margin));
-    if(vy){
-      window.scrollBy(0,vy);
-      pzDragMove(pzDrag.cx,pzDrag.cy);
-    }
+  var r=pzScroll.getBoundingClientRect();
+  if(pzDrag.cx<r.left+margin) vx=speed(r.left+margin-pzDrag.cx);
+  else if(pzDrag.cx>r.right-margin) vx=-speed(pzDrag.cx-(r.right-margin));
+  if(pzDrag.cy<r.top+margin) vy=speed(r.top+margin-pzDrag.cy);
+  else if(pzDrag.cy>r.bottom-margin) vy=-speed(pzDrag.cy-(r.bottom-margin));
+  if(vx||vy){
+    pzCam.tx+=vx; pzCam.ty+=vy; pzCamTouched=true;
+    pzApplyCam();
+    pzDragMove(pzDrag.cx,pzDrag.cy);
   }
   pzAutoScrollId=requestAnimationFrame(pzAutoScrollStep);
 }
@@ -2183,7 +2212,7 @@ pzCanvas.addEventListener("pointerdown",function(ev){
     pzCancelDrag();
     var a=pzPointers[ids[0]], b=pzPointers[ids[1]];
     pzPinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1, zoom:pzZoom,
-             mx:(a.x+b.x)/2, my:(a.y+b.y)/2};
+             mx:(a.x+b.x)/2, my:(a.y+b.y)/2, tx:pzCam.tx, ty:pzCam.ty};
     return;
   }
   if(ids.length>2||pzPinch) return;
@@ -2218,10 +2247,9 @@ pzCanvas.addEventListener("pointerdown",function(ev){
     liveBroadcastCursor(p.x,p.y);
     if(!pzAutoScrollId) pzAutoScrollId=requestAnimationFrame(pzAutoScrollStep);
   }else{
-    /* glisser une zone vide fait défiler la page (ou le puzzle zoomé) */
-    pzPan={id:ev.pointerId, x:ev.clientX, y:ev.clientY,
-           sl:pzScroll.scrollLeft, st:pzScroll.scrollTop,
-           wx:window.scrollX||0, wy:window.scrollY||0};
+    /* glisser le fond déplace la vue sur le plateau */
+    pzPan={id:ev.pointerId, x:ev.clientX, y:ev.clientY, tx:pzCam.tx, ty:pzCam.ty};
+    pzCanvas.classList.add("dragging");
   }
 });
 pzCanvas.addEventListener("pointermove",function(ev){
@@ -2236,26 +2264,27 @@ pzCanvas.addEventListener("pointermove",function(ev){
     var a=pzPointers[ids[0]], b=pzPointers[ids[1]];
     var mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
     var d=Math.hypot(a.x-b.x,a.y-b.y)||1;
-    /* déplacer les deux doigts ensemble déplace aussi la vue */
-    if(pzZoom>1){
-      pzScroll.scrollLeft-=mx-pzPinch.mx;
-      pzScroll.scrollTop-=my-pzPinch.my;
-    }
-    pzPinch.mx=mx; pzPinch.my=my;
-    var target=pzPinch.zoom*d/pzPinch.d;
-    if(Math.abs(target-pzZoom)/pzZoom>0.015) pzApplyZoom(target,mx,my);
+    /* pincement : le point du plateau sous les doigts y reste,
+       et déplacer les deux doigts ensemble déplace la vue */
+    var rect=pzScroll.getBoundingClientRect();
+    var k=Math.max(pzZoomMin(),Math.min(pzZoomMax(),pzPinch.zoom*d/pzPinch.d));
+    var wx=(pzPinch.mx-rect.left-pzPinch.tx)/pzPinch.zoom;
+    var wy=(pzPinch.my-rect.top-pzPinch.ty)/pzPinch.zoom;
+    pzZoom=k;
+    pzCam.tx=mx-rect.left-wx*k;
+    pzCam.ty=my-rect.top-wy*k;
+    pzCamTouched=true;
+    pzApplyCam();
+    pzSharpenSoon();
     return;
   }
   if(pzDrag&&ev.pointerId===pzDrag.id){
     pzDragMove(ev.clientX,ev.clientY);
   }else if(pzPan&&ev.pointerId===pzPan.id){
-    var dx=ev.clientX-pzPan.x, dy=ev.clientY-pzPan.y;
-    if(pzZoom>1){
-      pzScroll.scrollLeft=pzPan.sl-dx;
-      pzScroll.scrollTop=pzPan.st-dy;
-    }else{
-      window.scrollTo(pzPan.wx-dx,pzPan.wy-dy);
-    }
+    pzCam.tx=pzPan.tx+(ev.clientX-pzPan.x);
+    pzCam.ty=pzPan.ty+(ev.clientY-pzPan.y);
+    pzCamTouched=true;
+    pzApplyCam();
   }
 });
 function pzPointerEnd(ev){
@@ -2273,16 +2302,18 @@ function pzPointerEnd(ev){
     pzShowMarker(piece,false);
     pzDropPiece(piece,group);
   }
-  if(pzPan&&ev.pointerId===pzPan.id) pzPan=null;
+  if(pzPan&&ev.pointerId===pzPan.id){ pzPan=null; pzCanvas.classList.remove("dragging"); }
 }
 pzCanvas.addEventListener("pointerup",pzPointerEnd);
 pzCanvas.addEventListener("pointercancel",pzPointerEnd);
 pzCanvas.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
-/* Ctrl + molette (ou pincement sur pavé tactile) : zoom centré sur le curseur */
+/* Molette : zoom centré sur le curseur. Tout dézoomé, la molette
+   vers le bas laisse la page défiler pour sortir du plateau. */
 pzCanvas.addEventListener("wheel",function(ev){
-  if(!ev.ctrlKey&&!ev.metaKey) return;
+  if(!ev.ctrlKey&&!ev.metaKey&&ev.deltaY>0&&pzZoom<=pzZoomMin()*1.03) return;
   ev.preventDefault();
-  pzApplyZoom(pzZoom*Math.exp(-ev.deltaY*0.002),ev.clientX,ev.clientY);
+  var factor=Math.exp(-ev.deltaY*(ev.ctrlKey||ev.metaKey?0.01:0.0016));
+  pzApplyZoom(pzZoom*factor,ev.clientX,ev.clientY);
 },{passive:false});
 pzCanvas.addEventListener("dblclick",function(ev){
   var p=pzPos(ev), piece=pzHit(p.x,p.y);
@@ -2290,12 +2321,12 @@ pzCanvas.addEventListener("dblclick",function(ev){
     pzGroupOf(piece).forEach(function(p2){ p2.mode="tray"; });
     pzTidy(false); if(pzGameStarted) pzSaveGame();
   }
-  else if(!piece) pzApplyZoom(pzZoom>1.01?1:3,ev.clientX,ev.clientY);
+  else if(!piece){ if(pzZoom>pzZoomBase*1.05) pzFitBoard(); else pzFitWorld(); }
 });
 pzCanvas.addEventListener("keydown",function(ev){
   if(ev.key==="+"||ev.key==="="){ ev.preventDefault(); pzZoomStep(1); return; }
   if(ev.key==="-"||ev.key==="_"){ ev.preventDefault(); pzZoomStep(-1); return; }
-  if(ev.key==="0"){ ev.preventDefault(); pzApplyZoom(1); return; }
+  if(ev.key==="0"){ ev.preventDefault(); pzFitBoard(); return; }
   if(pzDone||!pzPieces.length||!pzM) return;
   if(!pzKeyPiece||pzKeyPiece.mode==="placed"||pzKeyPiece.remoteDragging){
     var left=pzPieces.filter(function(piece){ return piece.mode!=="placed"&&!piece.remoteDragging; });
@@ -2310,7 +2341,7 @@ pzCanvas.addEventListener("keydown",function(ev){
   else if(ev.key==="ArrowUp") y-=step;
   else if(ev.key==="ArrowDown") y+=step;
   else if(ev.key==="Enter"||ev.key===" "){
-    if(piece.mode!=="loose"){ piece.mode="loose"; piece.fx=0.5; piece.fy=0.5; }
+    if(piece.mode!=="loose"){ piece.mode="loose"; piece.fx=(pzM.ox+pzM.B/2)/pzM.B; piece.fy=(pzM.oy+pzM.B/2)/pzM.B; }
     pzStartTimer();
     pzDropPiece(piece,pzGroupOf(piece));
   }
@@ -2337,7 +2368,7 @@ pzCanvas.addEventListener("keydown",function(ev){
 function pzSelect(index,scroll){
   pzImg=index;
   pzStartNewGame(pzDailyRand());
-  if(scroll!==false) $("pz-banner").scrollIntoView({behavior:"smooth", block:"start"});
+  if(scroll!==false) $("pz-scroll").scrollIntoView({behavior:"smooth", block:"start"});
 }
 function pzBindChooserBtn(btn){
   btn.addEventListener("click",function(){
@@ -2352,17 +2383,27 @@ document.querySelectorAll("[data-cols]").forEach(function(btn){
     pzCols=parseInt(btn.getAttribute("data-cols"),10);
     pzRows=parseInt(btn.getAttribute("data-rows"),10);
     pzStartNewGame(pzDailyRand());
-    $("pz-banner").scrollIntoView({behavior:"smooth", block:"start"});
+    $("pz-scroll").scrollIntoView({behavior:"smooth", block:"start"});
   });
 });
 $("pz-shuffle").addEventListener("click",function(){
-  pzStartNewGame(Math.random);
-  $("pz-banner").scrollIntoView({behavior:"smooth", block:"start"});
+  if(!pzPieces.length||pzDone) return;
+  var free=pzPieces.filter(function(piece){ return piece.mode!=="placed"&&!piece.remoteDragging; });
+  if(!free.length) return;
+  var slots=shuffle(free.map(function(_,i){ return i; }),Math.random);
+  free.forEach(function(piece,i){
+    piece.mode="tray"; piece.slot=slots[i]; piece.z=10+slots[i];
+  });
+  pzMarkGameStarted();
+  pzRenderStatic();
+  if(pzGameStarted) pzSaveGame();
+  liveBroadcastSnapshot("shuffle");
 });
 $("pz-model").addEventListener("click",function(){
   var img=$("pz-preview"), show=!img.classList.contains("show");
   img.classList.toggle("show",show);
-  this.textContent=show?"Cacher l'aperçu":"Aperçu";
+  $("pz-model-label").textContent=show?"Cacher":"Aperçu";
+  this.classList.toggle("on",show);
 });
 $("pz-edges").addEventListener("click",function(){
   pzEdgesOnly=!pzEdgesOnly; pzEdgesLabel(); pzRenderStatic();
@@ -2378,11 +2419,6 @@ function pzTidy(returnLoose){
   liveBroadcastSnapshot("tidy");
 }
 $("pz-tidy").addEventListener("click",function(){ pzTidy(true); if(pzGameStarted) pzSaveGame(); });
-$("pz-bg").addEventListener("click",function(){
-  var bg=document.querySelector(".pz-board-bg");
-  var dark=bg.classList.toggle("dark");
-  this.textContent=dark?"Fond clair":"Fond sombre";
-});
 $("pz-sound").addEventListener("click",function(){
   soundOn=!soundOn;
   this.textContent=soundOn?"Son : oui":"Son : non";
@@ -2406,102 +2442,73 @@ $("pz-hint").addEventListener("click",function(){
     if(piece.mode!=="placed"&&!piece.dragging) pzRenderStatic(pzExpand(pzBox(piece),6));
   },1800);
 });
-/* ================= ZOOM DU PUZZLE =================
-   Barre violette au-dessus du puzzle (boutons − / +, curseur,
-   « Tout voir »), pincement à deux doigts, Ctrl + molette et
-   double-clic : de 100 % à 800 %, pour bien voir les pièces
-   même en 3 000 pièces. Le point regardé reste au même endroit
-   de l'écran quand on zoome. */
-var PZ_ZOOM_MIN=1, PZ_ZOOM_MAX=8;
-var PZ_ZOOM_STEPS=[1,1.5,2,3,4,6,8];
+/* ================= ZOOM ET DÉPLACEMENT =================
+   Molette, pincement à deux doigts, boutons − / + discrets et
+   « Tout voir » : la caméra glisse et zoome sur le plateau, le
+   point regardé reste au même endroit de l'écran. */
 function pzZoomUI(){
-  var pct=Math.round(pzZoom*100);
+  var pct=Math.round(pzZoom/pzZoomBase*100);
   $("pz-zoom-text").textContent=pct+"%";
-  var range=$("pz-zoom-range");
-  range.value=Math.round(Math.log(pzZoom/PZ_ZOOM_MIN)/Math.log(PZ_ZOOM_MAX/PZ_ZOOM_MIN)*100);
-  range.setAttribute("aria-valuetext",pct+" %");
-  $("pz-zoom-in").disabled=pzZoom>=PZ_ZOOM_MAX-0.001;
-  $("pz-zoom-out").disabled=pzZoom<=PZ_ZOOM_MIN+0.001;
+  $("pz-zoom-in").disabled=pzZoom>=pzZoomMax()-0.001;
+  $("pz-zoom-out").disabled=pzZoom<=pzZoomMin()+0.001;
 }
 function pzApplyZoom(newZoom,anchorX,anchorY){
-  newZoom=Math.max(PZ_ZOOM_MIN,Math.min(PZ_ZOOM_MAX,newZoom));
-  if(Math.abs(newZoom-pzZoom)<0.001){ pzZoomUI(); return; }
-  if(!pzM){ pzZoom=newZoom; pzZoomUI(); return; }
+  if(!pzM) return;
+  newZoom=Math.max(pzZoomMin(),Math.min(pzZoomMax(),newZoom));
+  if(Math.abs(newZoom-pzZoom)<0.0005){ pzZoomUI(); return; }
   var rect=pzScroll.getBoundingClientRect();
   if(anchorX==null||anchorY==null){
-    /* par défaut, on zoome sur le centre de la partie visible du puzzle */
-    var left=Math.max(rect.left,0), right=Math.min(rect.right,window.innerWidth);
-    var top=Math.max(rect.top,0), bottom=Math.min(rect.bottom,window.innerHeight);
-    anchorX=(left+right)/2; anchorY=(top+bottom)/2;
+    anchorX=rect.left+rect.width/2;
+    anchorY=rect.top+rect.height/2;
   }
-  var viewX=anchorX-rect.left, viewY=anchorY-rect.top;
-  var stageX=pzScroll.scrollLeft+viewX, stageY=pzScroll.scrollTop+viewY;
-  var ratio=newZoom/pzZoom;
+  var wx=(anchorX-rect.left-pzCam.tx)/pzZoom;
+  var wy=(anchorY-rect.top-pzCam.ty)/pzZoom;
   pzZoom=newZoom;
-  pzLayout();
-  if(pzZoom>1){
-    pzScroll.scrollLeft=Math.max(0,stageX*ratio-viewX);
-    pzScroll.scrollTop=Math.max(0,stageY*ratio-viewY);
-  }else{
-    pzScroll.scrollLeft=0; pzScroll.scrollTop=0;
-  }
-  pzZoomUI();
+  pzCam.tx=anchorX-rect.left-wx*pzZoom;
+  pzCam.ty=anchorY-rect.top-wy*pzZoom;
+  pzCamTouched=true;
+  pzApplyCam();
+  pzSharpenSoon();
 }
 function pzZoomStep(dir){
-  var target=dir>0?PZ_ZOOM_MAX:PZ_ZOOM_MIN, i;
-  if(dir>0){
-    for(i=0;i<PZ_ZOOM_STEPS.length;i++){
-      if(PZ_ZOOM_STEPS[i]>pzZoom+0.01){ target=PZ_ZOOM_STEPS[i]; break; }
-    }
-  }else{
-    for(i=PZ_ZOOM_STEPS.length-1;i>=0;i--){
-      if(PZ_ZOOM_STEPS[i]<pzZoom-0.01){ target=PZ_ZOOM_STEPS[i]; break; }
-    }
-  }
-  pzApplyZoom(target);
+  pzApplyZoom(pzZoom*(dir>0?1.4:1/1.4));
 }
 $("pz-zoom-in").addEventListener("click",function(){ pzZoomStep(1); });
 $("pz-zoom-out").addEventListener("click",function(){ pzZoomStep(-1); });
-$("pz-zoom-reset").addEventListener("click",function(){ pzApplyZoom(1); });
+$("pz-zoom-reset").addEventListener("click",function(){ pzFitWorld(); });
 $("pz-fullscreen").addEventListener("click",function(){
-  var panel=$("panel-puzzle");
   function fallback(){
-    /* plein écran refusé (cadre intégré) : on zoome fort à la place */
-    pzApplyZoom(2.5);
-    $("pz-banner").scrollIntoView({behavior:"smooth",block:"start"});
+    /* plein écran refusé (cadre intégré) : on cadre le puzzle en grand */
+    pzFitBoard();
+    $("pz-scroll").scrollIntoView({behavior:"smooth",block:"start"});
   }
   try{
     if(document.fullscreenElement){
       document.exitFullscreen();
-    }else if(panel.requestFullscreen){
-      var req=panel.requestFullscreen();
+    }else if(pzScroll.requestFullscreen){
+      var req=pzScroll.requestFullscreen();
       if(req&&req.catch) req.catch(fallback);
     }else fallback();
   }catch(err){ fallback(); }
 });
 document.addEventListener("fullscreenchange",function(){
-  $("pz-fullscreen").innerHTML=document.fullscreenElement
-    ?"⛶<span class=\"pz-fs-label\"> Quitter</span>"
-    :"⛶<span class=\"pz-fs-label\"> Plein écran</span>";
-  setTimeout(function(){ if(pzPieces.length) pzLayout(); },80);
-});
-var pzZoomRangeTimer=null;
-$("pz-zoom-range").addEventListener("input",function(){
-  var z=PZ_ZOOM_MIN*Math.pow(PZ_ZOOM_MAX/PZ_ZOOM_MIN,parseInt(this.value,10)/100);
-  $("pz-zoom-text").textContent=Math.round(z*100)+"%";
-  clearTimeout(pzZoomRangeTimer);
-  pzZoomRangeTimer=setTimeout(function(){ pzApplyZoom(z); },140);
-});
-$("pz-zoom-range").addEventListener("change",function(){
-  clearTimeout(pzZoomRangeTimer);
-  var z=PZ_ZOOM_MIN*Math.pow(PZ_ZOOM_MAX/PZ_ZOOM_MIN,parseInt(this.value,10)/100);
-  pzApplyZoom(z);
+  document.querySelector(".pz-fs-label").textContent=
+    document.fullscreenElement?"Quitter":"Plein écran";
+  setTimeout(function(){
+    if(!pzPieces.length) return;
+    if(pzCamTouched){ pzApplyCam(); pzSharpenSoon(); }
+    else pzFitBoard();
+  },90);
 });
 pzZoomUI();
 var pzResizeTimer=null;
 window.addEventListener("resize",function(){
   clearTimeout(pzResizeTimer);
-  pzResizeTimer=setTimeout(function(){ if(pzPieces.length) pzLayout(); },120);
+  pzResizeTimer=setTimeout(function(){
+    if(!pzPieces.length) return;
+    if(pzCamTouched){ pzApplyCam(); pzSharpenSoon(); }
+    else pzFitBoard();
+  },120);
 });
 pzBuild(pzDailyRand());
 pzInitSavedGame(); /* propose de reprendre la partie gardée sur l'appareil, s'il y en a une */
@@ -2679,7 +2686,7 @@ document.querySelectorAll("[data-crop]").forEach(function(btn){
   });
 });
 $("pz-crop-go").addEventListener("click",function(){
-  $("pz-banner").scrollIntoView({behavior:"smooth", block:"start"});
+  $("pz-scroll").scrollIntoView({behavior:"smooth", block:"start"});
 });
 $("pz-remove-photo").addEventListener("click",function(){
   var entry=PUZZLES[pzImg];
