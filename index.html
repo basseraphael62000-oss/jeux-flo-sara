@@ -141,10 +141,19 @@
   .pz-pill button:disabled{opacity:.38; cursor:default}
   .pz-pill button:disabled:hover{background:transparent}
   .pz-pill svg{width:19px; height:19px; flex:none}
-  .pz-progress-pill{left:12px; top:12px; padding:9px 16px; font-weight:900; pointer-events:none}
+  .pz-progress-pill{left:12px; top:12px; padding:8px 16px; font-weight:900; pointer-events:none; flex-direction:column; align-items:flex-start; gap:1px}
+  .pz-progress-top{display:flex; align-items:baseline}
   .pz-progress-pill #pz-pct{color:var(--pink); font-size:1.12rem}
   .pz-progress-pill #pz-good{color:var(--muted); font-size:.9rem; margin-left:7px}
-  .pz-toolbar{right:12px; top:12px; flex-wrap:wrap; justify-content:flex-end; max-width:calc(100% - 168px)}
+  /* Temps de la partie et pièces posées par chacun, en douceur :
+     une petite ligne sous la progression, sans écraser le plateau.
+     Turquoise pour Flo, rose corail pour Sara, comme leurs curseurs. */
+  .pz-score-line{font-size:.88rem; color:var(--muted); white-space:nowrap}
+  .pz-score-line b{color:var(--ink)}
+  .pz-score-dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 4px 0 2px; vertical-align:baseline}
+  .pz-score-dot.flo{background:var(--teal)}
+  .pz-score-dot.sara{background:var(--coral)}
+  .pz-toolbar{right:12px; top:12px; flex-wrap:wrap; justify-content:flex-end; max-width:calc(100% - 240px)}
   .pz-zoom-pill{right:12px; bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   .pz-zoom-pill button{padding:8px 12px; font-size:1.15rem}
   .pz-zoom-pill #pz-zoom-text{min-width:52px; text-align:center; font-weight:900}
@@ -174,10 +183,10 @@
   }
   @keyframes pz-pulse{from{opacity:.45} to{opacity:1}}
   @media (max-width:760px){
-    .pz-toolbar{max-width:calc(100% - 24px); top:64px}
-    .pz-preview{top:122px}
+    .pz-toolbar{max-width:calc(100% - 24px); top:84px}
+    .pz-preview{top:142px}
     .pz-banner{max-width:calc(100% - 24px); bottom:calc(68px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size:.88rem; padding:8px 13px}
-    .win{top:122px}
+    .win{top:142px}
   }
   @media (max-width:430px){
     .pz-pill button{padding:8px 9px; font-size:.88rem; gap:5px}
@@ -332,12 +341,47 @@
     box-shadow:0 2px 8px rgba(0,0,0,.4);
   }
 
+  /* ---------- Célébration quand le puzzle est fini ---------- */
+  .pz-celebrate{
+    position:absolute; inset:0; z-index:90; display:none;
+    align-items:center; justify-content:center; padding:18px;
+    background:rgba(23,16,28,.45); backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px);
+  }
+  .pz-celebrate.show{display:flex}
+  .pz-celebrate-card{
+    width:100%; max-width:450px; text-align:center;
+    background:linear-gradient(165deg,var(--card2),var(--card));
+    border:2px solid var(--coral); border-radius:28px; box-shadow:var(--shadow);
+    padding:26px 26px 22px; animation:pz-pop .45s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes pz-pop{from{transform:scale(.82); opacity:0} to{transform:scale(1); opacity:1}}
+  .pz-celebrate-hearts{font-size:1.55rem; letter-spacing:.35em; color:var(--coral); margin-bottom:6px}
+  .pz-celebrate-hearts .teal{color:var(--teal)} .pz-celebrate-hearts .sun{color:var(--sun)}
+  .pz-celebrate-card h2{font-size:1.85rem; font-weight:800}
+  .pz-celebrate-card h2 .heart{color:var(--coral)}
+  .pz-celebrate-sub{color:var(--muted); font-weight:800; margin:6px 0 16px}
+  .pz-celebrate-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 18px}
+  .pz-celebrate-stats.solo{grid-template-columns:repeat(2,1fr)}
+  .pz-celebrate-stat{background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:10px 6px}
+  .pz-celebrate-stat .value{font-family:"Baloo 2","Nunito",sans-serif; font-size:1.5rem; font-weight:800; line-height:1.1}
+  .pz-celebrate-stat .label{color:var(--muted); font-weight:900; font-size:.85rem}
+  .pz-celebrate-stat.flo .value{color:var(--teal)}
+  .pz-celebrate-stat.sara .value{color:var(--pink)}
+  .pz-celebrate .row{justify-content:center}
+  .pz-celebrate-admire{margin-top:12px}
+  @media (max-width:520px){
+    .pz-celebrate-card{padding:20px 18px 18px}
+    .pz-celebrate-card h2{font-size:1.55rem}
+    .pz-celebrate .row .btn{flex:1}
+  }
   footer{text-align:center; color:var(--muted); font-weight:800; margin-top:30px}
-  .confetti{position:fixed; top:-40px; z-index:50; pointer-events:none; font-size:26px; animation:fall 2.6s ease-in forwards}
-  @keyframes fall{to{transform:translateY(110vh) rotate(340deg); opacity:.7}}
+  /* Confettis et cœurs dans le plateau (ils marchent aussi en plein écran) */
+  .confetti{position:absolute; top:-40px; z-index:95; pointer-events:none; font-size:26px; animation:fall 2.8s ease-in forwards}
+  @keyframes fall{to{transform:translate(var(--drift,0px),110vh) rotate(340deg); opacity:.75}}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .pz-slot-marker{animation:none}
+    .pz-celebrate-card{animation:none}
   }
 </style>
 </head>
@@ -443,8 +487,9 @@
         </div>
       </div>
       <div class="pz-progressline" aria-hidden="true"><i id="pz-bar"></i></div>
-      <div class="pz-pill pz-progress-pill" aria-live="polite">
-        <span id="pz-pct">0%</span><span id="pz-good">0/100 pièces</span>
+      <div class="pz-pill pz-progress-pill">
+        <div class="pz-progress-top" role="status"><span id="pz-pct">0%</span><span id="pz-good">0/100 pièces</span></div>
+        <div class="pz-score-line" aria-hidden="true">⏱ <b id="pz-time-board">0:00</b><span id="pz-score-flo-wrap"> · <span class="pz-score-dot flo"></span>Flo <b id="pz-score-flo">0</b></span><span id="pz-score-sara-wrap" hidden> · <span class="pz-score-dot sara"></span>Sara <b id="pz-score-sara">0</b></span></div>
       </div>
       <div class="pz-pill pz-toolbar" role="group" aria-label="Outils du puzzle">
         <button type="button" id="pz-model" aria-pressed="false" aria-label="Activer ou désactiver l’aperçu de l’image modèle">
@@ -470,6 +515,23 @@
       </div>
       <img class="pz-preview" id="pz-preview" alt="Modèle complet du puzzle" draggable="false" />
       <div class="win" id="pz-win" aria-live="polite"></div>
+      <div class="pz-celebrate" id="pz-celebrate">
+        <div class="pz-celebrate-card" role="dialog" aria-modal="false" aria-labelledby="pz-celebrate-title">
+          <div class="pz-celebrate-hearts" aria-hidden="true">♥<span class="sun">★</span><span class="teal">♥</span><span class="sun">✿</span>♥</div>
+          <h2 id="pz-celebrate-title" tabindex="-1">Puzzle terminé&nbsp;!</h2>
+          <p class="pz-celebrate-sub" id="pz-celebrate-sub"></p>
+          <div class="pz-celebrate-stats" id="pz-celebrate-stats">
+            <div class="pz-celebrate-stat"><div class="value" id="pz-celebrate-time">0:00</div><div class="label">Temps</div></div>
+            <div class="pz-celebrate-stat flo" id="pz-celebrate-flo-box"><div class="value" id="pz-celebrate-flo">0</div><div class="label">Pièces de Flo</div></div>
+            <div class="pz-celebrate-stat sara" id="pz-celebrate-sara-box"><div class="value" id="pz-celebrate-sara">0</div><div class="label">Pièces de Sara</div></div>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="pz-celebrate-replay">Rejouer ce puzzle</button>
+            <button type="button" class="btn alt" id="pz-celebrate-new">Choisir un autre puzzle</button>
+          </div>
+          <button type="button" class="btn ghost pz-celebrate-admire" id="pz-celebrate-admire">Admirer le puzzle fini</button>
+        </div>
+      </div>
       <p class="pz-banner" id="pz-banner">Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.</p>
       <div class="pz-pill pz-zoom-pill" role="group" aria-label="Zoom du plateau">
         <button type="button" id="pz-zoom-out" aria-label="Dézoomer">−</button>
@@ -481,6 +543,7 @@
     <div class="pz-below">
     <div class="stats">
       <div class="stat">Temps : <span id="pz-time">0:00</span></div>
+      <div class="stat">Pièces posées : <span id="pz-score-detail">Flo 0</span></div>
       <div class="stat">Essais : <span id="pz-moves">0</span></div>
       <div class="stat">Meilleur temps : <span id="score-puzzle">—</span> <small id="score-puzzle-detail"></small></div>
     </div>
@@ -489,7 +552,7 @@
       <button type="button" class="btn ghost" id="pz-erase-save">Effacer la sauvegarde et recommencer</button>
     </div>
 
-    <h3 class="pz-sub">Changer d'image ou de difficulté</h3>
+    <h3 class="pz-sub" id="pz-choose-title">Changer d'image ou de difficulté</h3>
 
     <div class="pz-upload" id="pz-upload">
       <h3>
@@ -553,7 +616,7 @@
       <button type="button" class="btn ghost" id="pz-hint">Indice</button>
       <button type="button" class="btn ghost" id="pz-sound">Son : oui</button>
     </div>
-    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau.</p>
+    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau. Le petit compteur en haut du plateau montre le temps de la partie et le nombre de pièces posées par chacun, Flo et Sara en douceur&nbsp;; quand la dernière pièce s’emboîte, une petite célébration vous attend.</p>
     </div>
   </section>
 
@@ -603,22 +666,28 @@ function storageRemove(key){
 
 function hearts(){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var chars=["♥","★","♥","✿"];
-  var colors=["#ff6b6b","#ffb703","#ff8fab","#12b5a5"];
-  for(var i=0;i<26;i++){
-    var s=document.createElement("span");
-    s.className="confetti"; s.textContent=chars[i%chars.length];
-    s.style.left=(Math.random()*96)+"vw";
-    s.style.color=colors[i%colors.length];
-    s.style.animationDelay=(Math.random()*0.7)+"s";
-    document.body.appendChild(s);
-    (function(el){ setTimeout(function(){ el.remove(); },3600); })(s);
+  var chars=["♥","★","♥","✿","●","♥"];
+  var colors=["#ff5c7a","#ffc24b","#ff8fab","#2dd4bf","#a78bfa"];
+  var host=$("pz-scroll");
+  for(var wave=0;wave<2;wave++){
+    for(var i=0;i<34;i++){
+      var s=document.createElement("span");
+      s.className="confetti"; s.textContent=chars[i%chars.length];
+      s.style.left=(Math.random()*97)+"%";
+      s.style.color=colors[i%colors.length];
+      s.style.fontSize=(16+Math.random()*22)+"px";
+      s.style.setProperty("--drift",((Math.random()*2-1)*90)+"px");
+      s.style.animationDuration=(2.4+Math.random()*1.4)+"s";
+      s.style.animationDelay=(wave*0.55+Math.random()*0.6)+"s";
+      host.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); },5200); })(s);
+    }
   }
 }
 
 /* ---------- petit son d'emboîtement / de remplissage ---------- */
 var soundOn=true, audioCtx=null;
-function beep(freq,dur,delay){
+function beep(freq,dur,delay,vol){
   if(!soundOn) return;
   try{
     if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -627,13 +696,18 @@ function beep(freq,dur,delay){
     var osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
     osc.type="sine"; osc.frequency.value=freq;
     gain.gain.setValueAtTime(0.0001,t);
-    gain.gain.exponentialRampToValueAtTime(0.16,t+0.02);
+    gain.gain.exponentialRampToValueAtTime(vol||0.16,t+0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.16));
     osc.connect(gain); gain.connect(audioCtx.destination);
     osc.start(t); osc.stop(t+(dur||0.16)+0.05);
   }catch(err){}
 }
-function jingle(){ [523,659,784,1047].forEach(function(f,i){ beep(f,0.22,i*0.12); }); }
+/* Petit air joyeux quand la dernière pièce s'emboîte : une montée
+   douce, puis un accord final. Le bouton « Son : oui/non » le coupe. */
+function jingle(){
+  [523,659,784,1047,784,1047,1319].forEach(function(f,i){ beep(f,0.3,i*0.13,0.15); });
+  [523,659,784,1047].forEach(function(f){ beep(f,0.65,0.95,0.09); });
+}
 /* petit « clic » sec et satisfaisant quand une pièce s'emboîte */
 function pzClick(big){
   if(!soundOn) return;
@@ -661,6 +735,60 @@ function pzClick(big){
     noise.start(t);
   }catch(err){}
 }
+
+/* ---------- célébration quand le puzzle est fini ----------
+   Une carte douce sur le plateau : temps de la partie, pièces
+   posées par Flo et par Sara (en solo, juste les siennes), un
+   petit air joyeux et des cœurs qui tombent. « Rejouer » relance
+   le même puzzle mélangé — dans le salon, pour les deux écrans —
+   et « Admirer » laisse voir l'image finie. */
+var pzCelebrated=false;
+function pzHideCelebration(){ $("pz-celebrate").classList.remove("show"); }
+function pzCelebrate(withEffects){
+  if(pzCelebrated) return;
+  pzCelebrated=true;
+  var total=pzPieces.length;
+  $("pz-celebrate-title").innerHTML=liveConnected
+    ? "Puzzle terminé, Flo <span class=\"heart\">♥</span> Sara&nbsp;!"
+    : "Puzzle terminé, "+liveMyName+"&nbsp;!";
+  var gentle;
+  if(!liveConnected){
+    gentle="Bravo, toutes les pièces sont à leur place !";
+  }else if(pzScores.Flo===pzScores.Sara){
+    gentle="Égalité parfaite, autant de pièces chacun — beau travail à deux !";
+  }else{
+    gentle=(pzScores.Flo>pzScores.Sara?"Flo":"Sara")
+      +" en a posé un peu plus cette fois — beau travail à deux, de loin comme de près !";
+  }
+  $("pz-celebrate-sub").textContent="« "+PUZZLES[pzImg].name+" » · "+total+" pièces. "+gentle;
+  $("pz-celebrate-time").textContent=pzTimeFmt(pzSeconds);
+  $("pz-celebrate-flo").textContent=pzScores.Flo;
+  $("pz-celebrate-sara").textContent=pzScores.Sara;
+  $("pz-celebrate-flo-box").hidden=!liveConnected&&liveMyName!=="Flo";
+  $("pz-celebrate-sara-box").hidden=!liveConnected&&liveMyName!=="Sara";
+  $("pz-celebrate-stats").classList.toggle("solo",!liveConnected);
+  $("pz-celebrate").classList.add("show");
+  if(withEffects){ jingle(); hearts(); }
+  try{ $("pz-celebrate-title").focus({preventScroll:true}); }catch(err){}
+}
+$("pz-celebrate-replay").addEventListener("click",function(){
+  pzHideCelebration();
+  pzStartNewGame(Math.random); /* même image, même taille, nouveau mélange, synchronisé dans le salon */
+  $("pz-scroll").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("pz-celebrate-new").addEventListener("click",function(){
+  pzHideCelebration();
+  function go(){ $("pz-choose-title").scrollIntoView({behavior:"smooth",block:"start"}); }
+  if(document.fullscreenElement&&document.exitFullscreen){
+    var req=document.exitFullscreen();
+    if(req&&req.then) req.then(function(){ setTimeout(go,80); },go);
+    else setTimeout(go,80);
+  }else go();
+});
+$("pz-celebrate-admire").addEventListener("click",pzHideCelebration);
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&$("pz-celebrate").classList.contains("show")) pzHideCelebration();
+});
 
 /* ---------- retour au puzzle (seul jeu de la page) ---------- */
 function openGame(){
@@ -800,6 +928,7 @@ function liveCleanupPeer(){
   clearTimeout(liveJoinTimer); liveJoinTimer=null;
   liveStopHeartbeat();
   liveConnected=false;
+  pzStats();
   liveRemoteDragIndex=-1;
   liveHideRemoteCursor();
   if(liveConn){ try{ liveConn.close(); }catch(err){} liveConn=null; }
@@ -836,6 +965,7 @@ function liveMakeSnapshot(reason){
     signature:livePuzzleSignature(),
     cols:pzCols, rows:pzRows, total:pzCols*pzRows,
     placed:pzPlaced, moves:pzMoves, seconds:pzSeconds, z:pzZ, done:pzDone,
+    scores:{Flo:pzScores.Flo,Sara:pzScores.Sara},
     modes:modes, edges:edges, slots:slots, loose:loose
   };
 }
@@ -902,6 +1032,7 @@ function liveApplySnapshot(data){
     placed:placed,
     moves:Math.max(0,Math.floor(data.moves||0)),
     seconds:Math.max(0,Math.floor(data.seconds||0)),
+    scores:data.scores, scoreFallback:liveRemoteName||liveOtherName(),
     z:data.z||100, modes:data.modes, edges:data.edges,
     slots:data.slots, loose:(data.loose&&typeof data.loose==="object")?data.loose:{}
   });
@@ -912,11 +1043,16 @@ function liveApplySnapshot(data){
     pzDone=true; pzGameStarted=false;
     clearInterval(pzTimer); pzTimer=null;
     var win=$("pz-win");
-    win.textContent="Puzzle terminé ensemble en "+pzTimeFmt(pzSeconds)+" et "+pzMoves+" essais. Bravo à vous deux !";
+    win.textContent="Puzzle terminé ensemble en "+pzTimeFmt(pzSeconds)+" et "+pzMoves
+      +" essais. Pièces posées : "+pzScoreDetailText()+". Bravo à vous deux !";
     win.className="win show";
     pzClearSavedGame();
+    /* dernière pièce posée en groupe : on célèbre des deux côtés ;
+       arrivée dans une salle déjà terminée : carte récapitulative douce */
+    if(data.reason==="group") pzCelebrate(true);
+    else if(data.reason==="join") pzCelebrate(false);
   }else{
-    if(pzMoves>0||pzPlaced>0) pzStartTimer();
+    if(pzMoves>0||pzPlaced>0||pzSeconds>0) pzStartTimer();
     pzSaveGame();
   }
   if(data.reason==="new-game"||data.reason==="resume"){
@@ -937,7 +1073,8 @@ function liveBroadcastPiece(piece,phase){
     signature:livePuzzleSignature(), cols:pzCols, rows:pzRows,
     index:index, mode:piece.mode, fx:piece.fx, fy:piece.fy,
     slot:piece.slot, z:piece.z,
-    placed:pzPlaced, moves:pzMoves, seconds:pzSeconds
+    placed:pzPlaced, moves:pzMoves, seconds:pzSeconds,
+    scores:{Flo:pzScores.Flo,Sara:pzScores.Sara}
   });
 }
 function liveApplyPiece(data){
@@ -960,9 +1097,17 @@ function liveApplyPiece(data){
   liveRemoteDragIndex=piece.remoteDragging?data.index:-1;
   if(data.placed>=0) pzPlaced=Math.min(pzPieces.length,Math.floor(data.placed));
   if(data.moves>=0) pzMoves=Math.floor(data.moves);
+  if(data.scores&&typeof data.scores==="object"){
+    /* les compteurs ne font que monter pendant une partie : un message
+       de déplacement parti avant la dernière pièce posée ici ne doit
+       pas faire reculer le compteur de celui qui vient de la poser */
+    var incoming=pzCleanScores(data.scores,pzPieces.length,pzPlaced,liveRemoteName||liveOtherName());
+    pzScores.Flo=Math.max(pzScores.Flo,incoming.Flo);
+    pzScores.Sara=Math.min(pzPieces.length-pzScores.Flo,Math.max(pzScores.Sara,incoming.Sara));
+  }
   if(data.seconds>=0){
     pzSeconds=Math.floor(data.seconds);
-    $("pz-time").textContent=pzTimeFmt(pzSeconds);
+    pzUpdateTime();
   }
   pzMarkGameStarted();
   if(pzM){
@@ -980,14 +1125,17 @@ function liveApplyPiece(data){
       clearInterval(pzTimer); pzTimer=null;
       pzClearSavedGame();
       var win=$("pz-win");
-      win.textContent="Bravo, vous avez terminé le puzzle ensemble en "+pzTimeFmt(pzSeconds)+" et "+pzMoves+" essais !";
+      win.textContent="Bravo, vous avez terminé le puzzle ensemble en "+pzTimeFmt(pzSeconds)
+        +" et "+pzMoves+" essais ! Pièces posées : "+pzScoreDetailText()+".";
       win.className="win show";
       recordPuzzleScore(pzSeconds,pzPieces.length,PUZZLES[pzImg].name);
-      jingle(); hearts();
+      pzCelebrate(true);
     }else{
-      if(pzMoves>0||pzPlaced>0) pzStartTimer();
+      if(pzMoves>0||pzPlaced>0||pzSeconds>0) pzStartTimer();
       pzSaveGameSoon();
     }
+  }else if(pzSeconds>0){
+    pzStartTimer(); /* le temps de la partie tourne sur les deux écrans */
   }
 }
 /* Envoi de mon curseur/doigt, en coordonnées du plateau (divisées
@@ -1075,6 +1223,7 @@ function liveSetupConnection(conn){
     if(conn!==liveConn) return;
     clearTimeout(liveJoinTimer); liveJoinTimer=null;
     liveConnected=true;
+    pzStats();
     liveLastSeen=Date.now();
     liveStartHeartbeat();
     $("live-chat").classList.add("show");
@@ -1095,6 +1244,7 @@ function liveSetupConnection(conn){
     if(conn!==liveConn||liveIntentionalClose) return;
     var who=liveRemoteName||liveOtherName();
     liveConnected=false;
+    pzStats();
     liveConn=null;
     liveRemoteName="";
     liveRemoteDragIndex=-1;
@@ -1201,6 +1351,7 @@ document.querySelectorAll("[data-live-name]").forEach(function(btn){
     document.querySelectorAll("[data-live-name]").forEach(function(b){
       b.classList.toggle("on",b===btn);
     });
+    pzStats(); /* en solo, le compteur affiche le prénom choisi */
     if(liveConnected) liveSend({type:"hello",name:liveMyName});
     else if(liveRole==="host") liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
   });
@@ -1323,6 +1474,11 @@ document.querySelectorAll("#pz-chooser button[data-pz]").forEach(function(b){
   if(im&&PUZZLES[i]) im.src=PUZZLES[i].src;
 });
 var pzImg=0, pzCols=10, pzRows=10, pzPieces=[], pzPlaced=0, pzMoves=0;
+/* Pièces posées dans le cadre par chacun, Flo contre Sara en douceur :
+   celui qui emboîte un groupe dans le cadre compte toutes ses pièces.
+   Synchronisé dans le salon (instantanés et messages de pièce) et
+   gardé dans la sauvegarde de la partie sur l'appareil. */
+var pzScores={Flo:0,Sara:0};
 var pzSeconds=0, pzTimer=null, pzZ=100, pzM=null, pzDone=false;
 /* Aperçu du modèle et aide dans le cadre : désactivés au départ pour
    ne pas gêner la prise des pièces ; chacun s'active par son bouton
@@ -1437,7 +1593,8 @@ function pzSaveGame(){
   if(entry.custom){
     /* pas d'image gardée : juste de quoi prévenir au retour */
     save={v:2,kind:"custom",cols:pzCols,rows:pzRows,total:total,
-          placed:pzPlaced,moves:pzMoves,seconds:pzSeconds,savedAt:Date.now()};
+          placed:pzPlaced,moves:pzMoves,seconds:pzSeconds,
+          scores:{Flo:pzScores.Flo,Sara:pzScores.Sara},savedAt:Date.now()};
   }else{
     var modes="",edges="",slots=[],loose={};
     pzPieces.forEach(function(piece,i){
@@ -1449,6 +1606,7 @@ function pzSaveGame(){
     });
     save={v:2,kind:"builtin",imageId:entry.id,cols:pzCols,rows:pzRows,total:total,
           placed:pzPlaced,moves:pzMoves,seconds:pzSeconds,z:pzZ,savedAt:Date.now(),
+          scores:{Flo:pzScores.Flo,Sara:pzScores.Sara},
           modes:modes,edges:edges,slots:slots,loose:loose};
   }
   var ok=storageSet(PZ_SAVE_KEY,save);
@@ -1490,7 +1648,7 @@ function pzResumeSaved(){
   $("pz-banner").innerHTML="Partie reprise là où tu t’étais arrêté : "
     +pzPlaced+"/"+pzPieces.length+" pièces déjà placées. Continue !";
   pzSaveStatus("Partie reprise · "+pzPlaced+"/"+pzPieces.length
-    +" pièces placées · temps "+pzTimeFmt(pzSeconds)+" · "+pzMoves+" essais. Elle continue d’être sauvegardée automatiquement sur cet appareil.");
+    +" pièces placées ("+pzScoreDetailText()+") · temps "+pzTimeFmt(pzSeconds)+" · "+pzMoves+" essais. Elle continue d’être sauvegardée automatiquement sur cet appareil.");
   openGame();
   liveBroadcastSnapshot("resume");
 }
@@ -1927,18 +2085,49 @@ function pzSharpenSoon(){
     pzRenderStatic();
   },170);
 }
+/* Compteurs reçus (salon ou sauvegarde) : on ne garde que des nombres
+   entiers plausibles. Sans compteurs (ancienne version), les pièces
+   déjà placées sont comptées pour celui qui envoie / qui reprend. */
+function pzCleanScores(raw,total,fallbackPlaced,fallbackName){
+  var scores={Flo:0,Sara:0};
+  if(raw&&typeof raw==="object"
+      &&typeof raw.Flo==="number"&&isFinite(raw.Flo)
+      &&typeof raw.Sara==="number"&&isFinite(raw.Sara)){
+    scores.Flo=Math.max(0,Math.min(total,Math.floor(raw.Flo)));
+    scores.Sara=Math.max(0,Math.min(total-scores.Flo,Math.floor(raw.Sara)));
+  }else if(fallbackName==="Flo"||fallbackName==="Sara"){
+    scores[fallbackName]=Math.max(0,Math.min(total,Math.floor(fallbackPlaced||0)));
+  }
+  return scores;
+}
+function pzScoreDetailText(){
+  return liveConnected
+    ? "Flo "+pzScores.Flo+" · Sara "+pzScores.Sara
+    : liveMyName+" "+pzScores[liveMyName];
+}
+function pzUpdateTime(){
+  $("pz-time").textContent=pzTimeFmt(pzSeconds);
+  $("pz-time-board").textContent=pzTimeFmt(pzSeconds);
+}
 function pzStats(){
   $("pz-good").textContent=pzPlaced+"/"+pzPieces.length+" pièces";
   $("pz-pct").textContent=(pzPieces.length?Math.round(pzPlaced/pzPieces.length*100):0)+"%";
   $("pz-moves").textContent=pzMoves;
   $("pz-bar").style.width=(pzPieces.length?pzPlaced/pzPieces.length*100:0)+"%";
+  /* en solo, juste son propre compteur ; dans le salon, les deux */
+  $("pz-score-flo").textContent=pzScores.Flo;
+  $("pz-score-sara").textContent=pzScores.Sara;
+  $("pz-score-flo-wrap").hidden=!liveConnected&&liveMyName!=="Flo";
+  $("pz-score-sara-wrap").hidden=!liveConnected&&liveMyName!=="Sara";
+  $("pz-score-detail").textContent=pzScoreDetailText();
+  pzUpdateTime();
 }
 function pzTimeFmt(s){ return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
 function pzStartTimer(){
   if(pzTimer||pzDone) return;
   pzTimer=setInterval(function(){
     pzSeconds++;
-    $("pz-time").textContent=pzTimeFmt(pzSeconds);
+    pzUpdateTime();
     if(pzSeconds%5===0) pzSaveGame(); /* le temps reste à jour dans la sauvegarde */
   },1000);
 }
@@ -1982,10 +2171,13 @@ function pzBuild(rand,restore){
   pzPlaced=restore?restore.placed:0;
   pzMoves=restore?restore.moves:0;
   pzSeconds=restore?restore.seconds:0;
-  pzDone=false; pzZ=restore&&restore.z>100?restore.z:100;
+  pzScores=pzCleanScores(restore?restore.scores:null,pzCols*pzRows,pzPlaced,
+    (restore&&restore.scoreFallback)||liveMyName);
+  pzDone=false; pzCelebrated=false; pzHideCelebration();
+  pzZ=restore&&restore.z>100?restore.z:100;
   pzDrag=null; pzPan=null; pzHintPiece=null; pzKeyPiece=null;
   pzApplyPreview(); pzApplyGhost();
-  clearInterval(pzTimer); pzTimer=null; $("pz-time").textContent=pzTimeFmt(pzSeconds);
+  clearInterval(pzTimer); pzTimer=null; pzUpdateTime();
   pzPieces=[];
   var r,c;
   if(restore){
@@ -2161,10 +2353,11 @@ function pzCheckWin(){
   pzClearSavedGame();
   pzSaveStatus("Puzzle terminé : la sauvegarde de cette partie est effacée, et ton meilleur temps est gardé sur cet appareil.");
   var win=$("pz-win");
-  win.textContent="Bravo, puzzle « "+PUZZLES[pzImg].name+" » terminé en "+pzTimeFmt(pzSeconds)+" et "+pzMoves+" essais ! Envoie ton temps à l'autre pour le défi.";
+  win.textContent="Bravo, puzzle « "+PUZZLES[pzImg].name+" » terminé en "+pzTimeFmt(pzSeconds)
+    +" et "+pzMoves+" essais ! Pièces posées : "+pzScoreDetailText()+".";
   win.className="win show";
   recordPuzzleScore(pzSeconds,pzPieces.length,PUZZLES[pzImg].name);
-  jingle(); hearts();
+  pzCelebrate(true);
 }
 function pzDropPiece(piece,group){
   pzMarkGameStarted();
@@ -2177,6 +2370,7 @@ function pzDropPiece(piece,group){
     pzShiftGroup(group,boardDelta.x,boardDelta.y);
     group.forEach(function(p2){ p2.mode="placed"; });
     pzPlaced+=group.length;
+    pzScores[liveMyName]+=group.length;
     pzClick(true); beep(1047,0.14,0.06);
     var slot=pzSlotCenter(piece);
     pzRenderStatic(pzUnionRegion(before,pzGroupRegion(group))); pzStats();
