@@ -113,7 +113,9 @@
     background:#170e21; border:2px solid #6b4d86;
     box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
   }
-  .pz-ghost{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.16; transition:opacity .25s ease}
+  /* Aide dans le cadre : désactivée au départ (opacity 0), activable
+     par son bouton. Elle ne doit jamais intercepter le toucher. */
+  .pz-ghost{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .25s ease; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none}
   .pz-canvas{
     position:absolute; left:0; top:0; z-index:5; display:block;
     touch-action:none; cursor:grab; -webkit-touch-callout:none;
@@ -155,10 +157,15 @@
     padding:10px 16px; font-weight:800; font-size:.93rem; color:var(--ink);
     box-shadow:0 10px 28px rgba(0,0,0,.4); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   }
+  /* Aperçu de l'image modèle : désactivé au départ, activable par le
+     bouton « Aperçu » de la barre d'outils. Purement visuel : il
+     n'intercepte ni le toucher ni le clic, et il se cache tout seul
+     pendant qu'on déplace une pièce (voir pzApplyPreview). */
   .pz-preview{
     position:absolute; right:12px; top:70px; width:min(240px,44vw); aspect-ratio:1; object-fit:cover;
     border-radius:14px; display:none; z-index:33; box-shadow:var(--shadow);
     border:2px solid rgba(255,255,255,.75); pointer-events:none;
+    user-select:none; -webkit-user-select:none; -webkit-user-drag:none;
   }
   .pz-preview.show{display:block}
   .pz-slot-marker{
@@ -418,7 +425,7 @@
     <div class="pz-viewport" id="pz-scroll">
       <div class="pz-stage" id="pz-stage">
         <div class="pz-board-bg" id="pz-board-bg">
-          <img class="pz-ghost" id="pz-ghost" alt="" />
+          <img class="pz-ghost" id="pz-ghost" alt="" draggable="false" />
         </div>
         <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
         <div class="pz-slot-marker" id="pz-slot-marker"></div>
@@ -432,9 +439,9 @@
         <span id="pz-pct">0%</span><span id="pz-good">0/100 pièces</span>
       </div>
       <div class="pz-pill pz-toolbar" role="group" aria-label="Outils du puzzle">
-        <button type="button" id="pz-model" aria-label="Voir ou cacher l’image modèle">
+        <button type="button" id="pz-model" aria-pressed="false" aria-label="Activer ou désactiver l’aperçu de l’image modèle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
-          <span id="pz-model-label">Aperçu</span>
+          <span id="pz-model-label">Aperçu : non</span>
         </button>
         <button type="button" id="pz-edges" aria-label="Mettre en avant les pièces de bord">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>
@@ -453,7 +460,7 @@
           <span class="pz-fs-label">Plein écran</span>
         </button>
       </div>
-      <img class="pz-preview" id="pz-preview" alt="Modèle complet du puzzle" />
+      <img class="pz-preview" id="pz-preview" alt="Modèle complet du puzzle" draggable="false" />
       <div class="win" id="pz-win" aria-live="polite"></div>
       <p class="pz-banner" id="pz-banner">Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.</p>
       <div class="pz-pill pz-zoom-pill" role="group" aria-label="Zoom du plateau">
@@ -534,11 +541,11 @@
       <span id="daily-puzzle-name" style="font-weight:800; color:var(--muted)"></span>
     </div>
     <div class="row" style="margin-top:10px">
-      <button type="button" class="btn ghost" id="pz-ghost-btn">Sans aide</button>
+      <button type="button" class="btn ghost" id="pz-ghost-btn" aria-pressed="false" aria-label="Activer ou désactiver l’aide image dans le cadre">Aide dans le cadre : non</button>
       <button type="button" class="btn ghost" id="pz-hint">Indice</button>
       <button type="button" class="btn ghost" id="pz-sound">Son : oui</button>
     </div>
-    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur violet.</p>
+    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur violet.</p>
     </div>
   </section>
 
@@ -1252,7 +1259,11 @@ document.querySelectorAll("#pz-chooser button[data-pz]").forEach(function(b){
   if(im&&PUZZLES[i]) im.src=PUZZLES[i].src;
 });
 var pzImg=0, pzCols=10, pzRows=10, pzPieces=[], pzPlaced=0, pzMoves=0;
-var pzSeconds=0, pzTimer=null, pzGhost=true, pzZ=100, pzM=null, pzDone=false;
+var pzSeconds=0, pzTimer=null, pzZ=100, pzM=null, pzDone=false;
+/* Aperçu du modèle et aide dans le cadre : désactivés au départ pour
+   ne pas gêner la prise des pièces ; chacun s'active par son bouton
+   bascule, et le choix reste en place d'un puzzle à l'autre. */
+var pzPreviewOn=false, pzGhost=false;
 var pzStage=$("pz-stage"), pzScroll=$("pz-scroll"), pzCanvas=$("pz-canvas");
 var pzCtx=pzCanvas.getContext("2d");
 var pzStatic=document.createElement("canvas"), pzStaticCtx=pzStatic.getContext("2d");
@@ -1867,6 +1878,25 @@ function pzEdgesLabel(){
   $("pz-edges-label").textContent=pzEdgesOnly?"Toutes les pièces":"Bords d’abord";
   $("pz-edges").classList.toggle("on",pzEdgesOnly);
 }
+/* Aperçu du modèle : visible seulement s'il est activé ET qu'on ne
+   déplace pas une pièce. Dès qu'on attrape une pièce, il se cache
+   pour ne jamais la couvrir ; il revient quand on la repose. Le
+   bouton garde l'état choisi (« Aperçu : oui/non »). */
+function pzApplyPreview(){
+  $("pz-preview").classList.toggle("show",pzPreviewOn&&!pzDrag);
+  $("pz-model-label").textContent=pzPreviewOn?"Aperçu : oui":"Aperçu : non";
+  var btn=$("pz-model");
+  btn.classList.toggle("on",pzPreviewOn);
+  btn.setAttribute("aria-pressed",pzPreviewOn?"true":"false");
+}
+/* Aide image en transparence dans le cadre : même principe, éteinte
+   au départ, bouton bascule clair. */
+function pzApplyGhost(){
+  $("pz-ghost").style.opacity=pzGhost?"0.18":"0";
+  var btn=$("pz-ghost-btn");
+  btn.textContent=pzGhost?"Aide dans le cadre : oui":"Aide dans le cadre : non";
+  btn.setAttribute("aria-pressed",pzGhost?"true":"false");
+}
 function pzBuild(rand,restore){
   pzM=pzMetrics();
   var src=PUZZLES[pzImg].src;
@@ -1878,7 +1908,7 @@ function pzBuild(rand,restore){
     ? "Ta photo est en puzzle ! Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer."
     : "Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
   pzUpdateCropRow();
-  $("pz-preview").classList.remove("show"); $("pz-model-label").textContent="Aperçu"; $("pz-model").classList.remove("on");
+  /* l'aperçu et l'aide gardent l'état choisi par le joueur */
   $("pz-win").className="win"; $("pz-win").textContent="";
   $("pz-slot-marker").style.display="none";
   pzPlaced=restore?restore.placed:0;
@@ -1886,6 +1916,7 @@ function pzBuild(rand,restore){
   pzSeconds=restore?restore.seconds:0;
   pzDone=false; pzZ=restore&&restore.z>100?restore.z:100;
   pzDrag=null; pzPan=null; pzHintPiece=null; pzKeyPiece=null;
+  pzApplyPreview(); pzApplyGhost();
   clearInterval(pzTimer); pzTimer=null; $("pz-time").textContent=pzTimeFmt(pzSeconds);
   pzPieces=[];
   var r,c;
@@ -2140,6 +2171,7 @@ function pzCancelDrag(){
     group.forEach(function(p2){ p2.dragging=false; });
     pzShowMarker(piece,false);
     pzDrag=null;
+    pzApplyPreview(); /* l'aperçu revient s'il était activé */
     pzCanvas.classList.remove("dragging");
     pzStopAutoScroll();
     pzRenderStatic();
@@ -2239,6 +2271,7 @@ pzCanvas.addEventListener("pointerdown",function(ev){
     pzDrag={id:ev.pointerId, piece:piece, group:group, offsets:offsets,
             near:false, snapDelta:null, cx:ev.clientX, cy:ev.clientY, lift:lift,
             dx:p.x-ctr.x, dy:p.y-ctr.y+lift};
+    pzApplyPreview(); /* l'aperçu se cache pendant le déplacement */
     pzCanvas.classList.add("dragging");
     pzMarkGameStarted();
     pzStartTimer();
@@ -2301,6 +2334,7 @@ function pzPointerEnd(ev){
     pzStopAutoScroll();
     pzShowMarker(piece,false);
     pzDropPiece(piece,group);
+    pzApplyPreview(); /* l'aperçu revient s'il était activé */
   }
   if(pzPan&&ev.pointerId===pzPan.id){ pzPan=null; pzCanvas.classList.remove("dragging"); }
 }
@@ -2400,10 +2434,8 @@ $("pz-shuffle").addEventListener("click",function(){
   liveBroadcastSnapshot("shuffle");
 });
 $("pz-model").addEventListener("click",function(){
-  var img=$("pz-preview"), show=!img.classList.contains("show");
-  img.classList.toggle("show",show);
-  $("pz-model-label").textContent=show?"Cacher":"Aperçu";
-  this.classList.toggle("on",show);
+  pzPreviewOn=!pzPreviewOn;
+  pzApplyPreview();
 });
 $("pz-edges").addEventListener("click",function(){
   pzEdgesOnly=!pzEdgesOnly; pzEdgesLabel(); pzRenderStatic();
@@ -2426,8 +2458,7 @@ $("pz-sound").addEventListener("click",function(){
 });
 $("pz-ghost-btn").addEventListener("click",function(){
   pzGhost=!pzGhost;
-  $("pz-ghost").style.opacity=pzGhost?"0.22":"0";
-  this.textContent=pzGhost?"Sans aide":"Avec aide";
+  pzApplyGhost();
 });
 $("pz-hint").addEventListener("click",function(){
   var left=pzPieces.filter(function(piece){ return piece.mode!=="placed"; });
