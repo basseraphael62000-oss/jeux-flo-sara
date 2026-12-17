@@ -116,7 +116,7 @@
   }
   /* Aide dans le cadre : désactivée au départ (opacity 0), activable
      par son bouton. Elle ne doit jamais intercepter le toucher. */
-  .pz-ghost{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .25s ease; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none}
+  .pz-ghost{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; visibility:hidden; transition:opacity .25s ease; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none}
   /* Canevas à la taille de l'écran (pas du plateau entier) : les
      pièces sont dessinées à la résolution réelle de l'écran, au
      zoom courant, donc nettes même en 1 000 pièces et plus. */
@@ -196,6 +196,16 @@
     .pz-pill button{padding:8px 9px; font-size:.88rem; gap:5px}
     .pz-pill svg{width:17px; height:17px}
     .pz-progress-pill{padding:8px 13px}
+  }
+  /* Telephone : les flous d'arriere-plan et les grandes ombres
+     coutent tres cher a recomposer a chaque image pendant qu'on
+     glisse ou pince. On les retire sur ecran tactile, le fond des
+     pastilles est deja presque opaque, le rendu reste le meme. */
+  @media (pointer:coarse){
+    .pz-pill,.pz-banner{backdrop-filter:none; -webkit-backdrop-filter:none}
+    .pz-stage{background:radial-gradient(ellipse at 50% 42%, #2b1a3a 0%, #1e1327 72%)}
+    .pz-board-bg{box-shadow:0 10px 28px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.05)}
+    .remote-cursor,.col-remote-cursor{filter:none}
   }
   .pz-below{max-width:920px; margin:0 auto; padding:18px 16px 4px}
   .pz-sub{font-family:"Baloo 2","Nunito",sans-serif; font-size:1.3rem; font-weight:800; margin:22px 0 10px}
@@ -344,10 +354,10 @@
      quel que soit le zoom (voir livePositionRemoteCursor). */
   .remote-cursor{
     --rc:#ff5c7a;
-    position:absolute; z-index:85; display:none; pointer-events:none;
+    position:absolute; left:0; top:0; z-index:85; display:none; pointer-events:none;
     transform-origin:0 0; color:var(--rc); font-weight:900; font-size:.82rem;
     filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));
-    will-change:left,top,transform;
+    will-change:transform;
   }
   .remote-cursor.show{display:block}
   .remote-cursor svg{display:block; width:24px; height:24px}
@@ -1164,34 +1174,40 @@
   .rpg-head h2{font-size:clamp(1.45rem,5.5vw,1.9rem); font-weight:800}
   .rpg-head p{margin:2px 0 0; color:var(--muted); font-weight:800; font-size:.92rem}
   .rpg-close{margin-left:auto; flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-weight:900}
-  .rpg-faces{display:flex; justify-content:center; gap:26px; margin:16px 0 4px}
-  .rpg-person{display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:900; opacity:.62; transition:opacity .2s ease,transform .2s ease}
-  .rpg-person .face{width:78px; height:78px}
-  .rpg-person.turn{opacity:1; transform:translateY(-3px)}
-  .rpg-person.turn .face.flo{border-color:var(--teal); box-shadow:0 0 0 4px rgba(45,212,191,.25)}
-  .rpg-person.turn .face.sara{border-color:var(--coral); box-shadow:0 0 0 4px rgba(255,92,122,.25)}
-  .rpg-person small{color:var(--muted); font-size:.78rem}
-  .rpg-scene{margin-top:12px; background:rgba(23,16,28,.5); border:1px solid var(--line); border-radius:22px; padding:18px}
-  .rpg-place{display:inline-block; background:var(--pastel4); border-radius:999px; padding:4px 13px; font-weight:900; font-size:.85rem; color:var(--pink)}
-  .rpg-icon{font-size:2.6rem; line-height:1.15; text-align:center; margin:8px 0 2px}
-  .rpg-text{font-size:1.06rem; font-weight:700; margin:8px 0 0}
-  .rpg-log{margin:14px 0 0; display:grid; gap:7px}
-  .rpg-log div{background:var(--card2); border-radius:14px; padding:8px 12px; font-weight:800; font-size:.92rem}
-  .rpg-log b.flo{color:var(--teal)} .rpg-log b.sara{color:var(--pink)}
   .rpg-hud{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0}
   .rpg-chip{background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-weight:900; font-size:.9rem}
   .rpg-chip.hearts{color:var(--pink)}
-  .rpg-turn{font-weight:900; margin:16px 0 9px}
-  .rpg-choices{display:grid; gap:10px}
-  .rpg-choice{text-align:left; border:2px solid var(--line); background:var(--card2); color:var(--ink); border-radius:17px; padding:13px 16px; font-weight:900; font-size:1rem; min-height:54px}
-  .rpg-choice:hover:not(:disabled){border-color:var(--coral)}
-  .rpg-choice:disabled{opacity:.45; cursor:default}
-  .rpg-foot{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px}
+  .rpg-foot{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px}
   .rpg-presence{color:var(--muted); font-weight:800; font-size:.88rem; flex:1; min-width:180px}
-  @media (max-width:520px){ .who-grid{gap:10px} .face{width:76px;height:76px} .rpg-faces{gap:18px} .rpg-scene{padding:15px} }
+  /* Carte du jeu secret : Flo part d'Arras, Sara de Salou, ils se
+     deplacent librement (joystick, fleches ou toucher pour marcher),
+     visitent les endroits et ramassent coeurs et objets. */
+  .map-wrap{position:relative; margin-top:14px; aspect-ratio:800/560; border-radius:22px; overflow:hidden; border:2px solid #6b4d86; background:#79c25f; touch-action:none; outline:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  .map-wrap:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
+  .map-canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .map-char{position:absolute; left:0; top:0; width:46px; z-index:5; pointer-events:none; will-change:transform; text-align:center}
+  .map-char .face{width:46px; height:46px; border-width:3px; display:block; margin:0 auto}
+  .map-char.flo .face{border-color:var(--teal); background-position:60% 6%}
+  .map-char.sara .face{border-color:var(--coral)}
+  .map-char b{display:inline-block; margin-top:2px; padding:1px 9px; border-radius:999px; color:#fff; font-size:.78rem; line-height:1.35; box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .map-char.flo b{background:#0d9488}
+  .map-char.sara b{background:#ff5c7a}
+  .map-char.moving .face{animation:map-bob .32s ease-in-out infinite alternate}
+  @keyframes map-bob{from{transform:translateY(0)} to{transform:translateY(-4px)}}
+  .map-controls{display:flex; gap:16px; align-items:center; margin-top:14px}
+  .map-joy{position:relative; flex:none; width:124px; height:124px; border-radius:50%; border:2px solid var(--line); background:rgba(23,16,28,.55); touch-action:none; user-select:none; -webkit-user-select:none}
+  .map-joy::before,.map-joy::after{content:""; position:absolute; background:rgba(247,238,245,.16); border-radius:999px}
+  .map-joy::before{left:50%; top:10px; bottom:10px; width:2px; margin-left:-1px}
+  .map-joy::after{top:50%; left:10px; right:10px; height:2px; margin-top:-1px}
+  .map-knob{position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:var(--coral); border:3px solid rgba(255,255,255,.8); box-shadow:0 6px 18px rgba(0,0,0,.45); z-index:1}
+  .map-side{flex:1; min-width:0}
+  .map-msg{margin:0; font-weight:900; font-size:1.02rem; min-height:2.6em}
+  .map-hint{margin:6px 0 0; color:var(--muted); font-weight:800; font-size:.88rem}
+  @media (max-width:520px){ .who-grid{gap:10px} .face{width:76px;height:76px} .map-joy{width:112px;height:112px} .map-char{width:42px} .map-char .face{width:42px;height:42px} }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .secret-heart{animation:none}
+    .map-char.moving .face{animation:none}
     .pz-slot-marker{animation:none}
     .pz-celebrate-card{animation:none}
   }
@@ -1215,11 +1231,33 @@
     <div class="rpg-head">
       <div>
         <h2 id="rpg-title">✦ Le jeu secret</h2>
-        <p>La petite aventure de Flo et Sara, à choix, à tour de rôle.</p>
+        <p>Déplace ton personnage sur la carte, d’Arras à Salou : visite les endroits, ramasse les cœurs et retrouvez-vous&nbsp;!</p>
       </div>
       <button type="button" class="rpg-close" id="rpg-close" aria-label="Fermer le jeu secret">✕</button>
     </div>
-    <div id="rpg-content"></div>
+    <div id="rpg-content">
+      <div class="rpg-hud">
+        <span class="rpg-chip hearts" id="map-hearts">♥ 0/12</span>
+        <span class="rpg-chip" id="map-places">📍 0/9 endroits</span>
+        <span class="rpg-chip" id="map-objects" hidden></span>
+      </div>
+      <div class="map-wrap" id="map-wrap" tabindex="0" role="application" aria-label="Carte du jeu secret : déplace ton personnage avec le joystick, les flèches du clavier, ou en touchant la carte. Visite les endroits et ramasse les cœurs.">
+        <canvas class="map-canvas" id="map-canvas" aria-hidden="true"></canvas>
+        <div class="map-char flo" id="map-char-flo" aria-hidden="true"><span class="face flo"></span><b>Flo</b></div>
+        <div class="map-char sara" id="map-char-sara" aria-hidden="true"><span class="face sara"></span><b>Sara</b></div>
+      </div>
+      <div class="map-controls">
+        <div class="map-joy" id="map-joy" aria-label="Joystick : glisse pour déplacer ton personnage"><div class="map-knob" id="map-knob"></div></div>
+        <div class="map-side">
+          <p class="map-msg" id="map-msg" aria-live="polite"></p>
+          <p class="map-hint">Joystick, flèches du clavier, ou touche la carte pour marcher jusqu’à un endroit.</p>
+        </div>
+      </div>
+      <div class="rpg-foot">
+        <span class="rpg-presence" id="map-presence"></span>
+        <button type="button" class="btn ghost" id="map-restart">↺ Recommencer la balade</button>
+      </div>
+    </div>
   </div>
 </div>
 <div class="menu-wrap">
@@ -1968,6 +2006,7 @@ function liveHideRemoteCursor(){
   if(liveCursorAnimId){ cancelAnimationFrame(liveCursorAnimId); liveCursorAnimId=null; }
   $("live-remote-cursor").classList.remove("show");
 }
+var liveCursorShownName="";
 function livePositionRemoteCursor(){
   var el=$("live-remote-cursor");
   if(!liveRemoteCursorPos||typeof pzM==="undefined"||!pzM){
@@ -1976,12 +2015,18 @@ function livePositionRemoteCursor(){
   }
   /* Position convertie en coordonnées d'écran : le curseur reste au
      bon endroit des pièces, quel que soit le zoom ou le déplacement
-     de vue de chacun, et garde la même taille à l'écran. */
-  el.style.left=(pzCam.tx+liveRemoteCursorPos.x*pzM.B*pzZoom)+"px";
-  el.style.top=(pzCam.ty+liveRemoteCursorPos.y*pzM.B*pzZoom)+"px";
-  el.style.transform="translate(-2px,-2px)";
-  el.style.setProperty("--rc",liveRemoteColor());
-  $("live-remote-cursor-name").textContent=liveRemoteName||liveOtherName();
+     de vue de chacun, et garde la même taille à l'écran. Un seul
+     transform (pas de left/top) : aucun recalcul de mise en page,
+     meme appele a chaque image pendant un glissement. */
+  var x=pzCam.tx+liveRemoteCursorPos.x*pzM.B*pzZoom-2;
+  var y=pzCam.ty+liveRemoteCursorPos.y*pzM.B*pzZoom-2;
+  el.style.transform="translate3d("+x+"px,"+y+"px,0)";
+  var name=liveRemoteName||liveOtherName();
+  if(name!==liveCursorShownName){
+    liveCursorShownName=name;
+    el.style.setProperty("--rc",liveRemoteColor());
+    $("live-remote-cursor-name").textContent=name;
+  }
   el.classList.add("show");
 }
 /* Glissement doux vers la dernière position reçue : les positions
@@ -2217,7 +2262,7 @@ function liveApplyPiece(data){
       h:Math.max(oldBox.y+oldBox.h,newBox.y+newBox.h)-Math.min(oldBox.y,newBox.y)
     }:null);
   }
-  pzStats();
+  if(data.type!=="drag") pzStats();
   if(data.type==="piece"){
     if(pzPlaced>=pzPieces.length&&!pzDone){
       pzDone=true; pzGameStarted=false;
@@ -2240,12 +2285,12 @@ function liveApplyPiece(data){
 /* Envoi de mon curseur/doigt, en coordonnées du plateau (divisées
    par la taille du cadre) : l'autre le replace exactement au même
    endroit des pièces, même si son zoom et sa vue sont différents.
-   Limité à environ 25 envois par seconde pour rester léger ;
+   Limité à environ 16 envois par seconde pour rester léger ;
    l'interpolation chez l'autre fait le reste de la fluidité. */
 function liveBroadcastCursor(x,y,force){
   if(!liveConnected||!pzM) return;
   var now=Date.now();
-  if(!force&&now-liveLastCursorSent<40) return;
+  if(!force&&now-liveLastCursorSent<60) return;
   liveLastCursorSent=now;
   liveSend({type:"cursor",x:x/pzM.B,y:y/pzM.B});
 }
@@ -2938,14 +2983,28 @@ var pzSeconds=0, pzTimer=null, pzZ=100, pzM=null, pzDone=false;
    bascule, et le choix reste en place d'un puzzle à l'autre. */
 var pzPreviewOn=false, pzGhost=false;
 var pzStage=$("pz-stage"), pzScroll=$("pz-scroll"), pzCanvas=$("pz-canvas");
-var pzCtx=pzCanvas.getContext("2d");
+/* desynchronized : le canevas suit le doigt sans attendre la
+   composition complete de la page (Chrome Android surtout). */
+var pzCtx=pzCanvas.getContext("2d",{desynchronized:true});
 var pzStatic=document.createElement("canvas"), pzStaticCtx=pzStatic.getContext("2d");
+/* Ecran tactile (telephone) : rendu allege, voir pzSizeCanvas,
+   pzRenderStatic et pzDrawPiece. L'ordinateur garde le rendu plein. */
+var pzCoarse=!!(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
+var pzDrawQueued=false, pzLastStaticAt=0, pzGestureUntil=0;
+var pzRectCache=null;
+function pzCanvasRect(){
+  if(!pzRectCache) pzRectCache=pzCanvas.getBoundingClientRect();
+  return pzRectCache;
+}
+window.addEventListener("resize",function(){ pzRectCache=null; },{passive:true});
+window.addEventListener("scroll",function(){ pzRectCache=null; },{passive:true});
+document.addEventListener("fullscreenchange",function(){ pzRectCache=null; });
 var pzZoom=0.5, pzZoomBase=0.5, pzDrag=null, pzPan=null;
 var pzDpr=1, pzStaticRect=null, pzStaticZoom=0, pzMarkerPiece=null;
 var pzCam={tx:0,ty:0}, pzCamTouched=false, pzSharpenTimer=null;
 var pzPointers={}, pzPinch=null, pzAutoScrollId=null;
 var pzHintPiece=null, pzKeyPiece=null, pzEdgesOnly=false;
-var pzImage=null, pzImageSrc="";
+var pzImage=null, pzImageSrc="", pzImageReady=null, pzImgMeta=null;
 
 /* ---------- sauvegarde automatique de la partie en cours ----------
    Images du jeu : image, nombre de pièces, pièces placées, positions
@@ -3205,7 +3264,7 @@ function pzMaybeLoadExternal(entry){
       /* toujours sur ce puzzle : on redécoupe les pièces dans la
          très grande image, sans toucher à la partie en cours */
       if(PUZZLES[pzImg]===entry&&pzPieces.length&&pzM){
-        $("pz-ghost").src=data;
+        if(pzGhost) $("pz-ghost").src=data;
         pzEnsureImage(data);
         pzRenderStatic();
       }
@@ -3226,8 +3285,35 @@ function pzPieceSrc(){
 function pzEnsureImage(src){
   if(pzImageSrc!==src){
     pzImageSrc=src;
+    pzImageReady=null; pzImgMeta=null;
     pzImage=new Image();
-    pzImage.onload=function(){ if(pzImageSrc===src&&pzPieces.length&&pzM) pzRenderStatic(); };
+    pzImage.onload=function(){
+      if(pzImageSrc!==src) return;
+      /* Telephone : la tres grande image (3 200 px) est reduite une
+         seule fois a 2 048 px, la taille utile sur un ecran de
+         telephone. Les pieces sont ensuite decoupees dans cette
+         copie : meme nettete a l'ecran, beaucoup moins de memoire
+         et de travail a chaque piece dessinee. */
+      var img=pzImage, nw=img.naturalWidth, nh=img.naturalHeight;
+      var cap=pzCoarse?2048:0;
+      if(cap&&Math.max(nw,nh)>cap){
+        var k=cap/Math.max(nw,nh);
+        var c=document.createElement("canvas");
+        c.width=Math.max(2,Math.round(nw*k));
+        c.height=Math.max(2,Math.round(nh*k));
+        var cx=c.getContext("2d");
+        cx.imageSmoothingEnabled=true; cx.imageSmoothingQuality="high";
+        cx.drawImage(img,0,0,c.width,c.height);
+        pzImageReady=c;
+      }else{
+        pzImageReady=img;
+      }
+      var W=pzImageReady.naturalWidth||pzImageReady.width;
+      var H=pzImageReady.naturalHeight||pzImageReady.height;
+      var S=Math.min(W,H);
+      pzImgMeta={S:S,ox:(W-S)/2,oy:(H-S)/2};
+      if(pzPieces.length&&pzM) pzRenderStatic();
+    };
     pzImage.onerror=function(){
       if(pzImageSrc!==src) return;
       /* image externe illisible ou grande image introuvable : on
@@ -3242,7 +3328,7 @@ function pzEnsureImage(src){
     };
     pzImage.src=src;
   }
-  return (pzImage&&pzImage.complete&&pzImage.naturalWidth)?pzImage:null;
+  return pzImageReady;
 }
 /* Le plateau est un monde fixe : le cadre (1000 unités) au centre,
    et les pièces libres éparpillées tout autour, sur la même surface.
@@ -3349,16 +3435,18 @@ function pzTraceEdge(ctx,x,y,dx,dy,nx,ny,L,depth,sign,variant,reverse){
 }
 function pzTracePiece(ctx,piece,cx,cy,s){
   var m=pzM, w=m.pw*s, h=m.ph*s, x=cx-w/2, y=cy-h/2, e=piece.e;
+  /* formes des 4 bords calculees une seule fois par piece */
+  if(!piece.ev) piece.ev=[
+    pzEdgeVariant(false,piece.r-1,piece.c),
+    pzEdgeVariant(true,piece.r,piece.c),
+    pzEdgeVariant(false,piece.r,piece.c),
+    pzEdgeVariant(true,piece.r,piece.c-1)];
   ctx.beginPath();
   ctx.moveTo(x,y);
-  pzTraceEdge(ctx,x,y, 1,0, 0,-1, w, m.tabY*s, e.top,
-    pzEdgeVariant(false,piece.r-1,piece.c), false);
-  pzTraceEdge(ctx,x+w,y, 0,1, 1,0, h, m.tabX*s, e.right,
-    pzEdgeVariant(true,piece.r,piece.c), false);
-  pzTraceEdge(ctx,x+w,y+h, -1,0, 0,1, w, m.tabY*s, e.bottom,
-    pzEdgeVariant(false,piece.r,piece.c), true);
-  pzTraceEdge(ctx,x,y+h, 0,-1, -1,0, h, m.tabX*s, e.left,
-    pzEdgeVariant(true,piece.r,piece.c-1), true);
+  pzTraceEdge(ctx,x,y, 1,0, 0,-1, w, m.tabY*s, e.top, piece.ev[0], false);
+  pzTraceEdge(ctx,x+w,y, 0,1, 1,0, h, m.tabX*s, e.right, piece.ev[1], false);
+  pzTraceEdge(ctx,x+w,y+h, -1,0, 0,1, w, m.tabY*s, e.bottom, piece.ev[2], true);
+  pzTraceEdge(ctx,x,y+h, 0,-1, -1,0, h, m.tabX*s, e.left, piece.ev[3], true);
   ctx.closePath();
   return {x:x,y:y,w:w,h:h};
 }
@@ -3370,13 +3458,29 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   /* relief : ombre portée douce, plus marquée quand on tient la pièce.
      En très grand nombre de pièces, on la réserve aux pièces tenues
      pour garder l'affichage fluide. */
-  if(piece.dragging||piece.remoteDragging||(piece.mode!=="placed"&&pzPieces.length<=1000)){
+  if(piece.dragging||piece.remoteDragging){
     ctx.save();
-    ctx.shadowColor=piece.dragging?"rgba(0,0,0,.5)":"rgba(0,0,0,.34)";
-    ctx.shadowBlur=(piece.dragging?18:8)*pzDpr;
-    ctx.shadowOffsetY=(piece.dragging?10:4)*pzDpr;
+    ctx.shadowColor="rgba(0,0,0,.5)";
+    ctx.shadowBlur=(pzCoarse?10:18)*pzDpr;
+    ctx.shadowOffsetY=(pzCoarse?6:10)*pzDpr;
     ctx.fillStyle="#fff"; ctx.fill();
     ctx.restore();
+  }else if(piece.mode!=="placed"&&pzPieces.length<=1000){
+    if(pzCoarse){
+      /* Telephone : pas d'ombre floue sur chaque piece (tres lente
+         a 500 pieces), juste un decalage sombre qui donne le relief. */
+      ctx.save();
+      ctx.translate(0,Math.min(m.ph*0.07,3.2/pzZoom));
+      ctx.fillStyle="rgba(0,0,0,.38)"; ctx.fill();
+      ctx.restore();
+    }else{
+      ctx.save();
+      ctx.shadowColor="rgba(0,0,0,.34)";
+      ctx.shadowBlur=8*pzDpr;
+      ctx.shadowOffsetY=4*pzDpr;
+      ctx.fillStyle="#fff"; ctx.fill();
+      ctx.restore();
+    }
   }
   ctx.save();
   if(dim) ctx.globalAlpha=0.25;
@@ -3384,9 +3488,8 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   var img=pzEnsureImage(pzPieceSrc());
   var dx=box.x-m.tabX*s, dy=box.y-m.tabY*s;
   var dw=box.w+2*m.tabX*s, dh=box.h+2*m.tabY*s;
-  if(img){
-    var S=Math.min(img.naturalWidth,img.naturalHeight);
-    var ox=(img.naturalWidth-S)/2, oy=(img.naturalHeight-S)/2;
+  if(img&&pzImgMeta){
+    var S=pzImgMeta.S, ox=pzImgMeta.ox, oy=pzImgMeta.oy;
     ctx.drawImage(img,
       ox+(piece.c*m.pw-m.tabX)/m.B*S, oy+(piece.r*m.ph-m.tabY)/m.B*S,
       (m.pw+2*m.tabX)/m.B*S, (m.ph+2*m.tabY)/m.B*S,
@@ -3414,7 +3517,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   ctx.stroke();
   /* reflet du dessus dès que la pièce est assez grande à l'écran,
      même en 1 500 pièces et plus : on voit bien sa forme */
-  if(piece.mode!=="placed"&&m.pw*pzZoom>14){
+  if(piece.mode!=="placed"&&m.pw*pzZoom>(pzCoarse?22:14)){
     ctx.save(); ctx.translate(0,-1/pzZoom);
     ctx.strokeStyle="rgba(255,255,255,.22)"; ctx.lineWidth=1/pzZoom; ctx.stroke();
     ctx.restore();
@@ -3448,8 +3551,10 @@ function pzSortedPieces(){
 function pzSizeCanvas(){
   var vw=pzScroll.clientWidth, vh=pzScroll.clientHeight;
   if(vw<10||vh<10) return false;
-  var d=Math.min(3,window.devicePixelRatio||1);
-  var cap=Math.sqrt(12000000/(vw*vh));
+  /* Telephone : 2 pixels par point CSS suffisent pour une image
+     nette, et le canevas pese 2,25 fois moins qu'en 3. */
+  var d=Math.min(pzCoarse?2:3,window.devicePixelRatio||1);
+  var cap=Math.sqrt((pzCoarse?6000000:12000000)/(vw*vh));
   if(d>cap) d=Math.max(1,cap);
   pzDpr=d;
   var w=Math.round(vw*d), h=Math.round(vh*d);
@@ -3475,7 +3580,7 @@ function pzStaticTransform(ctx){
   ctx.setTransform(pzZoom*pzDpr,0,0,pzZoom*pzDpr,
     -pzStaticRect.x*pzZoom*pzDpr,-pzStaticRect.y*pzZoom*pzDpr);
   ctx.imageSmoothingEnabled=true;
-  ctx.imageSmoothingQuality="high";
+  ctx.imageSmoothingQuality=pzCoarse?"medium":"high";
 }
 /* Redessine la copie statique, en entier ou juste une zone (après
    avoir pris ou posé une pièce) : en 3 000 pièces, tout redessiner
@@ -3483,6 +3588,7 @@ function pzStaticTransform(ctx){
    la zone couverte sont dessinées. */
 function pzRenderStatic(region){
   if(!pzM) return;
+  pzLastStaticAt=Date.now();
   pzSizeCanvas();
   var ctx=pzStaticCtx;
   var zoomOk=pzStaticRect&&Math.abs(pzStaticZoom-pzZoom)<0.000001;
@@ -3506,10 +3612,14 @@ function pzRenderStatic(region){
     }
   }
   var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
-  var factor=2.2;
+  /* Telephone : marge plus petite autour de l'ecran (1,55 fois
+     l'ecran au lieu de 2,2) : la copie en cache pese moitie moins,
+     et elle est refaite des qu'on sort de la marge. */
+  var factor=pzCoarse?1.55:2.2;
+  var maxPx=pzCoarse?7000000:16000000;
   var est=(vw*factor*pzDpr)*(vh*factor*pzDpr);
-  if(est>16000000) factor*=Math.sqrt(16000000/est);
-  factor=Math.max(1.2,factor);
+  if(est>maxPx) factor*=Math.sqrt(maxPx/est);
+  factor=Math.max(1.25,factor);
   pzStaticRect=pzVisibleRect(factor);
   pzStaticZoom=pzZoom;
   pzStatic.width=Math.max(2,Math.round(pzStaticRect.w*pzZoom*pzDpr));
@@ -3541,7 +3651,20 @@ function pzSnapEffect(x,y,group){
   }
   requestAnimationFrame(step);
 }
+/* Un seul dessin par image affichee, meme si le doigt envoie
+   plusieurs positions entre deux images : glisser et pincer
+   restent fluides sans dessiner pour rien. */
+function pzRequestDraw(){
+  if(pzDrawQueued) return;
+  pzDrawQueued=true;
+  requestAnimationFrame(function(){
+    if(!pzDrawQueued) return;
+    pzDrawQueued=false;
+    pzDraw();
+  });
+}
 function pzDraw(){
+  pzDrawQueued=false;
   if(!pzM) return;
   if(pzSizeCanvas()){ pzRenderStatic(); return; }
   pzCtx.setTransform(1,0,0,1,0,0);
@@ -3560,7 +3683,7 @@ function pzDraw(){
   }
   pzCtx.setTransform(pzZoom*pzDpr,0,0,pzZoom*pzDpr,pzCam.tx*pzDpr,pzCam.ty*pzDpr);
   pzCtx.imageSmoothingEnabled=true;
-  pzCtx.imageSmoothingQuality="high";
+  pzCtx.imageSmoothingQuality=pzCoarse?"medium":"high";
   if(pzSettle){
     var st=(Date.now()-pzSettle.start)/260;
     if(st<1){
@@ -3624,13 +3747,27 @@ function pzClampCam(){
 }
 function pzApplyCam(){
   pzClampCam();
-  pzStage.style.transform="translate("+pzCam.tx+"px,"+pzCam.ty+"px) scale("+pzZoom+")";
+  pzStage.style.transform="translate3d("+pzCam.tx+"px,"+pzCam.ty+"px,0) scale("+pzZoom+")";
   pzZoomUI();
   if(liveRemoteCursorPos) livePositionRemoteCursor();
   pzPositionMarker();
   if(pzM&&pzPieces.length){
-    if(!pzStaticRect||!pzStaticCoversView()) pzRenderStatic();
-    else pzDraw();
+    if(!pzStaticRect) pzRenderStatic();
+    else if(pzStaticCoversView()) pzRequestDraw();
+    else if(pzPinch||pzPan||pzDrag||Date.now()<pzGestureUntil){
+      /* Pendant le geste, on montre la copie en cache telle quelle
+         et on la redessine nette juste apres, au lieu de tout
+         redessiner a chaque mouvement du doigt (la cause du lag
+         au pincement et au glissement du fond). Si on part loin
+         hors de la marge, on refait la copie, au plus 3 fois par
+         seconde. */
+      var v=pzVisibleRect(1), r=pzStaticRect;
+      var cx=v.x+v.w/2, cy=v.y+v.h/2;
+      if((cx<r.x||cx>r.x+r.w||cy<r.y||cy>r.y+r.h)
+         &&Date.now()-pzLastStaticAt>320) pzRenderStatic();
+      else { pzRequestDraw(); pzSharpenSoon(); }
+    }
+    else pzRenderStatic();
   }
 }
 function pzFitK(factorW,factorH){
@@ -3683,7 +3820,7 @@ function pzSharpenSoon(){
     if(pzSizeCanvas()||!pzStaticRect||
        Math.abs(pzStaticZoom-pzZoom)>0.000001||!pzStaticCoversView())
       pzRenderStatic();
-  },140);
+  },pzCoarse?110:140);
 }
 /* Compteurs reçus (salon ou sauvegarde) : on ne garde que des nombres
    entiers plausibles. Sans compteurs (ancienne version), les pièces
@@ -3749,7 +3886,10 @@ function pzApplyPreview(){
 /* Aide image en transparence dans le cadre : même principe, éteinte
    au départ, bouton bascule clair. */
 function pzApplyGhost(){
-  $("pz-ghost").style.opacity=pzGhost?"0.18":"0";
+  var ghost=$("pz-ghost");
+  if(pzGhost) ghost.src=pzPieceSrc();
+  ghost.style.visibility=pzGhost?"visible":"hidden";
+  ghost.style.opacity=pzGhost?"0.18":"0";
   var btn=$("pz-ghost-btn");
   btn.textContent=pzGhost?"Aide dans le cadre : oui":"Aide dans le cadre : non";
   btn.setAttribute("aria-pressed",pzGhost?"true":"false");
@@ -3757,7 +3897,8 @@ function pzApplyGhost(){
 function pzBuild(rand,restore){
   pzM=pzMetrics();
   var src=PUZZLES[pzImg].src;
-  $("pz-ghost").src=pzPieceSrc(); $("pz-preview").src=src;
+  if(pzGhost) $("pz-ghost").src=pzPieceSrc();
+  $("pz-preview").src=src;
   document.querySelectorAll("#pz-chooser button[data-pz]").forEach(function(b){
     b.classList.toggle("on",parseInt(b.getAttribute("data-pz"),10)===pzImg);
   });
@@ -4000,7 +4141,7 @@ function pzDropPiece(piece,group){
   pzBroadcastGroup(group,"piece");
 }
 function pzPos(ev){
-  var rect=pzCanvas.getBoundingClientRect();
+  var rect=pzCanvasRect();
   return {x:(ev.clientX-rect.left-pzCam.tx)/pzZoom,
           y:(ev.clientY-rect.top-pzCam.ty)/pzZoom};
 }
@@ -4064,7 +4205,7 @@ function pzDragMove(clientX,clientY){
      pzDrag.dx/dy est le point exact où la pièce a été attrapée, dans
      les coordonnées du plateau : la pièce reste donc sous le curseur
      ou le doigt, à cet endroit précis, à tous les zooms. */
-  var rect=pzCanvas.getBoundingClientRect();
+  var rect=pzCanvasRect();
   var x=(clientX-rect.left-pzCam.tx)/pzZoom-pzDrag.dx;
   var y=(clientY-rect.top-pzCam.ty)/pzZoom-pzDrag.dy;
   function place(px,py){
@@ -4081,9 +4222,9 @@ function pzDragMove(clientX,clientY){
   pzDrag.snapDelta=delta;
   pzDrag.near=!!delta;
   /* aucun halo-indice sur l'emplacement : seul l'aimant se sent */
-  pzDraw();
+  pzRequestDraw();
   var now=Date.now();
-  if(now-liveLastDragSent>=60){
+  if(now-liveLastDragSent>=80){
     liveLastDragSent=now;
     pzBroadcastGroup(pzDrag.group,"drag");
   }
@@ -4104,6 +4245,7 @@ function pzAutoScrollStep(){
     pzCam.tx+=vx; pzCam.ty+=vy; pzCamTouched=true;
     pzApplyCam();
     pzDragMove(pzDrag.cx,pzDrag.cy);
+    pzDraw(); /* deja dans une image : dessin immediat, sans retard */
     /* le doigt ne bouge pas mais la vue glisse dessous : le curseur
        a changé d'endroit sur le plateau, on le renvoie à l'autre */
     var cursorPos=pzPos({clientX:pzDrag.cx,clientY:pzDrag.cy});
@@ -4201,7 +4343,7 @@ pzCanvas.addEventListener("pointermove",function(ev){
     var d=Math.hypot(a.x-b.x,a.y-b.y)||1;
     /* pincement : le point du plateau sous les doigts y reste,
        et déplacer les deux doigts ensemble déplace la vue */
-    var rect=pzScroll.getBoundingClientRect();
+    var rect=pzCanvasRect();
     var k=Math.max(pzZoomMin(),Math.min(pzZoomMax(),pzPinch.zoom*d/pzPinch.d));
     var wx=(pzPinch.mx-rect.left-pzPinch.tx)/pzPinch.zoom;
     var wy=(pzPinch.my-rect.top-pzPinch.ty)/pzPinch.zoom;
@@ -4225,7 +4367,10 @@ pzCanvas.addEventListener("pointermove",function(ev){
 function pzPointerEnd(ev){
   delete pzPointers[ev.pointerId];
   if(pzPinch){
-    if(Object.keys(pzPointers).length<2) pzPinch=null;
+    if(Object.keys(pzPointers).length<2){
+      pzPinch=null;
+      pzSharpenSoon(); /* copie redessinee nette des la fin du pincement */
+    }
     return;
   }
   if(pzDrag&&ev.pointerId===pzDrag.id){
@@ -4238,7 +4383,10 @@ function pzPointerEnd(ev){
     pzDropPiece(piece,group);
     pzApplyPreview(); /* l'aperçu revient s'il était activé */
   }
-  if(pzPan&&ev.pointerId===pzPan.id){ pzPan=null; pzCanvas.classList.remove("dragging"); }
+  if(pzPan&&ev.pointerId===pzPan.id){
+    pzPan=null; pzCanvas.classList.remove("dragging");
+    if(pzM&&pzPieces.length&&(!pzStaticRect||!pzStaticCoversView())) pzRenderStatic();
+  }
   /* doigt levé : plus de curseur à montrer chez l'autre (à la
      souris, il reste visible tant qu'elle est sur le plateau) */
   if(ev.pointerType==="touch") liveBroadcastCursorHide();
@@ -4251,6 +4399,7 @@ pzCanvas.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
 pzCanvas.addEventListener("wheel",function(ev){
   if(!ev.ctrlKey&&!ev.metaKey&&ev.deltaY>0&&pzZoom<=pzZoomMin()*1.03) return;
   ev.preventDefault();
+  pzGestureUntil=Date.now()+180;
   var factor=Math.exp(-ev.deltaY*(ev.ctrlKey||ev.metaKey?0.01:0.0016));
   pzApplyZoom(pzZoom*factor,ev.clientX,ev.clientY);
 },{passive:false});
@@ -4378,8 +4527,11 @@ $("pz-hint").addEventListener("click",function(){
    Molette, pincement à deux doigts, boutons − / + discrets et
    « Tout voir » : la caméra glisse et zoome sur le plateau, le
    point regardé reste au même endroit de l'écran. */
+var pzZoomPctShown=-1;
 function pzZoomUI(){
   var pct=Math.round(pzZoom/pzZoomBase*100);
+  if(pct===pzZoomPctShown) return;
+  pzZoomPctShown=pct;
   $("pz-zoom-text").textContent=pct+"%";
   $("pz-zoom-in").disabled=pzZoom>=pzZoomMax()-0.001;
   $("pz-zoom-out").disabled=pzZoom<=pzZoomMin()+0.001;
@@ -4388,7 +4540,7 @@ function pzApplyZoom(newZoom,anchorX,anchorY){
   if(!pzM) return;
   newZoom=Math.max(pzZoomMin(),Math.min(pzZoomMax(),newZoom));
   if(Math.abs(newZoom-pzZoom)<0.0005){ pzZoomUI(); return; }
-  var rect=pzScroll.getBoundingClientRect();
+  var rect=pzCanvasRect();
   if(anchorX==null||anchorY==null){
     anchorX=rect.left+rect.width/2;
     anchorY=rect.top+rect.height/2;
@@ -7561,150 +7713,330 @@ $("menu-who").addEventListener("click",function(){
   openWho();
 });
 
-/* ================= LE JEU SECRET =================
+/* ================= LE JEU SECRET : LA CARTE =================
    Caché dans le ♥ du titre (et celui du bas de page) : un toucher
-   ouvre une autre fenêtre, la petite aventure à choix de Flo et
-   Sara. Dans le salon, l'autre entre dans la même fenêtre et vous
-   choisissez à tour de rôle, chacun son personnage ; en solo, on
-   peut jouer pour les deux en attendant l'autre. */
-var RPG_SCENES={
-  depart:{place:"Arras, un matin de janvier",icon:"🧳",who:"Flo",
-    text:"Flo boucle son sac à Arras. Direction Salou, retrouver Sara ! Sur la table, deux trésors à emporter : un petit chaton en peluche, et une lettre qu'il a écrite hier soir.",
-    choices:[
-      {label:"🧸 Prendre le chaton en peluche",next:"gare",hearts:1,item:"🧸 Chaton en peluche",reply:"Flo glisse le chaton dans son sac : « Sara va l'adorer. »"},
-      {label:"💌 Prendre la lettre",next:"gare",hearts:1,item:"💌 La lettre de Flo",reply:"Flo plie la lettre contre son cœur : « Je la lui lirai en vrai. »"},
-      {label:"🎒 Prendre les deux, évidemment",next:"gare",hearts:2,item:"🧸 Chaton + 💌 lettre",reply:"Flo prend tout. On ne choisit pas entre les trésors !"}]},
-  gare:{place:"Le train file vers le sud",icon:"🚆",who:"Sara",
-    text:"À Salou, Sara regarde la mer en attendant. Son téléphone vibre : Flo est en route ! Elle a le temps de préparer une surprise avant son arrivée.",
-    choices:[
-      {label:"🍓 Préparer des fraises et du chocolat",next:"route",hearts:1,item:"🍓 Fraises de Sara",reply:"Sara prépare les fraises : « Son dessert préféré, enfin presque. »"},
-      {label:"🌸 Cueillir des fleurs du jardin",next:"route",hearts:1,item:"🌸 Fleurs de Sara",reply:"Sara compose un petit bouquet aux couleurs du soleil."},
-      {label:"🎵 Lui préparer sa chanson préférée",next:"route",hearts:2,item:"🎵 La chanson",reply:"Sara répète la chanson en souriant toute seule."}]},
-  route:{place:"Quelque part entre Arras et Salou",icon:"🗺️",who:"Flo",
-    text:"Le voyage est long. Flo regarde défiler les paysages et pense à Sara. Le contrôleur passe : « Billet, s'il vous plaît ! » Flo fouille ses poches…",
-    choices:[
-      {label:"😌 Le billet est dans le sac, ouf",next:"plage",hearts:1,reply:"Flo tend son billet, tout fier. Prochaine étape : Sara."},
-      {label:"📱 Le billet est sur le téléphone",next:"plage",hearts:1,reply:"Un bip, un sourire du contrôleur, et le train repart."},
-      {label:"💭 Flo rêvait, le billet était dans sa main",next:"plage",hearts:2,reply:"Flo riait tout seul en pensant à elle. Le contrôleur aussi."}]},
-  plage:{place:"Salou, la plage dorée",icon:"🏖️",who:"Sara",
-    text:"Sara aperçoit une silhouette au loin, un sac sur l'épaule, des cheveux blonds bouclés au vent… C'est lui ! Son cœur fait des bonds.",
-    choices:[
-      {label:"🏃‍♀️ Courir vers lui",next:"retrouvailles",hearts:2,reply:"Sara court sur le sable, les bras grands ouverts."},
-      {label:"🙋‍♀️ L'appeler en agitant les bras",next:"retrouvailles",hearts:1,reply:"« Flooo ! » Toute la plage se retourne, Flo aussi."},
-      {label:"🙈 Se cacher derrière un palmier, pour rire",next:"retrouvailles",hearts:2,reply:"Sara se cache… mais son rire la trahit tout de suite."}]},
-  retrouvailles:{place:"Enfin ensemble",icon:"💞",who:"both",
-    text:"Flo et Sara se retrouvent enfin, main dans la main, comme sur leur image préférée. Le petit chat du quartier vient même les saluer. La journée ne fait que commencer : que font-ils ?",
-    choices:[
-      {label:"🍦 Une glace face à la mer",next:"soiree",hearts:1,item:"🍦 Glace partagée",reply:"Une glace, deux cuillères, et des fous rires."},
-      {label:"🎡 La grande roue au coucher du soleil",next:"soiree",hearts:2,item:"🎡 Tour de grande roue",reply:"En haut de la roue, Salou brille comme un trésor."},
-      {label:"🐱 Suivre le petit chat, il a l'air de savoir où aller",next:"chat",hearts:1,reply:"Le chat trottine devant, la queue en l'air, très sûr de lui."}]},
-  chat:{place:"Les ruelles de Salou",icon:"🐱",who:"both",
-    text:"Le petit chat les mène jusqu'à une placette cachée, pleine de fleurs et de guirlandes. Au milieu, une fontaine où l'on fait des vœux en jetant une pièce.",
-    choices:[
-      {label:"🪙 Faire un vœu ensemble",next:"soiree",hearts:2,item:"✨ Un vœu à deux",reply:"Ils ferment les yeux, jettent la pièce… et gardent le vœu secret."},
-      {label:"📸 Une photo tous les trois, avec le chat",next:"soiree",hearts:1,item:"📸 Photo souvenir",reply:"Le chat pose comme une star entre Flo et Sara."}]},
-  soiree:{place:"Le soir tombe sur Salou",icon:"🌅",who:"both",
-    text:"Le ciel devient rose et doré. Flo et Sara s'assoient face à la mer. C'est le moment parfait pour se dire quelque chose de doux.",
-    choices:[
-      {label:"💌 Flo lit sa lettre à voix haute",next:"fin",hearts:2,reply:"Sara écoute, les yeux brillants. « Tu es mon endroit préféré. »"},
-      {label:"🎵 Sara chante sa chanson",next:"fin",hearts:2,reply:"Flo écoute, ému. Les vagues applaudissent doucement."},
-      {label:"🤫 Ne rien dire, juste être là, ensemble",next:"fin",hearts:2,reply:"Parfois, le silence à deux dit tout."}]},
-  fin:{place:"Fin de l'aventure… pour aujourd'hui",icon:"♥",who:"both",end:true,
-    text:"Flo et Sara rentrent main dans la main sous les étoiles. Arras et Salou ne sont plus si loin quand on s'aime comme ça. L'aventure continue demain, pour de vrai.",
-    choices:[]}
+   ouvre une autre fenêtre, une petite carte où Flo (parti d'Arras)
+   et Sara (partie de Salou) déplacent leurs personnages librement
+   — joystick tactile, flèches du clavier ou toucher pour marcher.
+   Endroits à visiter, cœurs et objets à ramasser, tout est partagé.
+   Dans le salon, l'autre entre dans la même fenêtre et chacun voit
+   l'autre bouger en direct ; en solo, on se balade en attendant. */
+var MAP_W=800, MAP_H=560;
+var MAP_PLACES=[
+  {id:"arras",x:96,y:88,icon:"🏠",name:"Arras",text:"Arras, la maison de Flo. Le sac est prêt, direction Sara !"},
+  {id:"gare",x:240,y:152,icon:"🚆",name:"La gare",text:"La gare : le train file vers le sud, vers Sara."},
+  {id:"paris",x:344,y:240,icon:"🗼",name:"Paris",text:"Paris ! Un petit coucou à la tour Eiffel en passant."},
+  {id:"fontaine",x:520,y:190,icon:"⛲",name:"Fontaine des vœux",text:"La fontaine des vœux : fermez les yeux et faites un vœu à deux."},
+  {id:"montagnes",x:472,y:320,icon:"⛰️",name:"Les montagnes",text:"Les montagnes : plus que quelques virages avant la mer."},
+  {id:"chat",x:640,y:300,icon:"🐱",name:"Le petit chat",text:"Le petit chat du quartier vous attendait, la queue en l'air."},
+  {id:"roue",x:712,y:392,icon:"🎡",name:"Grande roue",text:"La grande roue : en haut, Salou brille comme un trésor."},
+  {id:"salou",x:600,y:470,icon:"🌴",name:"Salou",text:"Salou, chez Sara, sous les palmiers."},
+  {id:"plage",x:688,y:492,icon:"🏖️",name:"La plage",text:"La plage dorée de Salou, les pieds dans le sable."}
+];
+var MAP_ITEMS=[
+  {id:"h1",x:168,y:112,icon:"♥",heart:true},{id:"h2",x:292,y:198,icon:"♥",heart:true},
+  {id:"h3",x:398,y:282,icon:"♥",heart:true},{id:"h4",x:522,y:376,icon:"♥",heart:true},
+  {id:"h5",x:556,y:432,icon:"♥",heart:true},{id:"h6",x:646,y:448,icon:"♥",heart:true},
+  {id:"h7",x:736,y:452,icon:"♥",heart:true},{id:"h8",x:682,y:342,icon:"♥",heart:true},
+  {id:"h9",x:578,y:242,icon:"♥",heart:true},{id:"h10",x:452,y:150,icon:"♥",heart:true},
+  {id:"h11",x:322,y:118,icon:"♥",heart:true},{id:"h12",x:176,y:308,icon:"♥",heart:true},
+  {id:"peluche",x:150,y:176,icon:"🧸",name:"le chaton en peluche"},
+  {id:"lettre",x:262,y:214,icon:"💌",name:"la lettre de Flo"},
+  {id:"fleurs",x:560,y:150,icon:"🌸",name:"les fleurs de Sara"},
+  {id:"photo",x:604,y:352,icon:"📸",name:"la photo souvenir"},
+  {id:"fraises",x:548,y:492,icon:"🍓",name:"les fraises de Sara"},
+  {id:"glace",x:636,y:466,icon:"🍦",name:"la glace partagée"}
+];
+var MAP_START={Flo:{x:96,y:148},Sara:{x:600,y:414}};
+var mapState={taken:{},visited:{},epoch:0,started:false};
+var mapPos={
+  Flo:{x:MAP_START.Flo.x,y:MAP_START.Flo.y,tx:MAP_START.Flo.x,ty:MAP_START.Flo.y},
+  Sara:{x:MAP_START.Sara.x,y:MAP_START.Sara.y,tx:MAP_START.Sara.x,ty:MAP_START.Sara.y}
 };
-var rpg={node:"depart",hearts:0,items:[],log:[],started:false,rev:0};
-function rpgScene(){ return RPG_SCENES[rpg.node]||RPG_SCENES.depart; }
-function rpgEsc(t){ return String(t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function rpgCanChoose(){
-  var who=rpgScene().who;
-  return !liveConnected||who==="both"||who===liveMyName;
+var mapKeys={}, mapJoy={x:0,y:0,id:null}, mapWalkTo=null;
+var mapLoopId=null, mapLastT=0, mapLastPosSent=0, mapWasMoving=false;
+var mapMet=false, mapCelebrated=false, mapMsgText="", mapMsgCustom=false;
+function mapOther(){ return liveMyName==="Flo"?"Sara":"Flo"; }
+function mapOpen_(){ return !$("rpg-overlay").hidden; }
+function mapSetMsg(text){ mapMsgText=text; mapMsgCustom=true; $("map-msg").textContent=text; }
+function mapHeartsTaken(){
+  return MAP_ITEMS.filter(function(it){ return it.heart&&mapState.taken[it.id]; }).length;
 }
-function rpgBroadcast(){
-  if(liveConnected) liveSend({type:"rpg-state",state:rpg});
+function mapComplete(){
+  return MAP_ITEMS.every(function(it){ return mapState.taken[it.id]; })
+      && MAP_PLACES.every(function(pl){ return mapState.visited[pl.id]; });
 }
-function rpgApplyChoice(i){
-  var scene=rpgScene(), choice=scene.choices[i];
-  if(!choice||!rpgCanChoose()) return;
-  rpg.started=true;
-  rpg.hearts+=choice.hearts||0;
-  if(choice.item&&rpg.items.indexOf(choice.item)<0) rpg.items.push(choice.item);
-  rpg.log.push({who:scene.who==="both"?liveMyName:scene.who,text:choice.reply});
-  if(rpg.log.length>6) rpg.log=rpg.log.slice(-6);
-  rpg.node=choice.next;
-  rpg.rev++;
-  beep(rpgScene().end?1047:784,0.16);
-  if(rpgScene().end&&typeof hearts==="function") hearts("rpg-content");
-  rpgRender();
-  rpgBroadcast();
-}
-function rpgRestart(){
-  rpg={node:"depart",hearts:0,items:[],log:[],started:true,rev:rpg.rev+1};
-  rpgRender();
-  rpgBroadcast();
+function mapCheckComplete(celebrate){
+  if(mapComplete()&&!mapCelebrated){
+    mapCelebrated=true;
+    mapSetMsg("🎉 Balade terminée : tous les endroits visités, tous les cœurs ramassés, Flo et Sara réunis !");
+    if(celebrate){ beep(1047,0.25); if(typeof hearts==="function") hearts("map-wrap"); }
+  }
 }
 function rpgRender(){
-  var host=$("rpg-content");
-  if(!host) return;
-  var scene=rpgScene();
-  var turn=scene.end?"both":scene.who;
-  var html='<div class="rpg-faces">'
-    +'<div class="rpg-person'+(turn==="Flo"||turn==="both"?" turn":"")+'"><span class="face flo" aria-hidden="true"></span>Flo<small>'+(liveMyName==="Flo"?"c’est toi":"Arras")+'</small></div>'
-    +'<div class="rpg-person'+(turn==="Sara"||turn==="both"?" turn":"")+'"><span class="face sara" aria-hidden="true"></span>Sara<small>'+(liveMyName==="Sara"?"c’est toi":"Salou")+'</small></div>'
-    +'</div>'
-    +'<div class="rpg-scene"><span class="rpg-place">'+scene.place+'</span>'
-    +'<div class="rpg-icon" aria-hidden="true">'+scene.icon+'</div>'
-    +'<p class="rpg-text">'+scene.text+'</p>';
-  if(scene.end){
-    html+='<p class="rpg-text">'+(rpg.hearts>=9
-      ?"Quelle belle journée : vous avez ramassé un maximum de cœurs !"
-      :"Une journée toute douce, pleine de petits cœurs.")+'</p>';
+  var heartsTotal=MAP_ITEMS.filter(function(it){ return it.heart; }).length;
+  $("map-hearts").textContent="♥ "+mapHeartsTaken()+"/"+heartsTotal;
+  $("map-places").textContent="📍 "+MAP_PLACES.filter(function(pl){ return mapState.visited[pl.id]; }).length+"/"+MAP_PLACES.length+" endroits";
+  var objects=MAP_ITEMS.filter(function(it){ return !it.heart&&mapState.taken[it.id]; });
+  var chip=$("map-objects");
+  chip.hidden=!objects.length;
+  chip.textContent=objects.map(function(it){ return it.icon; }).join(" ");
+  $("map-presence").textContent=liveConnected
+    ? "🟢 En direct avec "+(liveRemoteName||liveOtherName())+" : vous vous voyez bouger sur la carte."
+    : "Connectez-vous dans le salon pour vous balader à deux et vous voir bouger en direct. En attendant, tu peux explorer la carte.";
+  if(!mapMsgCustom){
+    /* message d'accueil : toujours avec le bon prénom choisi */
+    mapMsgText=liveMyName==="Flo"
+      ? "Flo, pars d’Arras et rejoins Sara à Salou : visite les endroits et ramasse les cœurs en chemin !"
+      : "Sara, pars de Salou et rejoins Flo : visite les endroits et ramasse les cœurs en chemin !";
+    $("map-msg").textContent=mapMsgText;
   }
-  if(rpg.log.length){
-    html+='<div class="rpg-log">'+rpg.log.slice(-3).map(function(e){
-      return '<div><b class="'+(e.who==="Flo"?"flo":"sara")+'">'+(e.who==="Flo"?"Flo":"Sara")+'</b> · '+rpgEsc(e.text)+'</div>';
-    }).join("")+'</div>';
+  if(mapOpen_()){ mapDraw(); mapPlaceChars(); }
+}
+/* Dessin de la carte : seulement quand quelque chose change
+   (cœur ramassé, endroit visité, taille de fenêtre), jamais à
+   chaque image — les personnages, eux, glissent en transform. */
+function mapDraw(){
+  var wrap=$("map-wrap"), canvas=$("map-canvas");
+  var w=wrap.clientWidth, h=wrap.clientHeight;
+  if(w<10||h<10) return;
+  var d=Math.min(2,window.devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    canvas.width=Math.round(w*d); canvas.height=Math.round(h*d);
   }
-  html+='<div class="rpg-hud"><span class="rpg-chip hearts">♥ '+rpg.hearts+'</span>'
-    +rpg.items.map(function(it){ return '<span class="rpg-chip">'+rpgEsc(it)+'</span>'; }).join("")
-    +'</div></div>';
-  if(!scene.end){
-    html+='<p class="rpg-turn">'+(scene.who==="both"
-      ?"À vous deux de choisir :"
-      :(rpgCanChoose()
-        ?(scene.who===liveMyName?"À toi de choisir, "+liveMyName+" :":"À toi de choisir pour "+scene.who+", "+liveMyName+" :")
-        :"C’est au tour de "+scene.who+" de choisir…"))+'</p>'
-      +'<div class="rpg-choices">'+scene.choices.map(function(c,i){
-        return '<button type="button" class="rpg-choice" data-rpg-choice="'+i+'"'+(rpgCanChoose()?"":" disabled")+'>'+c.label+'</button>';
-      }).join("")+'</div>';
+  var ctx=canvas.getContext("2d");
+  ctx.setTransform(canvas.width/MAP_W,0,0,canvas.height/MAP_H,0,0);
+  var grad=ctx.createLinearGradient(0,0,MAP_W,MAP_H);
+  grad.addColorStop(0,"#8fd06a"); grad.addColorStop(0.55,"#79c25f"); grad.addColorStop(1,"#a8d97c");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,MAP_W,MAP_H);
+  /* arbres et buissons, toujours aux mêmes endroits */
+  var seed=1234567;
+  function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+  for(var i=0;i<90;i++){
+    var tx=20+rnd()*(MAP_W-40), ty=20+rnd()*(MAP_H-40), tr=7+rnd()*10;
+    ctx.fillStyle=rnd()>0.5?"rgba(46,125,50,.5)":"rgba(67,160,71,.45)";
+    ctx.beginPath(); ctx.arc(tx,ty,tr,0,Math.PI*2); ctx.fill();
   }
-  html+='<div class="rpg-foot"><span class="rpg-presence">'
-    +(liveConnected
-      ?"🟢 En direct avec "+(liveRemoteName||liveOtherName())+" : vos choix apparaissent sur les deux écrans."
-      :"Connectez-vous dans le salon pour choisir à tour de rôle, chacun son personnage. En attendant, tu peux jouer pour vous deux.")
-    +'</span><button type="button" class="btn ghost" id="rpg-restart">↺ Recommencer l’aventure</button></div>';
-  host.innerHTML=html;
-  host.querySelectorAll("[data-rpg-choice]").forEach(function(btn){
-    btn.addEventListener("click",function(){ rpgApplyChoice(parseInt(btn.getAttribute("data-rpg-choice"),10)); });
+  /* la mer, en bas à droite, et son sable */
+  ctx.fillStyle="#f2d492";
+  ctx.beginPath(); ctx.ellipse(872,642,352,228,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#4db6d9";
+  ctx.beginPath(); ctx.ellipse(880,650,330,210,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.65)"; ctx.lineWidth=3; ctx.lineCap="round";
+  [[700,540],[752,512],[716,578],[788,548]].forEach(function(p){
+    ctx.beginPath(); ctx.arc(p[0],p[1],16,Math.PI*1.08,Math.PI*1.72); ctx.stroke();
   });
-  var restart=$("rpg-restart");
-  if(restart) restart.addEventListener("click",rpgRestart);
+  /* le chemin d'Arras à Salou, avec ses détours */
+  function path(points){
+    ctx.strokeStyle="#e8cf9e"; ctx.lineWidth=17; ctx.lineJoin="round"; ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(points[0][0],points[0][1]);
+    for(var j=1;j<points.length;j++) ctx.lineTo(points[j][0],points[j][1]);
+    ctx.stroke();
+    ctx.strokeStyle="rgba(160,120,60,.55)"; ctx.lineWidth=2.5; ctx.setLineDash([9,11]);
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  path([[96,88],[240,152],[344,240],[472,320],[600,470],[688,492]]);
+  path([[344,240],[520,190],[640,300],[712,392]]);
+  path([[600,470],[712,392]]);
+  /* endroits à visiter */
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  MAP_PLACES.forEach(function(pl){
+    var done=!!mapState.visited[pl.id];
+    ctx.fillStyle=done?"#ffc24b":"rgba(255,255,255,.92)";
+    ctx.strokeStyle=done?"#e09a00":"rgba(90,60,120,.45)"; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.arc(pl.x,pl.y,27,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.font="30px sans-serif";
+    ctx.fillText(pl.icon,pl.x,pl.y+1);
+    ctx.font="900 19px Nunito, sans-serif";
+    ctx.lineWidth=4; ctx.strokeStyle="rgba(255,255,255,.85)";
+    ctx.strokeText(pl.name,pl.x,pl.y+42);
+    ctx.fillStyle="#3d2b52";
+    ctx.fillText(pl.name,pl.x,pl.y+42);
+    if(done){
+      ctx.font="900 20px Nunito, sans-serif"; ctx.fillStyle="#2e7d32";
+      ctx.fillText("✓",pl.x+24,pl.y-24);
+    }
+  });
+  /* cœurs et objets à ramasser */
+  MAP_ITEMS.forEach(function(it){
+    if(mapState.taken[it.id]) return;
+    if(it.heart){
+      ctx.font="30px sans-serif";
+      ctx.lineWidth=5; ctx.strokeStyle="rgba(255,255,255,.9)";
+      ctx.strokeText("♥",it.x,it.y);
+      ctx.fillStyle="#ff5c7a";
+      ctx.fillText("♥",it.x,it.y);
+    }else{
+      ctx.fillStyle="rgba(255,255,255,.92)";
+      ctx.strokeStyle="rgba(90,60,120,.4)"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(it.x,it.y,20,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.font="24px sans-serif";
+      ctx.fillText(it.icon,it.x,it.y+1);
+    }
+  });
+}
+function mapPlaceChars(){
+  var wrap=$("map-wrap"), w=wrap.clientWidth, h=wrap.clientHeight;
+  if(w<10) return;
+  ["Flo","Sara"].forEach(function(name){
+    var el=$(name==="Flo"?"map-char-flo":"map-char-sara");
+    var p=mapPos[name], cw=el.clientWidth||46;
+    el.style.transform="translate3d("+(p.x/MAP_W*w-cw/2)+"px,"+(p.y/MAP_H*h-cw/2)+"px,0)";
+    el.style.zIndex=p.y>mapPos[mapOther()].y?6:5;
+  });
+}
+function mapInSea(x,y){
+  var dx=(x-880)/330, dy=(y-650)/210;
+  return dx*dx+dy*dy<1;
+}
+function mapSendPos(force){
+  if(!liveConnected) return;
+  var now=Date.now();
+  if(!force&&now-mapLastPosSent<80) return;
+  mapLastPosSent=now;
+  var p=mapPos[liveMyName];
+  liveSend({type:"rpg-pos",name:liveMyName,x:Math.round(p.x),y:Math.round(p.y)});
+}
+function mapBroadcastState(){
+  if(!liveConnected) return;
+  liveSend({type:"rpg-state",epoch:mapState.epoch,
+    taken:Object.keys(mapState.taken),visited:Object.keys(mapState.visited),
+    pos:{Flo:[Math.round(mapPos.Flo.x),Math.round(mapPos.Flo.y)],
+         Sara:[Math.round(mapPos.Sara.x),Math.round(mapPos.Sara.y)]}});
+}
+function mapCollectChecks(){
+  var p=mapPos[liveMyName];
+  MAP_ITEMS.forEach(function(it){
+    if(mapState.taken[it.id]) return;
+    if(Math.hypot(p.x-it.x,p.y-it.y)<38){
+      mapState.taken[it.id]=true;
+      beep(it.heart?880:990,0.14);
+      mapSetMsg(it.heart
+        ? liveMyName+" a ramassé un cœur ♥ ("+mapHeartsTaken()+"/12)"
+        : liveMyName+" a trouvé "+it.icon+" "+it.name+" !");
+      if(liveConnected) liveSend({type:"rpg-take",id:it.id,by:liveMyName,epoch:mapState.epoch});
+      rpgRender(); mapCheckComplete(true);
+    }
+  });
+  MAP_PLACES.forEach(function(pl){
+    if(mapState.visited[pl.id]) return;
+    if(Math.hypot(p.x-pl.x,p.y-pl.y)<52){
+      mapState.visited[pl.id]=true;
+      beep(659,0.16);
+      mapSetMsg(pl.icon+" "+pl.text);
+      if(liveConnected) liveSend({type:"rpg-visit",id:pl.id,by:liveMyName,epoch:mapState.epoch});
+      rpgRender(); mapCheckComplete(true);
+    }
+  });
+  var other=mapPos[mapOther()], near=Math.hypot(p.x-other.x,p.y-other.y)<58;
+  if(near&&!mapMet){
+    mapMet=true;
+    mapSetMsg("💞 Flo et Sara sont enfin ensemble !");
+    beep(1047,0.22);
+    if(typeof hearts==="function") hearts("map-wrap");
+  }else if(!near&&Math.hypot(p.x-other.x,p.y-other.y)>110){
+    mapMet=false;
+  }
+}
+function mapStep(t){
+  mapLoopId=null;
+  if(!mapOpen_()) return;
+  var dt=Math.min(0.05,(t-mapLastT)/1000||0.016);
+  mapLastT=t;
+  var vx=mapJoy.x, vy=mapJoy.y;
+  if(mapKeys.left) vx-=1;
+  if(mapKeys.right) vx+=1;
+  if(mapKeys.up) vy-=1;
+  if(mapKeys.down) vy+=1;
+  var p=mapPos[liveMyName];
+  if(!vx&&!vy&&mapWalkTo){
+    var dx=mapWalkTo.x-p.x, dy=mapWalkTo.y-p.y, dist=Math.hypot(dx,dy);
+    if(dist<8) mapWalkTo=null;
+    else { vx=dx/dist; vy=dy/dist; }
+  }
+  var len=Math.hypot(vx,vy), moving=len>0.12;
+  if(moving){
+    var speed=205*Math.min(1,len);
+    var nx=p.x+vx/len*speed*dt, ny=p.y+vy/len*speed*dt;
+    nx=Math.max(24,Math.min(MAP_W-24,nx));
+    ny=Math.max(24,Math.min(MAP_H-24,ny));
+    if(!mapInSea(nx,p.y)) p.x=nx;
+    if(!mapInSea(p.x,ny)) p.y=ny;
+    p.tx=p.x; p.ty=p.y;
+    mapSendPos(false);
+    mapCollectChecks();
+  }else if(mapWasMoving){
+    mapSendPos(true);
+  }
+  mapWasMoving=moving;
+  $(liveMyName==="Flo"?"map-char-flo":"map-char-sara").classList.toggle("moving",moving);
+  /* l'autre glisse en douceur vers sa dernière position reçue */
+  var o=mapPos[mapOther()];
+  var odx=o.tx-o.x, ody=o.ty-o.y;
+  if(Math.abs(odx)>0.5||Math.abs(ody)>0.5){
+    var k=Math.min(1,dt*9);
+    o.x+=odx*k; o.y+=ody*k;
+  }
+  $(mapOther()==="Flo"?"map-char-flo":"map-char-sara")
+    .classList.toggle("moving",Math.hypot(odx,ody)>4);
+  mapPlaceChars();
+  mapLoopId=requestAnimationFrame(mapStep);
+}
+function mapStartLoop(){
+  if(mapLoopId) return;
+  mapLastT=performance.now();
+  mapLoopId=requestAnimationFrame(mapStep);
+}
+function mapStopLoop(){
+  if(mapLoopId) cancelAnimationFrame(mapLoopId);
+  mapLoopId=null; mapKeys={}; mapJoy={x:0,y:0,id:null}; mapWalkTo=null;
+  $("map-knob").style.transform="";
+  ["map-char-flo","map-char-sara"].forEach(function(id){ $(id).classList.remove("moving"); });
 }
 function rpgOpen(broadcast){
   $("rpg-overlay").hidden=false;
   document.body.style.overflow="hidden";
-  if(!rpg.started){ rpg.started=true; }
+  mapState.started=true;
   rpgRender();
+  mapStartLoop();
   if(broadcast&&liveConnected){
     liveSend({type:"rpg-view",name:liveMyName});
     liveSend({type:"rpg-request"});
-    rpgBroadcast();
+    mapBroadcastState();
+    mapSendPos(true);
   }
-  try{ $("rpg-close").focus({preventScroll:true}); }catch(err){}
+  try{ $("map-wrap").focus({preventScroll:true}); }catch(err){}
 }
 function rpgClose(){
+  mapSendPos(true);
   $("rpg-overlay").hidden=true;
+  mapStopLoop();
   if($("who-overlay").hidden) document.body.style.overflow="";
+}
+function mapApplyState(data){
+  if(typeof data.epoch!=="number"||data.epoch<mapState.epoch) return;
+  var fresh=data.epoch>mapState.epoch;
+  mapState.epoch=data.epoch;
+  if(fresh){ mapState.taken={}; mapState.visited={}; mapCelebrated=false; }
+  (Array.isArray(data.taken)?data.taken:[]).forEach(function(id){
+    if(MAP_ITEMS.some(function(it){ return it.id===id; })) mapState.taken[id]=true;
+  });
+  (Array.isArray(data.visited)?data.visited:[]).forEach(function(id){
+    if(MAP_PLACES.some(function(pl){ return pl.id===id; })) mapState.visited[id]=true;
+  });
+  if(data.pos&&typeof data.pos==="object"){
+    var other=mapOther(), pair=data.pos[other];
+    if(Array.isArray(pair)&&typeof pair[0]==="number"&&typeof pair[1]==="number"){
+      var o=mapPos[other];
+      o.tx=Math.max(0,Math.min(MAP_W,pair[0]));
+      o.ty=Math.max(0,Math.min(MAP_H,pair[1]));
+      if(!mapOpen_()){ o.x=o.tx; o.y=o.ty; }
+    }
+  }
+  mapState.started=true;
+  if(mapComplete()) mapCelebrated=true;
+  rpgRender();
 }
 function rpgHandleData(data){
   if(data.type==="rpg-view"){
@@ -7714,26 +8046,137 @@ function rpgHandleData(data){
     }
     return;
   }
-  if(data.type==="rpg-request"){ if(rpg.started) rpgBroadcast(); return; }
-  if(data.type==="rpg-state"&&data.state&&typeof data.state==="object"){
-    var st=data.state;
-    if(!RPG_SCENES[st.node]||typeof st.rev!=="number"||st.rev<rpg.rev) return;
-    rpg={node:st.node,hearts:Math.max(0,Math.floor(st.hearts||0)),
-      items:Array.isArray(st.items)?st.items.filter(function(x){return typeof x==="string";}).map(function(x){return x.slice(0,60);}).slice(0,8):[],
-      log:Array.isArray(st.log)?st.log.filter(function(e){return e&&typeof e.text==="string";}).map(function(e){return {who:e.who==="Flo"?"Flo":"Sara",text:e.text.slice(0,200)};}).slice(-6):[],
-      started:!!st.started,rev:st.rev};
-    rpgRender();
+  if(data.type==="rpg-request"){
+    if(mapState.started){ mapBroadcastState(); mapSendPos(true); }
+    return;
+  }
+  if(data.type==="rpg-pos"&&typeof data.x==="number"&&typeof data.y==="number"){
+    if(data.name&&data.name===liveMyName) return;
+    var o=mapPos[mapOther()];
+    o.tx=Math.max(0,Math.min(MAP_W,data.x));
+    o.ty=Math.max(0,Math.min(MAP_H,data.y));
+    if(!mapOpen_()){ o.x=o.tx; o.y=o.ty; }
+    return;
+  }
+  if(data.type==="rpg-take"&&typeof data.epoch==="number"&&data.epoch>=mapState.epoch){
+    var item=MAP_ITEMS.filter(function(it){ return it.id===data.id; })[0];
+    if(item&&!mapState.taken[item.id]){
+      mapState.taken[item.id]=true;
+      mapSetMsg(item.heart
+        ? mapOther()+" a ramassé un cœur ♥ ("+mapHeartsTaken()+"/12)"
+        : mapOther()+" a trouvé "+item.icon+" "+item.name+" !");
+      rpgRender(); mapCheckComplete(true);
+    }
+    return;
+  }
+  if(data.type==="rpg-visit"&&typeof data.epoch==="number"&&data.epoch>=mapState.epoch){
+    var place=MAP_PLACES.filter(function(pl){ return pl.id===data.id; })[0];
+    if(place&&!mapState.visited[place.id]){
+      mapState.visited[place.id]=true;
+      mapSetMsg(place.icon+" "+mapOther()+" visite "+place.name+" : "+place.text);
+      rpgRender(); mapCheckComplete(true);
+    }
+    return;
+  }
+  if(data.type==="rpg-reset"&&typeof data.epoch==="number"&&data.epoch>mapState.epoch){
+    mapReset(data.epoch,false);
+    return;
+  }
+  if(data.type==="rpg-state") mapApplyState(data);
+}
+function mapReset(epoch,broadcast){
+  mapState={taken:{},visited:{},epoch:epoch,started:true};
+  mapCelebrated=false; mapMet=false;
+  ["Flo","Sara"].forEach(function(name){
+    mapPos[name]={x:MAP_START[name].x,y:MAP_START[name].y,
+                  tx:MAP_START[name].x,ty:MAP_START[name].y};
+  });
+  mapSetMsg("Nouvelle balade ! Flo repart d’Arras, Sara de Salou : à vous de vous retrouver.");
+  rpgRender();
+  if(broadcast&&liveConnected){
+    liveSend({type:"rpg-reset",epoch:epoch});
+    mapBroadcastState();
+    mapSendPos(true);
   }
 }
-function rpgSyncOnConnect(){ if(rpg.started) rpgBroadcast(); }
+function rpgSyncOnConnect(){
+  if(mapState.started){ mapBroadcastState(); mapSendPos(true); }
+}
 $("secret-heart").addEventListener("click",function(){ rpgOpen(true); });
 $("secret-heart-2").addEventListener("click",function(){ rpgOpen(true); });
 $("rpg-close").addEventListener("click",rpgClose);
-document.addEventListener("keydown",function(ev){
-  if(ev.key!=="Escape") return;
-  if(!$("rpg-overlay").hidden) rpgClose();
-  else if(!$("who-overlay").hidden&&liveNameChosen) closeWho();
+$("map-restart").addEventListener("click",function(){
+  mapReset(mapState.epoch+1,true);
 });
+/* Joystick tactile (et souris) */
+(function(){
+  var joy=$("map-joy"), knob=$("map-knob");
+  function setKnob(dx,dy){ knob.style.transform="translate("+dx+"px,"+dy+"px)"; }
+  function move(ev){
+    var r=joy.getBoundingClientRect();
+    var dx=ev.clientX-(r.left+r.width/2), dy=ev.clientY-(r.top+r.height/2);
+    var max=r.width/2-14, len=Math.hypot(dx,dy);
+    if(len>max){ dx=dx/len*max; dy=dy/len*max; }
+    setKnob(dx,dy);
+    mapJoy.x=dx/max; mapJoy.y=dy/max;
+    if(Math.hypot(mapJoy.x,mapJoy.y)<0.16){ mapJoy.x=0; mapJoy.y=0; }
+    else mapWalkTo=null;
+  }
+  joy.addEventListener("pointerdown",function(ev){
+    ev.preventDefault();
+    try{ joy.setPointerCapture(ev.pointerId); }catch(err){}
+    mapJoy.id=ev.pointerId; move(ev);
+  });
+  joy.addEventListener("pointermove",function(ev){
+    if(mapJoy.id===ev.pointerId) move(ev);
+  });
+  function end(ev){
+    if(mapJoy.id!==ev.pointerId) return;
+    mapJoy={x:0,y:0,id:null}; setKnob(0,0);
+  }
+  joy.addEventListener("pointerup",end);
+  joy.addEventListener("pointercancel",end);
+})();
+/* Toucher la carte : le personnage marche jusqu'à l'endroit touché */
+(function(){
+  var wrap=$("map-wrap"), downId=null;
+  function target(ev){
+    var r=wrap.getBoundingClientRect();
+    mapWalkTo={
+      x:Math.max(24,Math.min(MAP_W-24,(ev.clientX-r.left)/r.width*MAP_W)),
+      y:Math.max(24,Math.min(MAP_H-24,(ev.clientY-r.top)/r.height*MAP_H))
+    };
+  }
+  wrap.addEventListener("pointerdown",function(ev){
+    ev.preventDefault(); downId=ev.pointerId; target(ev);
+    try{ wrap.setPointerCapture(ev.pointerId); }catch(err){}
+  });
+  wrap.addEventListener("pointermove",function(ev){
+    if(downId===ev.pointerId&&ev.buttons) target(ev);
+  });
+  wrap.addEventListener("pointerup",function(){ downId=null; });
+  wrap.addEventListener("pointercancel",function(){ downId=null; });
+})();
+/* Flèches et ZQSD/WASD, seulement quand la carte est ouverte */
+var MAP_KEYMAP={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",
+  q:"left",d:"right",z:"up",s:"down",a:"left",w:"up"};
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"){
+    if(mapOpen_()) rpgClose();
+    else if(!$("who-overlay").hidden&&liveNameChosen) closeWho();
+    return;
+  }
+  if(!mapOpen_()) return;
+  var tag=(ev.target&&ev.target.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA") return;
+  var dir=MAP_KEYMAP[ev.key]||MAP_KEYMAP[String(ev.key).toLowerCase()];
+  if(dir){ ev.preventDefault(); mapKeys[dir]=true; mapWalkTo=null; }
+});
+document.addEventListener("keyup",function(ev){
+  var dir=MAP_KEYMAP[ev.key]||MAP_KEYMAP[String(ev.key).toLowerCase()];
+  if(dir) mapKeys[dir]=false;
+});
+window.addEventListener("resize",function(){ if(mapOpen_()) rpgRender(); });
 
 /* Prénom : appliquer celui mémorisé, ou demander à la première
    ouverture sur cet appareil. */
