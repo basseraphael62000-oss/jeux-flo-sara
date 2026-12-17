@@ -178,30 +178,6 @@
     user-select:none; -webkit-user-select:none; -webkit-user-drag:none;
   }
   .pz-preview.show{display:block}
-  /* Loupe des petites pièces (500 pièces et plus) : elle suit le doigt
-     ou la souris et montre en grand la pièce tenue ou survolée, avec
-     le bout d'image autour d'elle, pour bien voir ce que c'est même
-     en 1 000, 2 000 ou 3 000 pièces. Purement visuelle, elle ne
-     capte jamais le toucher. */
-  .pz-loupe{
-    position:absolute; z-index:36; width:176px; height:176px;
-    border-radius:24px; overflow:hidden; display:none;
-    background:#170e21; border:3px solid rgba(255,255,255,.9);
-    box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 0 2px rgba(45,212,191,.55);
-    pointer-events:none; user-select:none; -webkit-user-select:none;
-    transition:opacity .12s ease;
-  }
-  .pz-loupe.show{display:block}
-  .pz-loupe canvas{display:block; width:100%; height:100%}
-  .pz-loupe-tag{
-    position:absolute; left:8px; top:8px; z-index:2;
-    background:rgba(23,16,28,.82); color:#fff; border:1px solid rgba(255,255,255,.35);
-    border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:900;
-    display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
-  }
-  .pz-loupe-tag svg{width:13px; height:13px}
-  .pz-zoom-pill .pz-loupe-btn{font-size:.92rem; padding:8px 11px}
-  .pz-zoom-pill .pz-loupe-btn svg{width:18px; height:18px}
   .pz-slot-marker{
     position:absolute; border:4px solid var(--sun); border-radius:10px; z-index:70;
     pointer-events:none; display:none; animation:pz-pulse .5s ease-in-out infinite alternate;
@@ -963,7 +939,6 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .pz-slot-marker{animation:none}
-    .pz-loupe{transition:none}
     .pz-celebrate-card{animation:none}
   }
 </style>
@@ -1139,7 +1114,7 @@
         <div class="pz-board-bg" id="pz-board-bg">
           <img class="pz-ghost" id="pz-ghost" alt="" draggable="false" />
         </div>
-        <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Pour les grands puzzles, une loupe montre en grand la pièce tenue ou survolée. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
+        <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
         <div class="pz-slot-marker" id="pz-slot-marker"></div>
         <div class="remote-cursor" id="live-remote-cursor" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="currentColor" stroke="#fff" stroke-width="1.6"/></svg>
@@ -1178,10 +1153,6 @@
         </button>
       </div>
       <img class="pz-preview" id="pz-preview" alt="Modèle complet du puzzle" draggable="false" />
-      <div class="pz-loupe" id="pz-loupe" aria-hidden="true">
-        <canvas id="pz-loupe-canvas"></canvas>
-        <span class="pz-loupe-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Pièce en grand</span>
-      </div>
       <div class="win" id="pz-win" aria-live="polite"></div>
       <div class="pz-celebrate" id="pz-celebrate">
         <div class="pz-celebrate-card" role="dialog" aria-modal="false" aria-labelledby="pz-celebrate-title">
@@ -1205,7 +1176,6 @@
         <button type="button" id="pz-zoom-out" aria-label="Dézoomer">−</button>
         <span id="pz-zoom-text">100%</span>
         <button type="button" id="pz-zoom-in" aria-label="Zoomer">+</button>
-        <button type="button" class="pz-loupe-btn on" id="pz-loupe-btn" aria-pressed="true" aria-label="Activer ou désactiver la loupe qui montre la pièce tenue en grand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg><span>Loupe</span></button>
         <button type="button" class="pz-zoom-reset" id="pz-zoom-reset" aria-label="Voir tout le plateau">Tout voir</button>
       </div>
     </div>
@@ -1308,7 +1278,7 @@
       <button type="button" class="btn ghost" id="pz-hint">Indice</button>
       <button type="button" class="btn ghost" id="pz-sound">Son : oui</button>
     </div>
-    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Pour les grands puzzles (1&nbsp;000 pièces et plus), <strong>la loupe suit ton doigt ou ta souris et montre en grand la pièce tenue ou survolée</strong>, avec le bout d’image autour d’elle, pour bien voir ce que c’est même quand les pièces sont toutes petites&nbsp;; la pièce tenue grossit aussi sous le doigt, et le zoom va beaucoup plus loin qu’avant. Le bouton «&nbsp;Loupe&nbsp;» en bas à droite l’active ou la désactive. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau. Le petit compteur en haut du plateau montre le temps de la partie et le nombre de pièces posées par chacun, Flo et Sara en douceur&nbsp;; quand la dernière pièce s’emboîte, une petite célébration vous attend.</p>
+    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau. Le petit compteur en haut du plateau montre le temps de la partie et le nombre de pièces posées par chacun, Flo et Sara en douceur&nbsp;; quand la dernière pièce s’emboîte, une petite célébration vous attend.</p>
     </div>
   </section>
 
@@ -2533,8 +2503,6 @@ var pzScaleF=1, pzZoom=0.5, pzZoomBase=0.5, pzDrag=null, pzPan=null;
 var pzCam={tx:0,ty:0}, pzCamTouched=false, pzSharpenTimer=null;
 var pzPointers={}, pzPinch=null, pzAutoScrollId=null;
 var pzHintPiece=null, pzKeyPiece=null, pzEdgesOnly=false;
-var pzLoupeOn=true, pzLoupePiece=null, pzLoupeGroup=null, pzLoupeHoverAt=0;
-var pzZoomAnim=null, pzEnhanced=null;
 var pzImage=null, pzImageSrc="";
 
 /* ---------- sauvegarde automatique de la partie en cours ----------
@@ -2750,58 +2718,14 @@ function pzInitSavedGame(){
    statique en cache pendant qu'on glisse une pièce) : en 1 000, 2 000
    ou 3 000 pièces, un élément par pièce planterait l'affichage,
    comme un plateau vide vu en 100 pièces. */
-/* Image renforcée une seule fois au chargement : un léger coup de
-   netteté, de contraste et de couleurs, pour que les toutes petites
-   pièces (1 000 et plus) restent lisibles quand on zoome ou dans la
-   loupe, au lieu d'un bout d'image flou et délavé. Même image, mêmes
-   couleurs d'ensemble : on ne change pas le dessin, on le rend juste
-   plus net, y compris pour ta propre photo. */
-function pzEnhanceImage(img){
-  try{
-    var w=img.naturalWidth, h=img.naturalHeight;
-    if(!w||!h) return null;
-    var k=Math.min(1,1000/Math.max(w,h));
-    w=Math.max(2,Math.round(w*k)); h=Math.max(2,Math.round(h*k));
-    var canvas=document.createElement("canvas");
-    canvas.width=w; canvas.height=h;
-    var ctx=canvas.getContext("2d");
-    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-    ctx.drawImage(img,0,0,w,h);
-    var data=ctx.getImageData(0,0,w,h), px=data.data;
-    var src=new Uint8ClampedArray(px), a=0.24, x, y, i, ch;
-    for(y=0;y<h;y++){
-      var yu=(y>0?y-1:0)*w, yd=(y<h-1?y+1:h-1)*w, yr=y*w;
-      for(x=0;x<w;x++){
-        var xl=x>0?x-1:0, xr=x<w-1?x+1:w-1;
-        i=(yr+x)*4;
-        var r=src[i]*(1+4*a)-a*(src[(yu+x)*4]+src[(yd+x)*4]+src[(yr+xl)*4]+src[(yr+xr)*4]);
-        var g=src[i+1]*(1+4*a)-a*(src[(yu+x)*4+1]+src[(yd+x)*4+1]+src[(yr+xl)*4+1]+src[(yr+xr)*4+1]);
-        var b=src[i+2]*(1+4*a)-a*(src[(yu+x)*4+2]+src[(yd+x)*4+2]+src[(yr+xl)*4+2]+src[(yr+xr)*4+2]);
-        var avg=(r+g+b)/3;
-        px[i]  =(avg+(r-avg)*1.09-128)*1.045+128;
-        px[i+1]=(avg+(g-avg)*1.09-128)*1.045+128;
-        px[i+2]=(avg+(b-avg)*1.09-128)*1.045+128;
-      }
-    }
-    ctx.putImageData(data,0,0);
-    return canvas;
-  }catch(err){ return null; }
-}
 function pzEnsureImage(src){
   if(pzImageSrc!==src){
     pzImageSrc=src;
-    pzEnhanced=null;
     pzImage=new Image();
-    pzImage.onload=function(){
-      if(pzImageSrc!==src) return;
-      pzEnhanced={src:src,canvas:pzEnhanceImage(pzImage)};
-      if(pzPieces.length&&pzM) pzRenderStatic();
-      if(pzLoupeGroup&&pzLoupeGroup.length) pzLoupeDraw(pzLoupeGroup);
-    };
+    pzImage.onload=function(){ if(pzImageSrc===src&&pzPieces.length&&pzM) pzRenderStatic(); };
     pzImage.onerror=function(){ if(pzImageSrc===src&&pzPieces.length&&pzM) pzRenderStatic(); };
     pzImage.src=src;
   }
-  if(pzEnhanced&&pzEnhanced.src===src&&pzEnhanced.canvas) return pzEnhanced.canvas;
   return (pzImage&&pzImage.complete&&pzImage.naturalWidth)?pzImage:null;
 }
 /* Le plateau est un monde fixe : le cadre (1000 unités) au centre,
@@ -2849,31 +2773,17 @@ function pzCenter(piece){
   var pos=m.scatter[piece.slot%m.scatter.length]||{x:m.ox+m.B/2,y:m.oy+m.B/2};
   return {x:pos.x, y:pos.y, scale:1};
 }
-/* La pièce tenue grossit franchement quand elle est toute petite à
-   l'écran (grands puzzles dézoomés) : on vise environ 60 px pour son
-   petit côté, pour la voir dépasser du doigt et reconnaître son
-   dessin. Elle revient à sa vraie taille dès qu'elle approche de sa
-   place (voir l'aimant dans pzDraw), pour voir le tenon entrer dans
-   la mortaise. Un groupe emboîté grossit d'un bloc, sans dépasser
-   environ 190 px à l'écran. Même chose pour la pièce tenue par
-   l'autre joueur : on voit bien ce qu'il tient. */
-function pzHeldScale(bw,bh){
-  var s=60/(Math.min(pzM.pw,pzM.ph)*pzZoom);
-  s=Math.max(1,Math.min(4.2,s));
-  if(bw&&bh) s=Math.min(s,Math.max(1,190/(bw*pzZoom)),Math.max(1,190/(bh*pzZoom)));
-  return s;
-}
-function pzDragScale(){
-  if(pzDrag&&pzDrag.bboxW) return pzHeldScale(pzDrag.bboxW,pzDrag.bboxH);
-  return pzHeldScale();
-}
+/* La pièce tenue garde exactement la taille de sa place dans le cadre
+   (on voit le tenon entrer dans la mortaise) ; seules les toutes
+   petites pièces grossissent un peu sous le doigt, et elles reviennent
+   à leur vraie taille dès qu'elles approchent de leur place. */
+function pzDragScale(){ return Math.max(1,Math.min(1.9,46/(pzM.pw*pzZoom))); }
 function pzInTray(x,y){
   var m=pzM;
   return x<m.ox||x>m.ox+m.B||y<m.oy||y>m.oy+m.B;
 }
 function pzBox(piece){
-  var m=pzM, ctr=pzCenter(piece);
-  var s=piece.dragging?pzDragScale():(piece.remoteDragging?pzHeldScale():ctr.scale);
+  var m=pzM, ctr=pzCenter(piece), s=piece.dragging?pzDragScale():ctr.scale;
   var w=(m.pw+2*m.tabX)*s, h=(m.ph+2*m.tabY)*s;
   return {x:ctr.x-w/2, y:ctr.y-h/2, w:w, h:h};
 }
@@ -2939,8 +2849,7 @@ function pzTracePiece(ctx,piece,cx,cy,s){
 }
 function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   var m=pzM, ctr=ctrOverride||pzCenter(piece);
-  var s=scaleOverride!=null?scaleOverride:
-    (piece.dragging?pzDragScale():(piece.remoteDragging?pzHeldScale():ctr.scale));
+  var s=scaleOverride!=null?scaleOverride:(piece.dragging?pzDragScale():ctr.scale);
   var box=pzTracePiece(ctx,piece,ctr.x,ctr.y,s);
   var dim=pzEdgesOnly&&piece.mode!=="placed"&&!piece.edge&&!piece.dragging;
   /* relief : ombre portée douce, plus marquée quand on tient la pièce.
@@ -2948,9 +2857,9 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
      pour garder l'affichage fluide. */
   if(piece.dragging||piece.remoteDragging||(piece.mode!=="placed"&&pzPieces.length<=1000)){
     ctx.save();
-    ctx.shadowColor=(piece.dragging||piece.remoteDragging)?"rgba(0,0,0,.55)":"rgba(0,0,0,.34)";
-    ctx.shadowBlur=(piece.dragging||piece.remoteDragging)?20:10;
-    ctx.shadowOffsetY=(piece.dragging||piece.remoteDragging)?12:5;
+    ctx.shadowColor=piece.dragging?"rgba(0,0,0,.5)":"rgba(0,0,0,.34)";
+    ctx.shadowBlur=piece.dragging?24:10;
+    ctx.shadowOffsetY=piece.dragging?15:5;
     ctx.fillStyle="#fff"; ctx.fill();
     ctx.restore();
   }
@@ -2961,10 +2870,8 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   var dx=box.x-m.tabX*s, dy=box.y-m.tabY*s;
   var dw=box.w+2*m.tabX*s, dh=box.h+2*m.tabY*s;
   if(img){
-    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-    var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
-    var S=Math.min(iw,ih);
-    var ox=(iw-S)/2, oy=(ih-S)/2;
+    var S=Math.min(img.naturalWidth,img.naturalHeight);
+    var ox=(img.naturalWidth-S)/2, oy=(img.naturalHeight-S)/2;
     ctx.drawImage(img,
       ox+(piece.c*m.pw-m.tabX)/m.B*S, oy+(piece.r*m.ph-m.tabY)/m.B*S,
       (m.pw+2*m.tabX)/m.B*S, (m.ph+2*m.tabY)/m.B*S,
@@ -2979,138 +2886,23 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
      qu'on nous montre où elle va. Seuls l'indice demandé avec le
      bouton et la pièce tenue par l'autre sont soulignés. */
   var hot=piece===pzHintPiece||piece.remoteDragging||(pzEdgesOnly&&piece.edge&&piece.mode!=="placed");
-  var held=piece.dragging||piece.remoteDragging;
   if(hot){
     ctx.strokeStyle="rgba(255,183,3,.40)";
     ctx.lineWidth=8; ctx.stroke();
   }
-  /* Pièce tenue (par moi ou par l'autre) : liseré blanc bien visible
-     tout autour, on la repère d'un coup d'œil même toute petite. */
-  if(held){
-    ctx.strokeStyle="rgba(255,255,255,.92)";
-    ctx.lineWidth=Math.max(1.6,Math.min(m.pw*s*0.16,3.4/pzZoom));
-    ctx.stroke();
-  }
   /* Pièce placée : contour presque invisible, l'image se reforme
-     d'un bloc. Pièce libre : contour sombre net, d'épaisseur pensée
-     pour l'écran (environ 1 px, sans manger le dessin des toutes
-     petites pièces), plus un léger reflet clair sur le dessus :
-     chaque pièce se détache bien de ses voisines et du fond, même
-     en 3 000 pièces où l'ombre portée serait trop lourde. */
-  var lw=piece.mode==="placed"
-    ? Math.max(0.6,Math.min(1.4,0.8/pzZoom))
-    : Math.max(0.8,Math.min(m.pw*s*0.075,1.15/pzZoom));
+     d'un bloc. Pièce libre : contour net et léger reflet sur le
+     dessus, on voit bien sa forme et son relief. */
   ctx.strokeStyle=piece.remoteDragging?liveRemoteColor():(hot?"#ffb703":
-    (piece.mode==="placed"?"rgba(10,5,20,.14)":"rgba(12,6,22,.82)"));
-  ctx.lineWidth=hot?3.5:lw;
+    (piece.mode==="placed"?"rgba(10,5,20,.10)":"rgba(15,8,28,.65)"));
+  ctx.lineWidth=hot?3.5:(piece.mode==="placed"?1:Math.max(1.2,Math.min(2.4,m.pw*s*0.05)));
   ctx.stroke();
-  if(piece.mode!=="placed"){
-    ctx.save(); ctx.translate(0,-lw*0.55);
-    ctx.strokeStyle="rgba(255,255,255,.30)"; ctx.lineWidth=Math.max(0.5,lw*0.55); ctx.stroke();
+  if(piece.mode!=="placed"&&pzPieces.length<=1000){
+    ctx.save(); ctx.translate(0,-1);
+    ctx.strokeStyle="rgba(255,255,255,.20)"; ctx.lineWidth=1; ctx.stroke();
     ctx.restore();
   }
   ctx.restore();
-}
-/* ---------- Loupe des petites pièces ----------
-   En 500 pièces et plus, tant que les pièces sont petites à l'écran,
-   une loupe suit le doigt ou la souris : la pièce tenue (ou survolée
-   à la souris) y apparaît en grand, en pleine lumière, sur le bout
-   d'image qui l'entoure dans le modèle, en arrière-plan assombri.
-   On reconnaît donc d'un coup d'œil ce que c'est (un œil, un toit,
-   un bout de ciel...) et d'où ça vient dans l'image, sans avoir à
-   zoomer. Quand on zoome assez pour que les pièces soient grandes,
-   la loupe se retire toute seule. Bouton « Loupe » pour la couper. */
-function pzLoupeWanted(){
-  return pzLoupeOn&&pzM&&pzPieces.length>=500&&
-    Math.min(pzM.pw,pzM.ph)*pzZoom<82;
-}
-function pzLoupeHide(){
-  pzLoupePiece=null; pzLoupeGroup=null;
-  var el=$("pz-loupe");
-  el.classList.remove("show"); el.style.opacity="1";
-}
-function pzLoupeDraw(group){
-  var m=pzM, el=$("pz-loupe"), canvas=$("pz-loupe-canvas");
-  var size=(pzScroll.clientWidth||390)<430?156:176;
-  el.style.width=size+"px"; el.style.height=size+"px";
-  var dpr=Math.min(2,window.devicePixelRatio||1);
-  canvas.width=Math.round(size*dpr); canvas.height=Math.round(size*dpr);
-  var ctx=canvas.getContext("2d");
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.fillStyle="#170e21"; ctx.fillRect(0,0,size,size);
-  var minC=1e9,maxC=-1e9,minR=1e9,maxR=-1e9;
-  group.forEach(function(piece){
-    minC=Math.min(minC,piece.c); maxC=Math.max(maxC,piece.c);
-    minR=Math.min(minR,piece.r); maxR=Math.max(maxR,piece.r);
-  });
-  /* centre et taille du groupe dans l'image modèle (coordonnées cadre) */
-  var cx=(minC+maxC+1)/2*m.pw, cy=(minR+maxR+1)/2*m.ph;
-  var bw=(maxC-minC+1)*m.pw, bh=(maxR-minR+1)*m.ph;
-  var img=pzEnsureImage(PUZZLES[pzImg].src);
-  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-  if(img){
-    var iw=img.naturalWidth||img.width, ih=img.naturalHeight||img.height;
-    var S=Math.min(iw,ih), ox=(iw-S)/2, oy=(ih-S)/2;
-    /* arrière-plan : le bout d'image autour de la pièce, assombri */
-    var side=Math.min(m.B*0.92,Math.max(Math.max(bw,bh)*3.2,Math.max(m.pw,m.ph)*3.4));
-    var sSide=side/m.B*S, sx=ox+cx/m.B*S-sSide/2, sy=oy+cy/m.B*S-sSide/2;
-    var csx=Math.max(ox,sx), csy=Math.max(oy,sy);
-    var csx2=Math.min(ox+S,sx+sSide), csy2=Math.min(oy+S,sy+sSide);
-    if(csx2>csx&&csy2>csy){
-      ctx.save(); ctx.globalAlpha=0.72;
-      try{ ctx.filter="saturate(0.82) contrast(1.03)"; }catch(err){}
-      ctx.drawImage(img,csx,csy,csx2-csx,csy2-csy,
-        (csx-sx)/sSide*size,(csy-sy)/sSide*size,
-        (csx2-csx)/sSide*size,(csy2-csy)/sSide*size);
-      ctx.restore();
-    }
-    ctx.fillStyle="rgba(23,16,28,.26)"; ctx.fillRect(0,0,size,size);
-    /* la pièce (ou le groupe) en grand, au centre, en pleine lumière */
-    var sc=Math.min(size*0.86/(bw+2*m.tabX),size*0.86/(bh+2*m.tabY));
-    group.forEach(function(piece){
-      var pcx=size/2+((piece.c+0.5)*m.pw-cx)*sc;
-      var pcy=size/2+((piece.r+0.5)*m.ph-cy)*sc;
-      var box=pzTracePiece(ctx,piece,pcx,pcy,sc);
-      ctx.save();
-      ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=18; ctx.shadowOffsetY=8;
-      ctx.fillStyle="#fff"; ctx.fill();
-      ctx.restore();
-      ctx.save(); ctx.clip();
-      try{ ctx.filter="contrast(1.06) saturate(1.10)"; }catch(err){}
-      ctx.drawImage(img,
-        ox+(piece.c*m.pw-m.tabX)/m.B*S, oy+(piece.r*m.ph-m.tabY)/m.B*S,
-        (m.pw+2*m.tabX)/m.B*S, (m.ph+2*m.tabY)/m.B*S,
-        box.x-m.tabX*sc-0.6,box.y-m.tabY*sc-0.6,
-        box.w+2*m.tabX*sc+1.2,box.h+2*m.tabY*sc+1.2);
-      ctx.restore();
-      ctx.save();
-      ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.lineWidth=3.4; ctx.stroke();
-      ctx.strokeStyle="rgba(12,6,22,.85)"; ctx.lineWidth=1.4; ctx.stroke();
-      ctx.restore();
-    });
-  }
-}
-function pzLoupeShow(group,clientX,clientY){
-  if(!pzLoupeWanted()||!group||!group.length){ pzLoupeHide(); return; }
-  var el=$("pz-loupe");
-  if(pzLoupePiece!==group[0]||!pzLoupeGroup||pzLoupeGroup.length!==group.length){
-    pzLoupeDraw(group);
-  }
-  pzLoupePiece=group[0]; pzLoupeGroup=group;
-  var rect=pzScroll.getBoundingClientRect();
-  var size=el.offsetWidth||176;
-  var x=clientX-rect.left, y=clientY-rect.top;
-  var left=Math.max(8,Math.min(rect.width-size-8,x-size/2));
-  /* au-dessus du doigt ou du curseur, pour ne jamais les cacher ;
-     près du haut du plateau, elle passe en dessous */
-  var top=y-size-28;
-  if(top<8) top=y+36;
-  top=Math.max(8,Math.min(rect.height-size-8,top));
-  el.style.left=left+"px"; el.style.top=top+"px";
-  /* près de son emboîtement, la loupe s'efface en douceur : c'est le
-     plateau qu'il faut regarder pour poser la pièce */
-  el.style.opacity=(pzDrag&&pzDrag.near)?"0.22":"1";
-  el.classList.add("show");
 }
 function pzDrawGrid(ctx){
   var m=pzM, i;
@@ -3193,16 +2985,12 @@ function pzDraw(){
       pull=0.30+0.66*closeness*closeness;
     }
     var ds=pzDragScale(), s=ds+(1-ds)*pull;
-    var grabCtr=pzCenter(pzDrag.piece);
     pzDrag.group.forEach(function(piece){
       var ctr=pzCenter(piece);
       /* Quand une toute petite pièce grossit sous le doigt, elle
          grossit autour du point attrapé, pas autour de son centre :
-         le point pris reste exactement sous le curseur. Les pièces
-         emboîtées avec elle grossissent d'un bloc autour du même
-         point, en gardant leurs écarts : le groupe reste emboîté. */
-      ctr={x:grabCtr.x+pzDrag.dx+(ctr.x-grabCtr.x-pzDrag.dx)*s,
-           y:grabCtr.y+pzDrag.dy+(ctr.y-grabCtr.y-pzDrag.dy)*s, scale:1};
+         le point pris reste exactement sous le curseur. */
+      ctr={x:ctr.x-(s-1)*pzDrag.dx, y:ctr.y-(s-1)*pzDrag.dy, scale:1};
       if(pull) ctr={x:ctr.x+pzDrag.snapDelta.x*pull, y:ctr.y+pzDrag.snapDelta.y*pull, scale:1};
       pzDrawPiece(pzCtx,piece,false,ctr,s);
     });
@@ -3221,9 +3009,9 @@ function pzDraw(){
   }
 }
 function pzCanvasScale(){
-  var dpr=Math.min(2.5,window.devicePixelRatio||1);
-  var cap=Math.sqrt(15000000/(pzM.stageW*pzM.stageH));
-  return Math.max(0.45,Math.min(pzZoom*dpr,cap,2.6));
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  var cap=Math.sqrt(12000000/(pzM.stageW*pzM.stageH));
+  return Math.max(0.45,Math.min(pzZoom*dpr,cap,2.2));
 }
 function pzLayout(){
   pzM=pzMetrics();
@@ -3255,7 +3043,6 @@ function pzClampCam(){
   pzCam.ty=h<=vh?(vh-h)/2:Math.max(vh-h-margin,Math.min(margin,pzCam.ty));
 }
 function pzApplyCam(){
-  if(!pzDrag&&pzLoupePiece) pzLoupeHide();
   pzClampCam();
   pzStage.style.transform="translate("+pzCam.tx+"px,"+pzCam.ty+"px) scale("+pzZoom+")";
   pzZoomUI();
@@ -3291,14 +3078,9 @@ function pzZoomMin(){
   var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
   return Math.min(vw/pzM.stageW,vh/pzM.stageH)*0.9;
 }
-/* Zoom beaucoup plus fort pour les grands puzzles : on peut aller
-   jusqu'à des pièces d'environ 170 px à l'écran (au lieu d'environ
-   70 px avant en 1 000 pièces sur téléphone), pour vraiment voir le
-   dessin de chaque pièce. */
 function pzZoomMax(){
-  if(!pzM) return 6;
-  var piece=Math.min(pzM.pw,pzM.ph);
-  return Math.max(pzZoomBase*2.4,Math.min(170/piece,pzZoomBase*18));
+  if(!pzM) return 4;
+  return Math.max(pzZoomBase*1.6,Math.min(150/pzM.pw,pzZoomBase*8));
 }
 /* Après un zoom, on redessine le plateau à la netteté de l'écran */
 function pzSharpenSoon(){
@@ -3306,14 +3088,14 @@ function pzSharpenSoon(){
   pzSharpenTimer=setTimeout(function(){
     if(!pzM||!pzPieces.length) return;
     var target=pzCanvasScale();
-    if(Math.abs(target-pzScaleF)/pzScaleF<0.06) return;
+    if(Math.abs(target-pzScaleF)/pzScaleF<0.08) return;
     pzScaleF=target;
     pzCanvas.width=Math.round(pzM.stageW*pzScaleF);
     pzCanvas.height=Math.round(pzM.stageH*pzScaleF);
     pzStatic.width=pzCanvas.width;
     pzStatic.height=pzCanvas.height;
     pzRenderStatic();
-  },120);
+  },170);
 }
 /* Compteurs reçus (salon ou sauvegarde) : on ne garde que des nombres
    entiers plausibles. Sans compteurs (ancienne version), les pièces
@@ -3391,14 +3173,9 @@ function pzBuild(rand,restore){
   document.querySelectorAll("#pz-chooser button[data-pz]").forEach(function(b){
     b.classList.toggle("on",parseInt(b.getAttribute("data-pz"),10)===pzImg);
   });
-  var pzBig=pzCols*pzRows>=500;
   $("pz-banner").textContent=PUZZLES[pzImg].custom
-    ? (pzBig
-      ? "Ta photo est en puzzle ! Les pièces sont petites : la loupe au-dessus de ton doigt te montre en grand celle que tu tiens. Pince ou molette pour zoomer beaucoup plus fort."
-      : "Ta photo est en puzzle ! Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.")
-    : (pzBig
-      ? "Les pièces sont petites : la loupe au-dessus de ton doigt (ou de ta souris) te montre en grand celle que tu tiens. Pince ou molette pour zoomer beaucoup plus fort, glisse le fond pour te déplacer."
-      : "Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.");
+    ? "Ta photo est en puzzle ! Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer."
+    : "Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
   pzUpdateCropRow();
   /* l'aperçu et l'aide gardent l'état choisi par le joueur */
   $("pz-win").className="win"; $("pz-win").textContent="";
@@ -3410,7 +3187,7 @@ function pzBuild(rand,restore){
     (restore&&restore.scoreFallback)||liveMyName);
   pzDone=false; pzCelebrated=false; pzHideCelebration();
   pzZ=restore&&restore.z>100?restore.z:100;
-  pzDrag=null; pzPan=null; pzHintPiece=null; pzKeyPiece=null; pzLoupeHide();
+  pzDrag=null; pzPan=null; pzHintPiece=null; pzKeyPiece=null;
   pzApplyPreview(); pzApplyGhost();
   clearInterval(pzTimer); pzTimer=null; pzUpdateTime();
   pzPieces=[];
@@ -3667,7 +3444,7 @@ function pzCancelDrag(){
     var group=pzDrag.group, piece=pzDrag.piece;
     group.forEach(function(p2){ p2.dragging=false; });
     pzShowMarker(piece,false);
-    pzDrag=null; pzLoupeHide();
+    pzDrag=null;
     pzApplyPreview(); /* l'aperçu revient s'il était activé */
     pzCanvas.classList.remove("dragging");
     pzStopAutoScroll();
@@ -3706,7 +3483,6 @@ function pzDragMove(clientX,clientY){
   pzDrag.near=!!delta;
   /* aucun halo-indice sur l'emplacement : seul l'aimant se sent */
   pzDraw();
-  pzLoupeShow(pzDrag.group,clientX,clientY);
   var now=Date.now();
   if(now-liveLastDragSent>=60){
     liveLastDragSent=now;
@@ -3739,13 +3515,11 @@ function pzAutoScrollStep(){
 pzCanvas.addEventListener("pointerdown",function(ev){
   if(!pzPieces.length||!pzM) return;
   ev.preventDefault();
-  pzCancelZoomAnim();
   try{ pzCanvas.setPointerCapture(ev.pointerId); }catch(err){}
   pzPointers[ev.pointerId]={x:ev.clientX, y:ev.clientY};
   var ids=Object.keys(pzPointers);
   if(ids.length===2){
     /* deuxième doigt : on passe en pincement pour zoomer */
-    pzLoupeHide();
     pzCancelDrag();
     var a=pzPointers[ids[0]], b=pzPointers[ids[1]];
     pzPinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1, zoom:pzZoom,
@@ -3780,13 +3554,9 @@ pzCanvas.addEventListener("pointerdown",function(ev){
       p2.dragging=true; p2.z=++pzZ;
     });
     pzKeyPiece=piece;
-    var offXs=offsets.map(function(o){return o.x;}), offYs=offsets.map(function(o){return o.y;});
     pzDrag={id:ev.pointerId, piece:piece, group:group, offsets:offsets,
             near:false, snapDelta:null, cx:ev.clientX, cy:ev.clientY,
-            dx:dx, dy:dy,
-            bboxW:(Math.max.apply(null,offXs)-Math.min.apply(null,offXs))+pzM.pw,
-            bboxH:(Math.max.apply(null,offYs)-Math.min.apply(null,offYs))+pzM.ph};
-    pzLoupeShow(group,ev.clientX,ev.clientY);
+            dx:dx, dy:dy};
     pzApplyPreview(); /* l'aperçu se cache pendant le déplacement */
     pzCanvas.classList.add("dragging");
     pzMarkGameStarted();
@@ -3797,7 +3567,6 @@ pzCanvas.addEventListener("pointerdown",function(ev){
     if(!pzAutoScrollId) pzAutoScrollId=requestAnimationFrame(pzAutoScrollStep);
   }else{
     /* glisser le fond déplace la vue sur le plateau */
-    pzLoupeHide();
     pzPan={id:ev.pointerId, x:ev.clientX, y:ev.clientY, tx:pzCam.tx, ty:pzCam.ty};
     pzCanvas.classList.add("dragging");
   }
@@ -3852,26 +3621,7 @@ pzCanvas.addEventListener("pointermove",function(ev){
     pzCam.ty=pzPan.ty+(ev.clientY-pzPan.y);
     pzCamTouched=true;
     pzApplyCam();
-  }else if(ev.pointerType==="mouse"&&!ev.buttons&&pzLoupeWanted()&&!pzDone){
-    /* survol à la souris : la loupe montre en grand la pièce sous le
-       curseur, avant même de l'attraper (petit délai pour rester fluide) */
-    var now=Date.now();
-    if(now-pzLoupeHoverAt>=40){
-      pzLoupeHoverAt=now;
-      var hp=pzPos(ev), piece=pzHit(hp.x,hp.y);
-      if(piece){
-        var ctr=pzCenter(piece);
-        if(Math.abs(hp.x-ctr.x)<=pzM.pw*0.85&&Math.abs(hp.y-ctr.y)<=pzM.ph*0.85)
-          pzLoupeShow([piece],ev.clientX,ev.clientY);
-        else pzLoupeHide();
-      }else pzLoupeHide();
-    }else if(pzLoupePiece){
-      pzLoupeShow(pzLoupeGroup,ev.clientX,ev.clientY);
-    }
   }
-});
-pzCanvas.addEventListener("pointerleave",function(ev){
-  if(ev.pointerType==="mouse"&&!pzDrag) pzLoupeHide();
 });
 function pzPointerEnd(ev){
   delete pzPointers[ev.pointerId];
@@ -3881,7 +3631,7 @@ function pzPointerEnd(ev){
   }
   if(pzDrag&&ev.pointerId===pzDrag.id){
     var piece=pzDrag.piece, group=pzDrag.group;
-    pzDrag=null; pzLoupeHide();
+    pzDrag=null;
     group.forEach(function(p2){ p2.dragging=false; });
     pzCanvas.classList.remove("dragging");
     pzStopAutoScroll();
@@ -3902,8 +3652,7 @@ pzCanvas.addEventListener("contextmenu",function(ev){ ev.preventDefault(); });
 pzCanvas.addEventListener("wheel",function(ev){
   if(!ev.ctrlKey&&!ev.metaKey&&ev.deltaY>0&&pzZoom<=pzZoomMin()*1.03) return;
   ev.preventDefault();
-  pzCancelZoomAnim();
-  var factor=Math.exp(-ev.deltaY*(ev.ctrlKey||ev.metaKey?0.012:0.0021));
+  var factor=Math.exp(-ev.deltaY*(ev.ctrlKey||ev.metaKey?0.01:0.0016));
   pzApplyZoom(pzZoom*factor,ev.clientX,ev.clientY);
 },{passive:false});
 pzCanvas.addEventListener("dblclick",function(ev){
@@ -3933,7 +3682,6 @@ pzCanvas.addEventListener("keydown",function(ev){
   else if(ev.key==="ArrowDown") y+=step;
   else if(ev.key==="Enter"||ev.key===" "){
     if(piece.mode!=="loose"){ piece.mode="loose"; piece.fx=(pzM.ox+pzM.B/2)/pzM.B; piece.fy=(pzM.oy+pzM.B/2)/pzM.B; }
-    pzLoupeHide();
     pzStartTimer();
     pzDropPiece(piece,pzGroupOf(piece));
   }
@@ -3955,9 +3703,6 @@ pzCanvas.addEventListener("keydown",function(ev){
     pzSaveGameSoon();
     pzBroadcastGroup(group,"drag");
     liveBroadcastCursor(piece.fx*pzM.B,piece.fy*pzM.B);
-    /* au clavier aussi, la loupe montre en grand la pièce déplacée */
-    var kctr=pzCenter(piece), krect=pzScroll.getBoundingClientRect();
-    pzLoupeShow(group,krect.left+pzCam.tx+kctr.x*pzZoom,krect.top+pzCam.ty+kctr.y*pzZoom);
   }
 });
 function pzSelect(index,scroll){
@@ -4058,46 +3803,11 @@ function pzApplyZoom(newZoom,anchorX,anchorY){
   pzApplyCam();
   pzSharpenSoon();
 }
-function pzCancelZoomAnim(){
-  if(pzZoomAnim){ cancelAnimationFrame(pzZoomAnim); pzZoomAnim=null; }
-}
-/* Zoom en douceur pour les boutons + / − et le clavier : la vue
-   glisse vers le nouveau zoom au lieu de sauter d'un coup, le point
-   au centre de l'écran reste au centre. Molette et pincement restent
-   directs, sous les doigts. */
-function pzZoomAnimateTo(newZoom){
-  if(!pzM) return;
-  newZoom=Math.max(pzZoomMin(),Math.min(pzZoomMax(),newZoom));
-  pzCancelZoomAnim();
-  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced||Math.abs(newZoom-pzZoom)<0.0005){ pzApplyZoom(newZoom); return; }
-  var rect=pzScroll.getBoundingClientRect();
-  var ax=rect.width/2, ay=rect.height/2;
-  var wx=(ax-pzCam.tx)/pzZoom, wy=(ay-pzCam.ty)/pzZoom;
-  var startZoom=pzZoom, start=performance.now();
-  function step(now){
-    var t=Math.min(1,(now-start)/240);
-    var ease=1-Math.pow(1-t,3);
-    pzZoom=Math.exp(Math.log(startZoom)+(Math.log(newZoom)-Math.log(startZoom))*ease);
-    pzCam.tx=ax-wx*pzZoom; pzCam.ty=ay-wy*pzZoom;
-    pzCamTouched=true;
-    pzApplyCam();
-    if(t<1) pzZoomAnim=requestAnimationFrame(step);
-    else { pzZoomAnim=null; pzSharpenSoon(); }
-  }
-  pzZoomAnim=requestAnimationFrame(step);
-}
 function pzZoomStep(dir){
-  pzZoomAnimateTo(pzZoom*(dir>0?1.5:1/1.5));
+  pzApplyZoom(pzZoom*(dir>0?1.4:1/1.4));
 }
 $("pz-zoom-in").addEventListener("click",function(){ pzZoomStep(1); });
 $("pz-zoom-out").addEventListener("click",function(){ pzZoomStep(-1); });
-$("pz-loupe-btn").addEventListener("click",function(){
-  pzLoupeOn=!pzLoupeOn;
-  this.classList.toggle("on",pzLoupeOn);
-  this.setAttribute("aria-pressed",pzLoupeOn?"true":"false");
-  if(!pzLoupeOn) pzLoupeHide();
-});
 $("pz-zoom-reset").addEventListener("click",function(){ pzFitWorld(); });
 $("pz-fullscreen").addEventListener("click",function(){
   function fallback(){
