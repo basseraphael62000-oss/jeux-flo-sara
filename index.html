@@ -312,16 +312,24 @@
   .chat-msg small{display:block; opacity:.78; font-size:.78rem; margin-bottom:1px}
   .chat-form{display:flex; gap:9px; flex-wrap:wrap}
   .chat-form input{flex:1; min-width:180px}
+  /* Curseur de l'autre joueur, en direct sur le plateau (comme sur
+     Tanggle) : petite flèche colorée avec son prénom — rose corail
+     pour Sara, turquoise pour Flo. Purement visuel : il ne capte
+     jamais le toucher ni le clic. Sa taille reste la même à l'écran
+     quel que soit le zoom (voir livePositionRemoteCursor). */
   .remote-cursor{
+    --rc:#ff5c7a;
     position:absolute; z-index:85; display:none; pointer-events:none;
-    transform-origin:0 0; color:#fff; font-weight:900; font-size:.82rem;
-    filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
+    transform-origin:0 0; color:var(--rc); font-weight:900; font-size:.82rem;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));
+    will-change:left,top,transform;
   }
   .remote-cursor.show{display:block}
   .remote-cursor svg{display:block; width:24px; height:24px}
   .remote-cursor span{
-    display:inline-block; margin:-3px 0 0 15px; background:#7c6bd9;
+    display:inline-block; margin:-3px 0 0 15px; background:var(--rc); color:#fff;
     border-radius:999px; padding:2px 9px; white-space:nowrap;
+    box-shadow:0 2px 8px rgba(0,0,0,.4);
   }
 
   footer{text-align:center; color:var(--muted); font-weight:800; margin-top:30px}
@@ -361,7 +369,7 @@
     </div>
     <p class="live-teaser">Crée une salle, envoie le code à l’autre, et faites le même puzzle en direct avec discussion.</p>
     <div class="live-body" id="live-body">
-    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous faites <strong>exactement le même puzzle</strong>&nbsp;: chaque pièce attrapée, déplacée et posée apparaît tout de suite sur l’autre écran, avec son curseur violet.</p>
+    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous faites <strong>exactement le même puzzle</strong>&nbsp;: chaque pièce attrapée, déplacée et posée apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau.</p>
 
     <div class="row live-name">
       <strong>Je suis&nbsp;:</strong>
@@ -430,7 +438,7 @@
         <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
         <div class="pz-slot-marker" id="pz-slot-marker"></div>
         <div class="remote-cursor" id="live-remote-cursor" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="#7c6bd9" stroke="#fff" stroke-width="1.6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="currentColor" stroke="#fff" stroke-width="1.6"/></svg>
           <span id="live-remote-cursor-name">Sara</span>
         </div>
       </div>
@@ -545,7 +553,7 @@
       <button type="button" class="btn ghost" id="pz-hint">Indice</button>
       <button type="button" class="btn ghost" id="pz-sound">Son : oui</button>
     </div>
-    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur violet.</p>
+    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau.</p>
     </div>
   </section>
 
@@ -671,8 +679,9 @@ $("hero-puzzle").addEventListener("click",openGame);
 var livePeer=null, liveConn=null, liveRole="", liveCode="";
 var liveMyName="Flo", liveRemoteName="", liveConnected=false;
 var liveApplying=false, liveAwaitingSnapshot=false;
-var liveRemoteDragIndex=-1, liveRemoteCursorPos=null;
+var liveRemoteDragIndex=-1, liveRemoteCursorPos=null, liveRemoteCursorTarget=null;
 var liveCursorHideTimer=null, liveLastCursorSent=0, liveLastDragSent=0;
+var liveCursorAnimId=null;
 var liveHeartbeatTimer=null, liveLastSeen=0, liveJoinTimer=null;
 var liveCreateAttempts=0, liveIntentionalClose=false;
 var liveRemotePhotoEntry=null;
@@ -723,8 +732,16 @@ function liveNormalizeCode(code){
   return String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 }
 function livePeerId(code){ return "jeux-flo-sara-"+code.toLowerCase(); }
+/* Couleur du curseur de l'autre : rose corail pour Sara,
+   turquoise pour Flo — on sait d'un coup d'œil qui bouge. */
+function liveRemoteColor(){
+  return (liveRemoteName||liveOtherName())==="Flo"?"#0d9488":"#ff5c7a";
+}
 function liveHideRemoteCursor(){
   liveRemoteCursorPos=null;
+  liveRemoteCursorTarget=null;
+  clearTimeout(liveCursorHideTimer); liveCursorHideTimer=null;
+  if(liveCursorAnimId){ cancelAnimationFrame(liveCursorAnimId); liveCursorAnimId=null; }
   $("live-remote-cursor").classList.remove("show");
 }
 function livePositionRemoteCursor(){
@@ -733,11 +750,36 @@ function livePositionRemoteCursor(){
     el.classList.remove("show");
     return;
   }
+  /* Position en coordonnées du plateau : le curseur reste au bon
+     endroit des pièces, quel que soit le zoom ou le déplacement de
+     vue de chacun. La contre-échelle garde la flèche et le prénom
+     à la même taille à l'écran à tous les zooms. */
   el.style.left=(liveRemoteCursorPos.x*pzM.B)+"px";
   el.style.top=(liveRemoteCursorPos.y*pzM.B)+"px";
   el.style.transform="translate(-2px,-2px) scale("+(1/Math.max(pzZoom,0.05))+")";
+  el.style.setProperty("--rc",liveRemoteColor());
   $("live-remote-cursor-name").textContent=liveRemoteName||liveOtherName();
   el.classList.add("show");
+}
+/* Glissement doux vers la dernière position reçue : les positions
+   arrivent environ 25 fois par seconde, l'interpolation entre deux
+   envois évite les sauts et donne un curseur vraiment fluide,
+   y compris quand l'autre déplace une pièce. */
+function liveAnimateRemoteCursor(){
+  liveCursorAnimId=null;
+  if(!liveRemoteCursorPos||!liveRemoteCursorTarget) return;
+  var dx=liveRemoteCursorTarget.x-liveRemoteCursorPos.x;
+  var dy=liveRemoteCursorTarget.y-liveRemoteCursorPos.y;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ||(Math.abs(dx)<0.0004&&Math.abs(dy)<0.0004)){
+    liveRemoteCursorPos={x:liveRemoteCursorTarget.x,y:liveRemoteCursorTarget.y};
+    livePositionRemoteCursor();
+    return;
+  }
+  liveRemoteCursorPos.x+=dx*0.38;
+  liveRemoteCursorPos.y+=dy*0.38;
+  livePositionRemoteCursor();
+  liveCursorAnimId=requestAnimationFrame(liveAnimateRemoteCursor);
 }
 function liveStopHeartbeat(){
   if(liveHeartbeatTimer){ clearInterval(liveHeartbeatTimer); liveHeartbeatTimer=null; }
@@ -948,12 +990,21 @@ function liveApplyPiece(data){
     }
   }
 }
-function liveBroadcastCursor(x,y){
+/* Envoi de mon curseur/doigt, en coordonnées du plateau (divisées
+   par la taille du cadre) : l'autre le replace exactement au même
+   endroit des pièces, même si son zoom et sa vue sont différents.
+   Limité à environ 25 envois par seconde pour rester léger ;
+   l'interpolation chez l'autre fait le reste de la fluidité. */
+function liveBroadcastCursor(x,y,force){
   if(!liveConnected||!pzM) return;
   var now=Date.now();
-  if(now-liveLastCursorSent<50) return;
+  if(!force&&now-liveLastCursorSent<40) return;
   liveLastCursorSent=now;
   liveSend({type:"cursor",x:x/pzM.B,y:y/pzM.B});
+}
+function liveBroadcastCursorHide(){
+  if(!liveConnected) return;
+  liveSend({type:"cursor-hide"});
 }
 function liveHandleData(data){
   if(!data||typeof data!=="object"||typeof data.type!=="string") return;
@@ -985,15 +1036,28 @@ function liveHandleData(data){
   if(data.type==="request-snapshot"){ liveBroadcastSnapshot("request"); return; }
   if(data.type==="drag"||data.type==="piece"){ liveApplyPiece(data); return; }
   if(data.type==="cursor"&&typeof data.x==="number"&&typeof data.y==="number"){
-    liveRemoteCursorPos={
-      x:Math.max(0,Math.min(1,data.x)),
-      y:Math.max(0,Math.min(4,data.y))
+    /* Le plateau est plus grand que le cadre (les pièces sont tout
+       autour) : x et y dépassent largement 1. Ne jamais brider x à
+       1, sinon le curseur de l'autre resterait collé à gauche dès
+       qu'il touche les pièces de droite. */
+    liveRemoteCursorTarget={
+      x:Math.max(-0.5,Math.min(4,data.x)),
+      y:Math.max(-0.5,Math.min(4,data.y))
     };
-    livePositionRemoteCursor();
+    if(!liveRemoteCursorPos){
+      /* première apparition (ou retour après une pause) : on se
+         place directement là, sans traverser tout le plateau */
+      liveRemoteCursorPos={x:liveRemoteCursorTarget.x,y:liveRemoteCursorTarget.y};
+      livePositionRemoteCursor();
+    }else if(!liveCursorAnimId){
+      liveCursorAnimId=requestAnimationFrame(liveAnimateRemoteCursor);
+    }
+    /* l'autre ne bouge plus depuis quelques secondes : on cache */
     clearTimeout(liveCursorHideTimer);
-    liveCursorHideTimer=setTimeout(liveHideRemoteCursor,5000);
+    liveCursorHideTimer=setTimeout(liveHideRemoteCursor,4000);
     return;
   }
+  if(data.type==="cursor-hide"){ liveHideRemoteCursor(); return; }
   if(data.type==="room-full"){
     liveSetStatus("Cette salle est déjà occupée, ou l’ancienne connexion n’est pas encore fermée. Attends quelques secondes, puis réessaie avec le même code.");
     liveCleanupPeer();
@@ -1659,7 +1723,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   /* Pièce placée : contour presque invisible, l'image se reforme
      d'un bloc. Pièce libre : contour net et léger reflet sur le
      dessus, on voit bien sa forme et son relief. */
-  ctx.strokeStyle=piece.remoteDragging?"#7c6bd9":(hot?"#ffb703":
+  ctx.strokeStyle=piece.remoteDragging?liveRemoteColor():(hot?"#ffb703":
     (piece.mode==="placed"?"rgba(10,5,20,.10)":"rgba(15,8,28,.65)"));
   ctx.lineWidth=hot?3.5:(piece.mode==="placed"?1:Math.max(1.2,Math.min(2.4,m.pw*s*0.05)));
   ctx.stroke();
@@ -2235,6 +2299,10 @@ function pzAutoScrollStep(){
     pzCam.tx+=vx; pzCam.ty+=vy; pzCamTouched=true;
     pzApplyCam();
     pzDragMove(pzDrag.cx,pzDrag.cy);
+    /* le doigt ne bouge pas mais la vue glisse dessous : le curseur
+       a changé d'endroit sur le plateau, on le renvoie à l'autre */
+    var cursorPos=pzPos({clientX:pzDrag.cx,clientY:pzDrag.cy});
+    liveBroadcastCursor(cursorPos.x,cursorPos.y);
   }
   pzAutoScrollId=requestAnimationFrame(pzAutoScrollStep);
 }
@@ -2297,11 +2365,28 @@ pzCanvas.addEventListener("pointerdown",function(ev){
     pzCanvas.classList.add("dragging");
   }
 });
-pzCanvas.addEventListener("pointermove",function(ev){
-  if(pzM&&liveConnected){
+/* Mon curseur/doigt part chez l'autre dès qu'il bouge sur tout le
+   plateau (barre d'outils comprise, les événements y remontent),
+   pas seulement sur le canevas : Sara voit Flo, Flo voit Sara, en
+   direct — y compris pendant qu'une pièce est déplacée, le curseur
+   suit la pièce. Au doigt levé ou quand la souris sort du plateau,
+   le curseur disparaît chez l'autre. */
+pzScroll.addEventListener("pointermove",function(ev){
+  if(pzM&&liveConnected&&!pzPinch){
     var cursorPos=pzPos(ev);
     liveBroadcastCursor(cursorPos.x,cursorPos.y);
   }
+});
+pzScroll.addEventListener("pointerdown",function(ev){
+  if(pzM&&liveConnected){
+    var cursorPos=pzPos(ev);
+    liveBroadcastCursor(cursorPos.x,cursorPos.y,true);
+  }
+});
+pzScroll.addEventListener("pointerleave",function(ev){
+  if(ev.pointerType==="mouse") liveBroadcastCursorHide();
+});
+pzCanvas.addEventListener("pointermove",function(ev){
   if(pzPointers[ev.pointerId]) pzPointers[ev.pointerId]={x:ev.clientX, y:ev.clientY};
   if(pzPinch){
     var ids=Object.keys(pzPointers);
@@ -2349,6 +2434,9 @@ function pzPointerEnd(ev){
     pzApplyPreview(); /* l'aperçu revient s'il était activé */
   }
   if(pzPan&&ev.pointerId===pzPan.id){ pzPan=null; pzCanvas.classList.remove("dragging"); }
+  /* doigt levé : plus de curseur à montrer chez l'autre (à la
+     souris, il reste visible tant qu'elle est sur le plateau) */
+  if(ev.pointerType==="touch") liveBroadcastCursorHide();
 }
 pzCanvas.addEventListener("pointerup",pzPointerEnd);
 pzCanvas.addEventListener("pointercancel",pzPointerEnd);
