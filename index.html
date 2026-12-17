@@ -1753,6 +1753,10 @@ function pzDraw(){
     var ds=pzDragScale(), s=ds+(1-ds)*pull;
     pzDrag.group.forEach(function(piece){
       var ctr=pzCenter(piece);
+      /* Quand une toute petite pièce grossit sous le doigt, elle
+         grossit autour du point attrapé, pas autour de son centre :
+         le point pris reste exactement sous le curseur. */
+      ctr={x:ctr.x-(s-1)*pzDrag.dx, y:ctr.y-(s-1)*pzDrag.dy, scale:1};
       if(pull) ctr={x:ctr.x+pzDrag.snapDelta.x*pull, y:ctr.y+pzDrag.snapDelta.y*pull, scale:1};
       pzDrawPiece(pzCtx,piece,false,ctr,s);
     });
@@ -2183,8 +2187,17 @@ function pzCancelDrag(){
 function pzDragMove(clientX,clientY){
   if(!pzDrag||!pzM) return;
   pzDrag.cx=clientX; pzDrag.cy=clientY;
+  /* Le curseur est en pixels écran, les pièces vivent dans les
+     coordonnées du plateau : il faut diviser par le zoom pour passer
+     de l'un à l'autre (le rectangle du canevas tient déjà compte du
+     déplacement de la vue). Sans cette division, la pièce partait
+     loin de la flèche dès que le zoom n'était pas à 100 %. Ici,
+     pzDrag.dx/dy est le point exact où la pièce a été attrapée, dans
+     les coordonnées du plateau : la pièce reste donc sous le curseur
+     ou le doigt, à cet endroit précis, à tous les zooms. */
   var rect=pzCanvas.getBoundingClientRect();
-  var x=clientX-rect.left-pzDrag.dx, y=clientY-rect.top-pzDrag.dy;
+  var x=(clientX-rect.left)/pzZoom-pzDrag.dx;
+  var y=(clientY-rect.top)/pzZoom-pzDrag.dy;
   function place(px,py){
     px=Math.max(pzM.pw*0.2,Math.min(pzM.stageW-pzM.pw*0.2,px));
     py=Math.max(pzM.ph*0.2,Math.min(pzM.stageH-pzM.ph*0.2,py));
@@ -2196,14 +2209,6 @@ function pzDragMove(clientX,clientY){
   }
   place(x,y);
   var delta=pzBoardSnapDelta(pzDrag.group)||pzNeighborSnapDelta(pzDrag.group);
-  /* Au doigt, la pièce flotte un peu au-dessus du doigt pour rester
-     visible ; dès qu'elle approche de son emboîtement, ce décalage
-     fond pour qu'elle descende exactement à sa place. */
-  if(pzDrag.lift&&delta){
-    var closeness=1-Math.min(1,delta.dist/(delta.max||1));
-    place(x,y+pzDrag.lift*closeness*closeness);
-    delta=pzBoardSnapDelta(pzDrag.group)||pzNeighborSnapDelta(pzDrag.group);
-  }
   pzDrag.snapDelta=delta;
   pzDrag.near=!!delta;
   /* aucun halo-indice sur l'emplacement : seul l'aimant se sent */
@@ -2258,19 +2263,26 @@ pzCanvas.addEventListener("pointerdown",function(ev){
       var c2=pzCenter(p2);
       return {x:c2.x-ctr.x, y:c2.y-ctr.y};
     });
+    /* Point de prise exact, dans les coordonnées du plateau : c'est
+       lui qui restera sous la flèche ou le doigt pendant tout le
+       déplacement, sans décalage ajouté. Si le clic tombe juste à
+       côté d'une toute petite pièce (prise de la plus proche), on
+       ramène ce point sur la pièce elle-même pour qu'elle vienne
+       sous le curseur au lieu de le suivre à distance. */
+    var grabDx=p.x-ctr.x, grabDy=p.y-ctr.y;
+    var dx=Math.max(-pzM.pw/2,Math.min(pzM.pw/2,grabDx));
+    var dy=Math.max(-pzM.ph/2,Math.min(pzM.ph/2,grabDy));
+    var shiftX=grabDx-dx, shiftY=grabDy-dy;
     group.forEach(function(p2,i){
       p2.mode="loose";
-      p2.fx=(ctr.x+offsets[i].x)/pzM.B;
-      p2.fy=(ctr.y+offsets[i].y)/pzM.B;
+      p2.fx=(ctr.x+offsets[i].x+shiftX)/pzM.B;
+      p2.fy=(ctr.y+offsets[i].y+shiftY)/pzM.B;
       p2.dragging=true; p2.z=++pzZ;
     });
     pzKeyPiece=piece;
-    /* au doigt, la pièce monte un peu au-dessus du doigt pour rester
-       visible, sans perdre l'alignement avec sa place */
-    var lift=ev.pointerType==="mouse"?0:Math.min(40,Math.max(18,pzM.ph*0.55));
     pzDrag={id:ev.pointerId, piece:piece, group:group, offsets:offsets,
-            near:false, snapDelta:null, cx:ev.clientX, cy:ev.clientY, lift:lift,
-            dx:p.x-ctr.x, dy:p.y-ctr.y+lift};
+            near:false, snapDelta:null, cx:ev.clientX, cy:ev.clientY,
+            dx:dx, dy:dy};
     pzApplyPreview(); /* l'aperçu se cache pendant le déplacement */
     pzCanvas.classList.add("dragging");
     pzMarkGameStarted();
