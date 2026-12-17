@@ -1166,47 +1166,107 @@
   .face.sara{background-position:30% 18%} .face.flo{background-position:72% 8%}
   .who-note{font-size:.88rem !important; margin:16px 0 0 !important}
   .who-close{position:absolute; top:10px; right:12px; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-size:1.05rem; font-weight:900}
-  .secret-heart{border:none; background:none; color:var(--coral); font:inherit; padding:0 2px; min-height:0; cursor:pointer; animation:secret-beat 2.6s ease-in-out infinite}
-  @keyframes secret-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.22)}24%{transform:scale(1)}}
-  footer .secret-heart{font-size:1em}
-  .rpg-window{width:min(640px,100%); max-height:calc(100dvh - 24px); overflow-y:auto; overscroll-behavior:contain; background:linear-gradient(180deg,#2e1d3d,var(--card)); border:1px solid #6b4d86; border-radius:28px; box-shadow:var(--shadow); padding:18px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); animation:pz-pop .3s cubic-bezier(.2,1.4,.4,1)}
+  /* Entrée du jeu secret : rien de voyant. Le cœur du titre est un
+     simple cœur comme les autres ; le secret s'ouvre en touchant
+     cinq fois de suite la photo en haut de la page. Un minuscule
+     éclat n'apparaît qu'après le troisième toucher, pour confirmer
+     que ça compte, puis disparaît. */
+  .hero{position:relative}
+  .hero h1 .heart,footer .heart{color:var(--coral)}
+  #hero-img{touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-user-drag:none}
+  .secret-spark{position:absolute; top:10px; right:12px; z-index:3; color:#ffe9a8; font-size:1rem; line-height:1; opacity:0; transform:scale(.6) rotate(-20deg); transition:opacity .25s ease,transform .25s ease; pointer-events:none; text-shadow:0 0 10px rgba(255,194,75,.9)}
+  .secret-spark.show{opacity:.95; transform:scale(1.15) rotate(12deg)}
+  .rpg-window{width:min(880px,100%); max-height:calc(100dvh - 20px); overflow-y:auto; overscroll-behavior:contain; background:linear-gradient(180deg,#2e1d3d,var(--card)); border:1px solid #6b4d86; border-radius:28px; box-shadow:var(--shadow); padding:16px 16px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))); animation:pz-pop .3s cubic-bezier(.2,1.4,.4,1)}
   .rpg-head{display:flex; align-items:flex-start; gap:12px}
-  .rpg-head h2{font-size:clamp(1.45rem,5.5vw,1.9rem); font-weight:800}
+  .rpg-head h2{font-size:clamp(1.4rem,5.5vw,1.85rem); font-weight:800}
   .rpg-head p{margin:2px 0 0; color:var(--muted); font-weight:800; font-size:.92rem}
   .rpg-close{margin-left:auto; flex:none; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--card2); color:var(--ink); font-weight:900}
-  .rpg-hud{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0}
+  .rpg-quest{display:flex; gap:12px; align-items:center; margin-top:12px; background:linear-gradient(90deg,rgba(255,92,122,.22),rgba(45,212,191,.16)); border:1px solid #7a557f; border-radius:18px; padding:10px 14px}
+  .rpg-quest .q-icon{font-size:1.7rem; line-height:1; flex:none}
+  .rpg-quest .q-body{flex:1; min-width:0}
+  .rpg-quest .q-title{font-weight:900; font-size:1.02rem}
+  .rpg-quest .q-desc{color:var(--muted); font-weight:800; font-size:.9rem}
+  .rpg-quest .q-count{flex:none; font-weight:900; background:rgba(23,16,28,.55); border:1px solid var(--line); border-radius:999px; padding:4px 12px}
+  .rpg-hud{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0 0}
   .rpg-chip{background:var(--card2); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-weight:900; font-size:.9rem}
   .rpg-chip.hearts{color:var(--pink)}
+  .rpg-xp{display:flex; align-items:center; gap:8px; flex:1; min-width:170px; font-weight:900; font-size:.88rem}
+  .rpg-xp .bar{flex:1; height:12px; border-radius:999px; background:rgba(23,16,28,.65); border:1px solid var(--line); overflow:hidden}
+  .rpg-xp .bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--sun),var(--coral)); transition:width .5s ease}
   .rpg-foot{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px}
   .rpg-presence{color:var(--muted); font-weight:800; font-size:.88rem; flex:1; min-width:180px}
-  /* Carte du jeu secret : Flo part d'Arras, Sara de Salou, ils se
-     deplacent librement (joystick, fleches ou toucher pour marcher),
-     visitent les endroits et ramassent coeurs et objets. */
-  .map-wrap{position:relative; margin-top:14px; aspect-ratio:800/560; border-radius:22px; overflow:hidden; border:2px solid #6b4d86; background:#79c25f; touch-action:none; outline:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+  /* Grand monde du jeu secret : caméra qui suit ton personnage,
+     joystick, flèches ou toucher pour marcher. Le décor est
+     pré-dessiné une fois, puis seuls les éléments vivants sont
+     redessinés à chaque image : fluide même sur téléphone. */
+  .map-wrap{position:relative; margin-top:12px; height:clamp(320px,54dvh,620px); border-radius:22px; overflow:hidden; border:2px solid #6b4d86; background:#79c25f; touch-action:none; outline:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
   .map-wrap:focus-visible{outline:3px solid var(--teal); outline-offset:2px}
   .map-canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
-  .map-char{position:absolute; left:0; top:0; width:46px; z-index:5; pointer-events:none; will-change:transform; text-align:center}
-  .map-char .face{width:46px; height:46px; border-width:3px; display:block; margin:0 auto}
+  .map-mini{position:absolute; top:10px; right:10px; z-index:8; width:118px; height:83px; border-radius:12px; border:2px solid rgba(255,255,255,.75); box-shadow:0 6px 18px rgba(0,0,0,.4); pointer-events:none; background:#79c25f}
+  .map-zone{position:absolute; top:10px; left:10px; z-index:8; pointer-events:none; background:rgba(23,16,28,.62); color:#fff; font-weight:900; font-size:.86rem; border-radius:999px; padding:4px 13px; opacity:0; transition:opacity .4s ease}
+  .map-zone.show{opacity:1}
+  /* Personnages animés : visage photo, petit corps, jambes qui
+     marchent, ombre au sol, bulle d'émoji au-dessus de la tête. */
+  .map-char{position:absolute; left:0; top:0; width:54px; z-index:5; pointer-events:none; will-change:transform; text-align:center}
+  .map-char .shadow{display:block; width:38px; height:11px; margin:0 auto; border-radius:50%; background:rgba(20,40,20,.35)}
+  .map-char .legs{display:flex; justify-content:center; gap:5px; height:15px; margin-top:-3px}
+  .map-char .legs i{display:block; width:9px; height:15px; border-radius:5px; background:#3d2b52; transform-origin:top center}
+  .map-char .body{display:block; width:34px; height:27px; margin:-4px auto 0; border-radius:13px 13px 10px 10px; position:relative; box-shadow:inset 0 -6px 0 rgba(0,0,0,.16)}
+  .map-char .body::before,.map-char .body::after{content:""; position:absolute; top:3px; width:9px; height:21px; border-radius:6px; background:inherit; filter:brightness(.88); transform-origin:top center}
+  .map-char .body::before{left:-8px} .map-char .body::after{right:-8px}
+  .map-char.flo .body{background:#0d9488}
+  .map-char.sara .body{background:#ff5c7a; border-radius:13px 13px 16px 16px}
+  .map-char .face{width:46px; height:46px; border-width:3px; display:block; margin:0 auto; position:relative; z-index:2}
   .map-char.flo .face{border-color:var(--teal); background-position:60% 6%}
   .map-char.sara .face{border-color:var(--coral)}
-  .map-char b{display:inline-block; margin-top:2px; padding:1px 9px; border-radius:999px; color:#fff; font-size:.78rem; line-height:1.35; box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .map-char b{display:inline-block; margin-top:1px; padding:1px 10px; border-radius:999px; color:#fff; font-size:.78rem; line-height:1.35; box-shadow:0 2px 8px rgba(0,0,0,.35); position:relative; z-index:2}
   .map-char.flo b{background:#0d9488}
   .map-char.sara b{background:#ff5c7a}
-  .map-char.moving .face{animation:map-bob .32s ease-in-out infinite alternate}
+  .map-char .bubble{position:absolute; left:50%; bottom:calc(100% - 6px); transform:translate(-50%,6px) scale(.6); background:#fff; color:#3d2b52; font-size:1.25rem; line-height:1; padding:7px 10px; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.35); opacity:0; transition:opacity .18s ease,transform .18s ease; white-space:nowrap}
+  .map-char .bubble::after{content:""; position:absolute; left:50%; bottom:-6px; margin-left:-6px; border:6px solid transparent; border-top-color:#fff; border-bottom:none}
+  .map-char .bubble.show{opacity:1; transform:translate(-50%,0) scale(1)}
+  .map-char.moving .face{animation:map-bob .3s ease-in-out infinite alternate}
+  .map-char.moving .body{animation:map-bob .3s ease-in-out infinite alternate-reverse}
+  .map-char.moving .legs i:first-child{animation:map-leg .3s ease-in-out infinite alternate}
+  .map-char.moving .legs i:last-child{animation:map-leg .3s ease-in-out infinite alternate-reverse}
+  .map-char.moving .body::before{animation:map-leg .3s ease-in-out infinite alternate-reverse}
+  .map-char.moving .body::after{animation:map-leg .3s ease-in-out infinite alternate}
+  .map-char.dancing{animation:map-dance .45s ease-in-out infinite alternate}
   @keyframes map-bob{from{transform:translateY(0)} to{transform:translateY(-4px)}}
-  .map-controls{display:flex; gap:16px; align-items:center; margin-top:14px}
-  .map-joy{position:relative; flex:none; width:124px; height:124px; border-radius:50%; border:2px solid var(--line); background:rgba(23,16,28,.55); touch-action:none; user-select:none; -webkit-user-select:none}
+  @keyframes map-leg{from{transform:rotate(24deg)} to{transform:rotate(-24deg)}}
+  @keyframes map-dance{from{transform:var(--char-pos) rotate(-6deg) translateY(0)} to{transform:var(--char-pos) rotate(6deg) translateY(-9px)}}
+  .map-cat{position:absolute; left:0; top:0; z-index:4; pointer-events:none; will-change:transform; text-align:center; font-size:30px; line-height:1; filter:drop-shadow(0 4px 4px rgba(20,40,20,.4))}
+  .map-cat.moving{animation:map-bob .28s ease-in-out infinite alternate}
+  .map-dialogue{position:absolute; left:12px; right:12px; bottom:12px; z-index:9; background:rgba(28,18,38,.94); border:1px solid #8a6aa8; border-radius:18px; padding:12px 14px; box-shadow:var(--shadow)}
+  .map-dialogue[hidden]{display:none}
+  .map-dialogue .d-who{font-weight:900; color:var(--sun); font-size:.92rem}
+  .map-dialogue .d-text{margin:3px 0 10px; font-weight:800}
+  .map-dialogue .d-row{display:flex; gap:10px; justify-content:flex-end}
+  .map-dialogue button{min-height:40px; padding:7px 18px}
+  .map-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px}
+  .map-action{flex:1; min-width:190px; font-size:1.02rem}
+  .map-action[hidden]{display:none}
+  .map-emotes{display:flex; gap:8px}
+  .map-emotes button{width:48px; height:48px; border-radius:50%; border:1px solid var(--line); background:var(--card2); font-size:1.3rem; line-height:1; padding:0}
+  .map-controls{display:flex; gap:16px; align-items:center; margin-top:12px}
+  .map-joy{position:absolute; left:12px; bottom:12px; z-index:8; width:112px; height:112px; border-radius:50%; border:2px solid rgba(255,255,255,.55); background:rgba(23,16,28,.42); touch-action:none; user-select:none; -webkit-user-select:none}
   .map-joy::before,.map-joy::after{content:""; position:absolute; background:rgba(247,238,245,.16); border-radius:999px}
   .map-joy::before{left:50%; top:10px; bottom:10px; width:2px; margin-left:-1px}
   .map-joy::after{top:50%; left:10px; right:10px; height:2px; margin-top:-1px}
-  .map-knob{position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:var(--coral); border:3px solid rgba(255,255,255,.8); box-shadow:0 6px 18px rgba(0,0,0,.45); z-index:1}
+  .map-knob{position:absolute; left:50%; top:50%; width:50px; height:50px; margin:-25px 0 0 -25px; border-radius:50%; background:var(--coral); border:3px solid rgba(255,255,255,.8); box-shadow:0 6px 18px rgba(0,0,0,.45); z-index:1}
   .map-side{flex:1; min-width:0}
-  .map-msg{margin:0; font-weight:900; font-size:1.02rem; min-height:2.6em}
+  .map-msg{margin:0; font-weight:900; font-size:1.02rem}
   .map-hint{margin:6px 0 0; color:var(--muted); font-weight:800; font-size:.88rem}
-  @media (max-width:520px){ .who-grid{gap:10px} .face{width:76px;height:76px} .map-joy{width:112px;height:112px} .map-char{width:42px} .map-char .face{width:42px;height:42px} }
+  .rpg-bag{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px}
+  .rpg-bag .bag-label{font-weight:900; color:var(--muted); font-size:.9rem}
+  .rpg-item{border:1px solid var(--line); background:var(--card2); color:var(--ink); border-radius:14px; padding:6px 12px; font-weight:900; font-size:.92rem; min-height:40px}
+  .rpg-badges{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px}
+  .rpg-badge{border:1px solid var(--line); background:rgba(23,16,28,.45); border-radius:999px; padding:4px 12px; font-weight:900; font-size:.85rem; color:var(--muted); opacity:.55; filter:grayscale(.8)}
+  .rpg-badge.on{color:var(--ink); opacity:1; filter:none; border-color:var(--sun); background:rgba(255,194,75,.16)}
+  @media (max-width:520px){ .who-grid{gap:10px} .face{width:76px;height:76px} .map-joy{width:104px;height:104px;left:10px;bottom:10px} .map-wrap{height:clamp(300px,44dvh,430px)} .rpg-head p{display:none} .rpg-quest{padding:8px 12px} .rpg-quest .q-desc{font-size:.85rem} .map-mini{width:92px;height:65px} .map-char{width:48px} .map-char .face{width:41px;height:41px} .rpg-window{padding:13px 12px calc(13px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))} }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    .secret-heart{animation:none}
+    .map-char.moving .body,.map-char.moving .legs i,.map-char.dancing{animation:none}
     .map-char.moving .face{animation:none}
     .pz-slot-marker{animation:none}
     .pz-celebrate-card{animation:none}
@@ -1230,32 +1290,63 @@
   <div class="rpg-window">
     <div class="rpg-head">
       <div>
-        <h2 id="rpg-title">✦ Le jeu secret</h2>
-        <p>Déplace ton personnage sur la carte, d’Arras à Salou : visite les endroits, ramasse les cœurs et retrouvez-vous&nbsp;!</p>
+        <h2 id="rpg-title">✦ L’aventure d’Arras à Salou</h2>
+        <p>Un grand monde à explorer à deux : quêtes, personnages à rencontrer, objets à trouver, dalles à actionner ensemble et un phare à débloquer. Votre progression est sauvegardée.</p>
       </div>
       <button type="button" class="rpg-close" id="rpg-close" aria-label="Fermer le jeu secret">✕</button>
     </div>
     <div id="rpg-content">
+      <div class="rpg-quest" aria-live="polite">
+        <span class="q-icon" id="map-quest-icon">🎯</span>
+        <div class="q-body">
+          <div class="q-title" id="map-quest-title">Quête</div>
+          <div class="q-desc" id="map-quest-desc"></div>
+        </div>
+        <span class="q-count" id="map-quest-count"></span>
+      </div>
       <div class="rpg-hud">
-        <span class="rpg-chip hearts" id="map-hearts">♥ 0/12</span>
-        <span class="rpg-chip" id="map-places">📍 0/9 endroits</span>
-        <span class="rpg-chip" id="map-objects" hidden></span>
+        <span class="rpg-chip" id="map-level">⭐ Niveau 1</span>
+        <span class="rpg-xp"><span class="bar"><i id="map-xp-bar"></i></span><span id="map-xp-text"></span></span>
+        <span class="rpg-chip hearts" id="map-hearts">♥ 0/24</span>
+        <span class="rpg-chip" id="map-places">📍 0/16 endroits</span>
       </div>
-      <div class="map-wrap" id="map-wrap" tabindex="0" role="application" aria-label="Carte du jeu secret : déplace ton personnage avec le joystick, les flèches du clavier, ou en touchant la carte. Visite les endroits et ramasse les cœurs.">
+      <div class="map-wrap" id="map-wrap" tabindex="0" role="application" aria-label="Grand monde du jeu secret : déplace ton personnage avec le joystick, les flèches du clavier, ou en touchant la carte. Suis la quête, parle aux personnages, ramasse les cœurs et les objets, et retrouvez-vous.">
         <canvas class="map-canvas" id="map-canvas" aria-hidden="true"></canvas>
-        <div class="map-char flo" id="map-char-flo" aria-hidden="true"><span class="face flo"></span><b>Flo</b></div>
-        <div class="map-char sara" id="map-char-sara" aria-hidden="true"><span class="face sara"></span><b>Sara</b></div>
-      </div>
-      <div class="map-controls">
+        <div class="map-zone" id="map-zone" aria-hidden="true"></div>
+        <canvas class="map-mini" id="map-mini" width="236" height="166" aria-hidden="true"></canvas>
+        <div class="map-cat" id="map-cat" aria-hidden="true">🐱</div>
+        <div class="map-char flo" id="map-char-flo" aria-hidden="true"><span class="bubble"></span><span class="face flo"></span><span class="body"></span><span class="legs"><i></i><i></i></span><span class="shadow"></span><b>Flo</b></div>
+        <div class="map-char sara" id="map-char-sara" aria-hidden="true"><span class="bubble"></span><span class="face sara"></span><span class="body"></span><span class="legs"><i></i><i></i></span><span class="shadow"></span><b>Sara</b></div>
+        <div class="map-dialogue" id="map-dialogue" hidden>
+          <div class="d-who" id="map-dialogue-who"></div>
+          <p class="d-text" id="map-dialogue-text"></p>
+          <div class="d-row">
+            <button type="button" class="btn ghost" id="map-dialogue-close">Fermer</button>
+            <button type="button" class="btn" id="map-dialogue-next">Suite →</button>
+          </div>
+        </div>
         <div class="map-joy" id="map-joy" aria-label="Joystick : glisse pour déplacer ton personnage"><div class="map-knob" id="map-knob"></div></div>
-        <div class="map-side">
-          <p class="map-msg" id="map-msg" aria-live="polite"></p>
-          <p class="map-hint">Joystick, flèches du clavier, ou touche la carte pour marcher jusqu’à un endroit.</p>
+      </div>
+      <div class="map-actions">
+        <button type="button" class="btn alt map-action" id="map-action" hidden></button>
+        <div class="map-emotes" role="group" aria-label="Envoyer un émoji à l’autre">
+          <button type="button" data-emote="👋" aria-label="Dire bonjour">👋</button>
+          <button type="button" data-emote="😘" aria-label="Envoyer un bisou">😘</button>
+          <button type="button" data-emote="💃" aria-label="Danser">💃</button>
+          <button type="button" data-emote="♥" aria-label="Envoyer un cœur">♥</button>
         </div>
       </div>
+      <div class="map-controls">
+        <div class="map-side">
+          <p class="map-msg" id="map-msg" aria-live="polite"></p>
+          <p class="map-hint">Joystick, flèches du clavier, ou touche le monde pour marcher. La flèche dorée montre la quête, la mini-carte montre où vous êtes tous les deux.</p>
+        </div>
+      </div>
+      <div class="rpg-bag" id="map-bag" aria-label="Ton sac d’objets"></div>
+      <div class="rpg-badges" id="map-badges" aria-label="Vos moments à deux"></div>
       <div class="rpg-foot">
         <span class="rpg-presence" id="map-presence"></span>
-        <button type="button" class="btn ghost" id="map-restart">↺ Recommencer la balade</button>
+        <button type="button" class="btn ghost" id="map-restart">↺ Recommencer l’aventure</button>
       </div>
     </div>
   </div>
@@ -1346,7 +1437,7 @@
 
   <header class="hero">
     <div class="hero-text">
-      <h1>Flo <button type="button" class="secret-heart" id="secret-heart" title="Psst…" aria-label="Psst, un secret">♥</button> Sara</h1>
+      <h1>Flo <span class="heart">♥</span> Sara</h1>
       <div class="route">Arras ⇄ Salou · vos jeux à deux</div>
       <p>Un vrai puzzle à pièces qui s’emboîtent, en 100 ou 500 pièces, un coloriage adulte par numéros — que des rosaces et des paysages — un quiz «&nbsp;Tu me connais&nbsp;?&nbsp;» et un Murdoku — une enquête logique où l’on place les suspects pour démasquer le coupable — à faire ensemble, même de loin.</p>
       <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée, chaque zone coloriée, chaque réponse du quiz et chaque suspect placé au Murdoku apparaissent au bon moment sur l’autre écran&nbsp;!</div>
@@ -1359,6 +1450,7 @@
         <button type="button" class="btn ghost hero-cta" id="hero-daily">⭐ Puzzle du jour</button>
       </div>
     </div>
+    <span class="secret-spark" id="secret-spark" aria-hidden="true">✦</span>
     <img id="hero-img" alt="Flo, cheveux blonds bouclés, et Sara, longs cheveux noirs, lunettes et bonnet blanc, main dans la main" />
   </header>
 
@@ -1702,7 +1794,7 @@
     </div>
   </section>
 
-  <footer>Fait avec <button type="button" class="secret-heart" id="secret-heart-2" title="Psst…" aria-label="Psst, un secret">♥</button> pour Flo et Sara</footer>
+  <footer>Fait avec <span class="heart">♥</span> pour Flo et Sara</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
@@ -7713,182 +7805,861 @@ $("menu-who").addEventListener("click",function(){
   openWho();
 });
 
-/* ================= LE JEU SECRET : LA CARTE =================
-   Caché dans le ♥ du titre (et celui du bas de page) : un toucher
-   ouvre une autre fenêtre, une petite carte où Flo (parti d'Arras)
-   et Sara (partie de Salou) déplacent leurs personnages librement
-   — joystick tactile, flèches du clavier ou toucher pour marcher.
-   Endroits à visiter, cœurs et objets à ramasser, tout est partagé.
-   Dans le salon, l'autre entre dans la même fenêtre et chacun voit
-   l'autre bouger en direct ; en solo, on se balade en attendant. */
-var MAP_W=800, MAP_H=560;
+/* ================= LE JEU SECRET : LE GRAND MONDE =================
+   Rien de voyant sur la page : le secret s'ouvre en touchant cinq
+   fois de suite la photo en haut (un minuscule éclat confirme à
+   partir du troisième toucher). Derrière, un grand monde d'Arras
+   à Salou avec caméra qui suit ton personnage : quêtes en chaîne,
+   personnages à rencontrer, objets à ramasser et à utiliser,
+   dalles à actionner à deux pour ouvrir la grille du phare,
+   moments à deux en badges, niveau et expérience.
+   Tout est partagé dans le salon (positions, cœurs, endroits,
+   quêtes, dalles, émojis, câlins) et la progression est
+   sauvegardée sur l'appareil : on reprend où on s'était arrêtés,
+   et quand les deux se reconnectent, leurs progressions fusionnent. */
+var MAP_W=1680, MAP_H=1180;
 var MAP_PLACES=[
-  {id:"arras",x:96,y:88,icon:"🏠",name:"Arras",text:"Arras, la maison de Flo. Le sac est prêt, direction Sara !"},
-  {id:"gare",x:240,y:152,icon:"🚆",name:"La gare",text:"La gare : le train file vers le sud, vers Sara."},
-  {id:"paris",x:344,y:240,icon:"🗼",name:"Paris",text:"Paris ! Un petit coucou à la tour Eiffel en passant."},
-  {id:"fontaine",x:520,y:190,icon:"⛲",name:"Fontaine des vœux",text:"La fontaine des vœux : fermez les yeux et faites un vœu à deux."},
-  {id:"montagnes",x:472,y:320,icon:"⛰️",name:"Les montagnes",text:"Les montagnes : plus que quelques virages avant la mer."},
-  {id:"chat",x:640,y:300,icon:"🐱",name:"Le petit chat",text:"Le petit chat du quartier vous attendait, la queue en l'air."},
-  {id:"roue",x:712,y:392,icon:"🎡",name:"Grande roue",text:"La grande roue : en haut, Salou brille comme un trésor."},
-  {id:"salou",x:600,y:470,icon:"🌴",name:"Salou",text:"Salou, chez Sara, sous les palmiers."},
-  {id:"plage",x:688,y:492,icon:"🏖️",name:"La plage",text:"La plage dorée de Salou, les pieds dans le sable."}
+  {id:"arras",x:180,y:170,icon:"🏠",name:"Arras",text:"Arras, la maison de Flo. Le sac est prêt, direction Sara !"},
+  {id:"gare",x:440,y:300,icon:"🚆",name:"La gare",text:"La gare : les trains filent vers le sud, vers Sara."},
+  {id:"foret",x:300,y:560,icon:"🌲",name:"Forêt des lucioles",text:"La forêt des lucioles : ça scintille entre les arbres, même en plein jour."},
+  {id:"paris",x:700,y:455,icon:"🗼",name:"Paris",text:"Paris ! Un petit coucou à la tour Eiffel en passant."},
+  {id:"marche",x:940,y:300,icon:"🧺",name:"Le marché",text:"Le marché sent bon les fraises, le pain chaud et les fleurs."},
+  {id:"fontaine",x:1090,y:520,icon:"⛲",name:"Fontaine des vœux",text:"La fontaine des vœux : fermez les yeux et faites un vœu à deux."},
+  {id:"lac",x:325,y:725,icon:"🛶",name:"Le lac",text:"Le lac est tout calme, un petit bateau vous attend sur le ponton."},
+  {id:"montagnes",x:860,y:680,icon:"⛰️",name:"Les montagnes",text:"Les montagnes : de là-haut, on voit presque la mer de Salou."},
+  {id:"lavande",x:1160,y:720,icon:"💜",name:"Champ de lavande",text:"Le champ de lavande parfume tout le chemin, violet à perte de vue."},
+  {id:"village",x:1290,y:430,icon:"🏡",name:"Le village",text:"Le petit village aux volets colorés, entre les collines et la mer."},
+  {id:"chat",x:1060,y:945,icon:"🐱",name:"Le petit chat",text:"Le petit chat du quartier vous attendait, la queue en l'air."},
+  {id:"roue",x:1460,y:750,icon:"🎡",name:"Grande roue",text:"La grande roue : en haut, Salou brille comme un trésor."},
+  {id:"salou",x:1300,y:860,icon:"🌴",name:"Salou",text:"Salou, chez Sara, sous les palmiers."},
+  {id:"port",x:1320,y:1070,icon:"⚓",name:"Le port",text:"Le port : les bateaux se balancent doucement contre le quai."},
+  {id:"plage",x:1415,y:955,icon:"🏖️",name:"La plage",text:"La plage dorée de Salou, les pieds dans le sable."},
+  {id:"phare",x:1565,y:1085,icon:"🛟",name:"Le phare",text:"Le phare de l'île : sa lumière veille sur Flo et Sara, où qu'ils soient."}
 ];
 var MAP_ITEMS=[
-  {id:"h1",x:168,y:112,icon:"♥",heart:true},{id:"h2",x:292,y:198,icon:"♥",heart:true},
-  {id:"h3",x:398,y:282,icon:"♥",heart:true},{id:"h4",x:522,y:376,icon:"♥",heart:true},
-  {id:"h5",x:556,y:432,icon:"♥",heart:true},{id:"h6",x:646,y:448,icon:"♥",heart:true},
-  {id:"h7",x:736,y:452,icon:"♥",heart:true},{id:"h8",x:682,y:342,icon:"♥",heart:true},
-  {id:"h9",x:578,y:242,icon:"♥",heart:true},{id:"h10",x:452,y:150,icon:"♥",heart:true},
-  {id:"h11",x:322,y:118,icon:"♥",heart:true},{id:"h12",x:176,y:308,icon:"♥",heart:true},
-  {id:"peluche",x:150,y:176,icon:"🧸",name:"le chaton en peluche"},
-  {id:"lettre",x:262,y:214,icon:"💌",name:"la lettre de Flo"},
-  {id:"fleurs",x:560,y:150,icon:"🌸",name:"les fleurs de Sara"},
-  {id:"photo",x:604,y:352,icon:"📸",name:"la photo souvenir"},
-  {id:"fraises",x:548,y:492,icon:"🍓",name:"les fraises de Sara"},
-  {id:"glace",x:636,y:466,icon:"🍦",name:"la glace partagée"}
+  {id:"h1",x:318,y:198,icon:"♥",heart:true},{id:"h2",x:545,y:345,icon:"♥",heart:true},
+  {id:"h3",x:640,y:300,icon:"♥",heart:true},{id:"h4",x:838,y:342,icon:"♥",heart:true},
+  {id:"h5",x:1040,y:420,icon:"♥",heart:true},{id:"h6",x:1180,y:540,icon:"♥",heart:true},
+  {id:"h7",x:1240,y:640,icon:"♥",heart:true},{id:"h8",x:1390,y:600,icon:"♥",heart:true},
+  {id:"h9",x:1500,y:820,icon:"♥",heart:true},{id:"h10",x:1335,y:960,icon:"♥",heart:true},
+  {id:"h11",x:240,y:420,icon:"♥",heart:true},{id:"h12",x:420,y:520,icon:"♥",heart:true},
+  {id:"h13",x:520,y:640,icon:"♥",heart:true},{id:"h14",x:700,y:720,icon:"♥",heart:true},
+  {id:"h15",x:960,y:620,icon:"♥",heart:true},{id:"h16",x:1120,y:820,icon:"♥",heart:true},
+  {id:"h17",x:985,y:745,icon:"♥",heart:true},{id:"h18",x:760,y:960,icon:"♥",heart:true},
+  {id:"h19",x:520,y:940,icon:"♥",heart:true},{id:"h20",x:300,y:880,icon:"♥",heart:true},
+  {id:"h21",x:150,y:720,icon:"♥",heart:true},{id:"h22",x:120,y:380,icon:"♥",heart:true},
+  {id:"h23",x:620,y:180,icon:"♥",heart:true},{id:"h24",x:1080,y:180,icon:"♥",heart:true},
+  {id:"peluche",x:278,y:602,icon:"🧸",name:"le chaton en peluche",desc:"Un chaton en peluche tout doux, trouvé dans la forêt. Il attend un vrai copain…"},
+  {id:"lettre",x:495,y:285,icon:"💌",name:"la lettre de Flo",desc:"Une lettre de Flo pour Sara. Touche-la dans ton sac pour la relire."},
+  {id:"fleurs",x:1210,y:765,icon:"🌸",name:"les fleurs de Sara",desc:"Un bouquet cueilli dans la lavande. Approche-toi de l'autre et offre-les-lui !"},
+  {id:"photo",x:665,y:505,icon:"📸",name:"la photo souvenir",desc:"La photo souvenir de Flo et Sara à Paris. Touche-la dans ton sac pour la regarder."},
+  {id:"ticket",x:895,y:355,icon:"🎟️",name:"le ticket de grande roue",desc:"Un ticket pour la grande roue de Salou. Il ne manque plus qu'à monter !"},
+  {id:"coquillage",x:1455,y:905,icon:"🐚",name:"le coquillage",desc:"Un coquillage de la plage de Salou : on entend la mer dedans."},
+  {id:"glace",x:1355,y:905,icon:"🍦",name:"la glace partagée",desc:"Une glace à partager à Salou, une cuillère chacun."},
+  {id:"fraises",x:1300,y:500,icon:"🍓",name:"les fraises du village",desc:"Des fraises du village, sucrées comme un dimanche."},
+  {id:"cle",x:925,y:725,icon:"🗝️",name:"la clé dorée",desc:"Une clé dorée trouvée dans les montagnes. Elle doit ouvrir quelque chose près du phare…"},
+  {id:"carte",x:1340,y:1120,icon:"🗺️",name:"la carte du port",desc:"La carte du port montre une île, un phare… et une grille fermée sur la jetée."},
+  {id:"etoile",x:1615,y:1115,icon:"⭐",name:"l’étoile du phare",desc:"L'étoile du phare, le trésor de l'île. Elle brille pour Flo et Sara.",special:true}
 ];
-var MAP_START={Flo:{x:96,y:148},Sara:{x:600,y:414}};
-var mapState={taken:{},visited:{},epoch:0,started:false};
+var MAP_NPCS=[
+  {id:"mamie",x:945,y:368,icon:"👵",name:"Mamie Rose",lines:["Bonjour les amoureux ! Le marché est plein de bonnes choses aujourd'hui.","Si vous êtes perdus, suivez la flèche dorée : elle montre toujours votre quête.","Et n'oubliez pas : les plus beaux trésors se ramassent à deux."]},
+  {id:"musicien",x:752,y:482,icon:"🎻",name:"Léo le musicien",lines:["Je joue pour les amoureux qui passent par Paris.","On raconte qu'à la fontaine des vœux, un vœu fait à deux se réalise toujours.","Allez-y ensemble, main dans la main, et fermez les yeux très fort."]},
+  {id:"pecheur",x:1282,y:1032,icon:"🎣",name:"Papi Marin",lines:["La grille de la jetée du phare ? Elle ne s'ouvre qu'à deux, moussaillons.","Une dalle près de la grande roue, une autre de mon côté du port : tenez-vous dessus en même temps !","Tout seul, il faut courir vite : une dalle reste allumée quelques secondes."]},
+  {id:"gardienne",x:1505,y:1110,icon:"👩",name:"Nora, gardienne du phare",lines:["Vous avez ouvert la grille, bravo ! Bienvenue sur l'île du phare.","Le coffre derrière moi garde une étoile… mais il lui faut sa clé dorée.","Elle est cachée là-haut, dans les montagnes. Bonne chance, les amoureux !"]}
+];
+var MAP_CHEST={x:1615,y:1115};
+var MAP_PLATES=[{id:"plate-roue",x:1425,y:850},{id:"plate-port",x:1175,y:1055}];
+var MAP_GATE={x:1478,y:1008};
+var MAP_START={Flo:{x:180,y:238},Sara:{x:1300,y:930}};
+var MAP_RIVER=[[680,850],[850,895],[1005,875],[1160,945],[1310,1005],[1440,1030]];
+var MAP_BRIDGES=[{x:1005,y:875},{x:1310,y:1005}];
+var MAP_PATHS=[
+  [[180,170],[440,300],[700,455],[1090,520],[1160,720],[1300,860],[1415,955]],
+  [[180,170],[300,560],[325,725],[860,680],[1005,875],[1060,945],[1300,860]],
+  [[440,300],[940,300],[1290,430],[1460,750],[1415,955]],
+  [[700,455],[860,680],[1160,720]],
+  [[940,300],[1090,520],[1290,430]],
+  [[300,560],[500,500],[700,455]],
+  [[1300,860],[1310,1005],[1320,1070]],
+  [[1415,955],[1445,975],[1505,1035],[1565,1085]],
+  [[325,725],[520,940],[760,960],[1060,945]]
+];
+var MAP_SOLIDS=[
+  {x:110,y:118,r:30,kind:"house",c:"#f4a261"},{x:258,y:122,r:30,kind:"house",c:"#e76f51"},
+  {x:112,y:238,r:28,kind:"house",c:"#2a9d8f"},{x:268,y:224,r:28,kind:"house",c:"#e9c46a"},
+  {x:440,y:262,r:34,kind:"house",c:"#8ecae6"},
+  {x:610,y:378,r:30,kind:"house",c:"#f4a261"},{x:792,y:382,r:30,kind:"house",c:"#e76f51"},
+  {x:612,y:522,r:28,kind:"house",c:"#2a9d8f"},{x:796,y:516,r:28,kind:"house",c:"#e9c46a"},
+  {x:700,y:428,r:24,kind:"rock"},
+  {x:880,y:258,r:26,kind:"stall",c:"#ff5c7a"},{x:1002,y:258,r:26,kind:"stall",c:"#2dd4bf"},
+  {x:1002,y:342,r:26,kind:"stall",c:"#ffc24b"},
+  {x:1214,y:384,r:30,kind:"house",c:"#f4a261"},{x:1366,y:388,r:30,kind:"house",c:"#e76f51"},
+  {x:1366,y:482,r:28,kind:"house",c:"#2a9d8f"},
+  {x:1220,y:816,r:30,kind:"house",c:"#ffffff"},{x:1386,y:812,r:30,kind:"house",c:"#ffe5ec"},
+  {x:1214,y:914,r:28,kind:"house",c:"#e0fbfc"},
+  {x:1090,y:520,r:34,kind:"rock"},
+  {x:1460,y:728,r:26,kind:"rock"},
+  {x:1565,y:1042,r:32,kind:"rock"},
+  {x:800,y:762,r:70,kind:"rock"},{x:905,y:822,r:64,kind:"rock"},{x:732,y:848,r:56,kind:"rock"},
+  {x:226,y:498,r:40,kind:"tree"},{x:376,y:492,r:38,kind:"tree"},{x:222,y:632,r:40,kind:"tree"},
+  {x:382,y:628,r:38,kind:"tree"},{x:300,y:468,r:34,kind:"tree"},
+  {x:1252,y:782,r:15,kind:"palm"},{x:1352,y:788,r:15,kind:"palm"},{x:1378,y:958,r:15,kind:"palm"},
+  {x:120,y:520,r:30,kind:"tree"},{x:560,y:180,r:30,kind:"tree"},{x:1180,y:240,r:30,kind:"tree"},
+  {x:1480,y:520,r:30,kind:"tree"},{x:180,y:980,r:32,kind:"tree"},{x:620,y:1040,r:30,kind:"tree"}
+];
+var MAP_BADGES=[
+  {id:"rencontre",icon:"💞",label:"Se retrouver"},
+  {id:"salut",icon:"👋",label:"Se dire bonjour"},
+  {id:"voeu",icon:"⛲",label:"Vœu à deux"},
+  {id:"danse",icon:"🎡",label:"Danser à la roue"},
+  {id:"cadeau",icon:"💐",label:"Offrir les fleurs"},
+  {id:"chat",icon:"🐱",label:"Adopter le chat"},
+  {id:"coffre",icon:"⭐",label:"Trésor du phare"},
+  {id:"sunset",icon:"🌅",label:"Coucher de soleil"}
+];
+var MAP_SAVE_KEY="jeux-flo-et-sara:jeu-secret:v2";
+var mapState={taken:{},visited:{},flags:{},gate:false,epoch:0,started:false,catOwner:"",catAt:0};
 var mapPos={
-  Flo:{x:MAP_START.Flo.x,y:MAP_START.Flo.y,tx:MAP_START.Flo.x,ty:MAP_START.Flo.y},
-  Sara:{x:MAP_START.Sara.x,y:MAP_START.Sara.y,tx:MAP_START.Sara.x,ty:MAP_START.Sara.y}
+  Flo:{x:MAP_START.Flo.x,y:MAP_START.Flo.y,tx:MAP_START.Flo.x,ty:MAP_START.Flo.y,dir:1,moving:false},
+  Sara:{x:MAP_START.Sara.x,y:MAP_START.Sara.y,tx:MAP_START.Sara.x,ty:MAP_START.Sara.y,dir:-1,moving:false}
 };
+var mapCat={x:1060,y:945,tx:1060,ty:945,dir:1,moving:false};
 var mapKeys={}, mapJoy={x:0,y:0,id:null}, mapWalkTo=null;
 var mapLoopId=null, mapLastT=0, mapLastPosSent=0, mapWasMoving=false;
-var mapMet=false, mapCelebrated=false, mapMsgText="", mapMsgCustom=false;
+var mapCam={x:0,y:0,init:false}, mapView={w:800,h:600,scale:1};
+var mapTerrain=null, mapParticles=[], mapMsgCustom=false;
+var mapQuestSeen=-1, mapLevelSeen=-1, mapBagSig="", mapBadgeSig="";
+var mapPlateMine={}, mapPlateOther={}, mapPlateSent={};
+var mapAction=null, mapActionSig="", mapDialogue=null;
+var mapBubbleTimers={}, mapEmoteAt={mine:0,other:0};
+var mapZoneName="", mapZoneTimer=null, mapLastMini=0, mapLastSlow=0;
+var mapSaveTimer=null, mapRestartArm=0, mapStuck={x:0,y:0,t:0};
 function mapOther(){ return liveMyName==="Flo"?"Sara":"Flo"; }
 function mapOpen_(){ return !$("rpg-overlay").hidden; }
-function mapSetMsg(text){ mapMsgText=text; mapMsgCustom=true; $("map-msg").textContent=text; }
-function mapHeartsTaken(){
-  return MAP_ITEMS.filter(function(it){ return it.heart&&mapState.taken[it.id]; }).length;
+function mapSetMsg(text){ mapMsgCustom=true; $("map-msg").textContent=text; }
+function mapHeartsTaken(){ return MAP_ITEMS.filter(function(it){ return it.heart&&mapState.taken[it.id]; }).length; }
+function mapObjectsTaken(){ return MAP_ITEMS.filter(function(it){ return !it.heart&&mapState.taken[it.id]; }).length; }
+function mapPlacesVisited(){ return MAP_PLACES.filter(function(pl){ return mapState.visited[pl.id]; }).length; }
+function mapPlace(id){ return MAP_PLACES.filter(function(pl){ return pl.id===id; })[0]; }
+function mapItem(id){ return MAP_ITEMS.filter(function(it){ return it.id===id; })[0]; }
+function mapDist(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
+function mapSegDist(px,py,a,b){
+  var dx=b[0]-a[0], dy=b[1]-a[1], len2=dx*dx+dy*dy||1;
+  var t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/len2));
+  return Math.hypot(px-(a[0]+t*dx),py-(a[1]+t*dy));
 }
-function mapComplete(){
-  return MAP_ITEMS.every(function(it){ return mapState.taken[it.id]; })
-      && MAP_PLACES.every(function(pl){ return mapState.visited[pl.id]; });
+var MAP_QUESTS=[
+  {icon:"🏠",title:"Chapitre 1 · Le départ",desc:"Visitez Arras et Salou, vos deux maisons.",prog:function(){ return [(mapState.visited.arras?1:0)+(mapState.visited.salou?1:0),2]; },
+   target:function(){ return mapState.visited.arras?mapPlace("salou"):mapPlace("arras"); }},
+  {icon:"♥",title:"Chapitre 2 · Premiers cœurs",desc:"Ramassez 6 cœurs sur les chemins.",prog:function(){ return [Math.min(6,mapHeartsTaken()),6]; },
+   target:function(){ return mapNearestItem(true); }},
+  {icon:"🚆",title:"Chapitre 3 · Le train pour Paris",desc:"Passez par la gare, puis visitez Paris.",prog:function(){ return [(mapState.visited.gare?1:0)+(mapState.visited.paris?1:0),2]; },
+   target:function(){ return mapState.visited.gare?mapPlace("paris"):mapPlace("gare"); }},
+  {icon:"💌",title:"Chapitre 4 · La lettre et les fleurs",desc:"Trouvez la lettre de Flo (près de la gare) et les fleurs de Sara (dans la lavande).",prog:function(){ return [(mapState.taken.lettre?1:0)+(mapState.taken.fleurs?1:0),2]; },
+   target:function(){ return mapState.taken.lettre?mapItem("fleurs"):mapItem("lettre"); }},
+  {icon:"⛲",title:"Chapitre 5 · Le vœu",desc:"Visitez la fontaine des vœux et le lac.",prog:function(){ return [(mapState.visited.fontaine?1:0)+(mapState.visited.lac?1:0),2]; },
+   target:function(){ return mapState.visited.fontaine?mapPlace("lac"):mapPlace("fontaine"); }},
+  {icon:"⛰️",title:"Chapitre 6 · Forêt et sommets",desc:"Traversez la forêt des lucioles et montez aux montagnes (une clé dorée s'y cache…).",prog:function(){ return [(mapState.visited.foret?1:0)+(mapState.visited.montagnes?1:0),2]; },
+   target:function(){ return mapState.visited.foret?mapPlace("montagnes"):mapPlace("foret"); }},
+  {icon:"🐱",title:"Chapitre 7 · Le petit chat",desc:"Trouvez le chaton en peluche dans la forêt, puis allez caresser le vrai petit chat.",prog:function(){ return [(mapState.taken.peluche?1:0)+(mapState.flags.chat?1:0),2]; },
+   target:function(){ return mapState.taken.peluche?mapPlace("chat"):mapItem("peluche"); }},
+  {icon:"🎡",title:"Chapitre 8 · La fête à Salou",desc:"Visitez le marché, trouvez le ticket, puis montez dans la grande roue.",prog:function(){ return [(mapState.visited.marche?1:0)+(mapState.taken.ticket?1:0)+(mapState.flags.roue?1:0),3]; },
+   target:function(){ if(!mapState.visited.marche) return mapPlace("marche"); if(!mapState.taken.ticket) return mapItem("ticket"); return mapPlace("roue"); }},
+  {icon:"🗝️",title:"Chapitre 9 · Les deux dalles",desc:"Tenez-vous chacun sur une dalle en même temps (près de la roue et près du port) pour ouvrir la grille du phare.",prog:function(){ return [mapState.gate?1:0,1]; },
+   target:function(){ var p=mapPos[liveMyName]; return MAP_PLATES.slice().sort(function(a,b){ return mapDist(p,a)-mapDist(p,b); })[0]; }},
+  {icon:"🛟",title:"Chapitre 10 · Le trésor du phare",desc:"Traversez la jetée, visitez le phare et ouvrez le coffre avec la clé dorée.",prog:function(){ return [(mapState.visited.phare?1:0)+(mapState.flags.coffre?1:0),2]; },
+   target:function(){ return mapState.visited.phare?MAP_CHEST:mapPlace("phare"); }},
+  {icon:"🌍",title:"Chapitre 11 · Tout le monde à deux",desc:"Ramassez tous les cœurs et visitez tous les endroits.",prog:function(){ return [mapHeartsTaken()+mapPlacesVisited(),24+MAP_PLACES.length]; },
+   target:function(){ return mapNearestRemaining(); }},
+  {icon:"🌅",title:"Chapitre 12 · Enfin ensemble",desc:"Retrouvez-vous tous les deux sur la plage de Salou.",prog:function(){ return [mapState.flags.final?1:0,1]; },
+   target:function(){ return mapPlace("plage"); }}
+];
+function mapNearestItem(heartsOnly){
+  var p=mapPos[liveMyName], best=null, bd=1e9;
+  MAP_ITEMS.forEach(function(it){
+    if(mapState.taken[it.id]||it.special) return;
+    if(heartsOnly&&!it.heart) return;
+    var d=mapDist(p,it); if(d<bd){ bd=d; best=it; }
+  });
+  return best;
 }
-function mapCheckComplete(celebrate){
-  if(mapComplete()&&!mapCelebrated){
-    mapCelebrated=true;
-    mapSetMsg("🎉 Balade terminée : tous les endroits visités, tous les cœurs ramassés, Flo et Sara réunis !");
-    if(celebrate){ beep(1047,0.25); if(typeof hearts==="function") hearts("map-wrap"); }
+function mapNearestRemaining(){
+  var p=mapPos[liveMyName], best=null, bd=1e9;
+  MAP_ITEMS.concat(MAP_PLACES).forEach(function(it){
+    if(it.special) return;
+    var done=it.icon&&MAP_PLACES.indexOf(it)>=0?mapState.visited[it.id]:mapState.taken[it.id];
+    if(done) return;
+    var d=mapDist(p,it); if(d<bd){ bd=d; best=it; }
+  });
+  return best;
+}
+function mapQuestIndex(){
+  for(var i=0;i<MAP_QUESTS.length;i++){
+    var pr=MAP_QUESTS[i].prog();
+    if(pr[0]<pr[1]) return i;
   }
+  return MAP_QUESTS.length;
+}
+function mapBadgesOn(){ return MAP_BADGES.filter(function(b){ return mapState.flags[b.id]; }).length; }
+function mapXP(){
+  return mapHeartsTaken()*10+mapPlacesVisited()*25+mapObjectsTaken()*30
+       + mapQuestIndex()*100+mapBadgesOn()*50;
+}
+var MAP_LEVELS=[0,150,350,600,900,1250,1650,2150];
+function mapLevel(){
+  var xp=mapXP(), lvl=1;
+  for(var i=0;i<MAP_LEVELS.length;i++) if(xp>=MAP_LEVELS[i]) lvl=i+1;
+  return lvl;
+}
+function mapSave(){
+  storageSet(MAP_SAVE_KEY,{
+    v:2, epoch:mapState.epoch,
+    taken:Object.keys(mapState.taken), visited:Object.keys(mapState.visited),
+    flags:mapState.flags, gate:mapState.gate,
+    catOwner:mapState.catOwner, catAt:mapState.catAt,
+    pos:{Flo:[Math.round(mapPos.Flo.x),Math.round(mapPos.Flo.y)],
+         Sara:[Math.round(mapPos.Sara.x),Math.round(mapPos.Sara.y)]}
+  });
+}
+function mapSaveSoon(){
+  if(mapSaveTimer) return;
+  mapSaveTimer=setTimeout(function(){ mapSaveTimer=null; mapSave(); },500);
+}
+function mapLoad(){
+  var save=storageGet(MAP_SAVE_KEY);
+  if(!save||save.v!==2) return;
+  mapState.epoch=typeof save.epoch==="number"?save.epoch:0;
+  (Array.isArray(save.taken)?save.taken:[]).forEach(function(id){
+    if(mapItem(id)) mapState.taken[id]=true;
+  });
+  (Array.isArray(save.visited)?save.visited:[]).forEach(function(id){
+    if(mapPlace(id)) mapState.visited[id]=true;
+  });
+  if(save.flags&&typeof save.flags==="object") mapState.flags=save.flags;
+  mapState.gate=!!save.gate;
+  if(save.catOwner==="Flo"||save.catOwner==="Sara") mapState.catOwner=save.catOwner;
+  if(typeof save.catAt==="number") mapState.catAt=save.catAt;
+  if(save.pos&&typeof save.pos==="object"){
+    ["Flo","Sara"].forEach(function(name){
+      var pair=save.pos[name];
+      if(Array.isArray(pair)&&typeof pair[0]==="number"&&typeof pair[1]==="number"){
+        mapPos[name].x=mapPos[name].tx=Math.max(26,Math.min(MAP_W-26,pair[0]));
+        mapPos[name].y=mapPos[name].ty=Math.max(26,Math.min(MAP_H-26,pair[1]));
+      }
+    });
+  }
+  if(mapState.catOwner){
+    var owner=mapPos[mapState.catOwner];
+    mapCat.x=mapCat.tx=owner.x-40; mapCat.y=mapCat.ty=owner.y+26;
+  }
+  mapState.started=true;
+}
+function mapCheckProgress(celebrate){
+  var qi=mapQuestIndex(), lvl=mapLevel();
+  if(mapQuestSeen<0){ mapQuestSeen=qi; mapLevelSeen=lvl; return; }
+  if(qi>mapQuestSeen){
+    mapQuestSeen=qi;
+    if(qi>=MAP_QUESTS.length){
+      mapSetMsg("🎉 Aventure terminée ! Tous les chapitres sont finis : Flo et Sara ont exploré tout leur monde, ensemble.");
+      if(celebrate){ jingle(); if(typeof hearts==="function") hearts("map-wrap"); }
+    }else{
+      mapSetMsg("🎉 Chapitre terminé ! Nouveau chapitre : "+MAP_QUESTS[qi].title.replace(/^Chapitre \d+ · /,"")+".");
+      if(celebrate){ beep(784,0.18); beep(1047,0.24,0.14); mapSpawnHearts(mapPos[liveMyName].x,mapPos[liveMyName].y-30,14); }
+    }
+    mapSaveSoon();
+  }
+  if(lvl>mapLevelSeen){
+    mapLevelSeen=lvl;
+    mapSetMsg("⭐ Niveau "+lvl+" ! Votre aventure à deux grandit.");
+    if(celebrate){ beep(659,0.16); beep(880,0.16,0.12); beep(1319,0.26,0.24); }
+    mapSaveSoon();
+  }
+}
+function mapSetFlag(id,msg,broadcast){
+  if(mapState.flags[id]) return false;
+  mapState.flags[id]=true;
+  if(msg) mapSetMsg(msg);
+  if(broadcast!==false&&liveConnected) liveSend({type:"rpg-flag",id:id,epoch:mapState.epoch});
+  mapSaveSoon(); rpgRender(); mapCheckProgress(true);
+  return true;
 }
 function rpgRender(){
-  var heartsTotal=MAP_ITEMS.filter(function(it){ return it.heart; }).length;
-  $("map-hearts").textContent="♥ "+mapHeartsTaken()+"/"+heartsTotal;
-  $("map-places").textContent="📍 "+MAP_PLACES.filter(function(pl){ return mapState.visited[pl.id]; }).length+"/"+MAP_PLACES.length+" endroits";
-  var objects=MAP_ITEMS.filter(function(it){ return !it.heart&&mapState.taken[it.id]; });
-  var chip=$("map-objects");
-  chip.hidden=!objects.length;
-  chip.textContent=objects.map(function(it){ return it.icon; }).join(" ");
-  $("map-presence").textContent=liveConnected
-    ? "🟢 En direct avec "+(liveRemoteName||liveOtherName())+" : vous vous voyez bouger sur la carte."
-    : "Connectez-vous dans le salon pour vous balader à deux et vous voir bouger en direct. En attendant, tu peux explorer la carte.";
-  if(!mapMsgCustom){
-    /* message d'accueil : toujours avec le bon prénom choisi */
-    mapMsgText=liveMyName==="Flo"
-      ? "Flo, pars d’Arras et rejoins Sara à Salou : visite les endroits et ramasse les cœurs en chemin !"
-      : "Sara, pars de Salou et rejoins Flo : visite les endroits et ramasse les cœurs en chemin !";
-    $("map-msg").textContent=mapMsgText;
+  if(!mapState||!$("map-hearts")) return;
+  var qi=mapQuestIndex(), xp=mapXP(), lvl=mapLevel();
+  $("map-hearts").textContent="♥ "+mapHeartsTaken()+"/24";
+  $("map-places").textContent="📍 "+mapPlacesVisited()+"/"+MAP_PLACES.length+" endroits";
+  $("map-level").textContent="⭐ Niveau "+lvl;
+  var cur=MAP_LEVELS[lvl-1], next=MAP_LEVELS[lvl];
+  $("map-xp-bar").style.width=(next?Math.round((xp-cur)/(next-cur)*100):100)+"%";
+  $("map-xp-text").textContent=next?(xp+" / "+next+" XP"):(xp+" XP · max");
+  if(qi<MAP_QUESTS.length){
+    var q=MAP_QUESTS[qi], pr=q.prog();
+    $("map-quest-icon").textContent=q.icon;
+    $("map-quest-title").textContent=q.title;
+    $("map-quest-desc").textContent=q.desc;
+    $("map-quest-count").textContent=pr[0]+"/"+pr[1];
+  }else{
+    $("map-quest-icon").textContent="🎉";
+    $("map-quest-title").textContent="Aventure terminée";
+    $("map-quest-desc").textContent="Baladez-vous librement dans votre monde, main dans la main.";
+    $("map-quest-count").textContent="✓";
   }
-  if(mapOpen_()){ mapDraw(); mapPlaceChars(); }
+  $("map-presence").textContent=liveConnected
+    ? "🟢 En direct avec "+(liveRemoteName||liveOtherName())+" : vous vous voyez bouger, les quêtes et les objets sont partagés."
+    : "Connectez-vous dans le salon pour explorer à deux en direct. En attendant, tu peux avancer tout seul : ta progression est sauvegardée et fusionnera avec celle de "+mapOther()+".";
+  if(!mapMsgCustom){
+    $("map-msg").textContent=liveMyName==="Flo"
+      ? "Flo, pars d’Arras et rejoins Sara à Salou : suis la flèche dorée, parle aux personnages, ramasse les cœurs !"
+      : "Sara, pars de Salou et rejoins Flo : suis la flèche dorée, parle aux personnages, ramasse les cœurs !";
+  }
+  var objects=MAP_ITEMS.filter(function(it){ return !it.heart&&mapState.taken[it.id]; });
+  var bagSig=objects.map(function(it){ return it.id; }).join(",");
+  if(bagSig!==mapBagSig){
+    mapBagSig=bagSig;
+    var bag=$("map-bag");
+    bag.innerHTML='<span class="bag-label">🎒 Ton sac :</span>';
+    if(!objects.length){
+      var empty=document.createElement("span");
+      empty.className="bag-label"; empty.textContent="vide pour l’instant, les objets trouvés iront ici.";
+      bag.appendChild(empty);
+    }
+    objects.forEach(function(it){
+      var b=document.createElement("button");
+      b.type="button"; b.className="rpg-item"; b.textContent=it.icon+" "+it.name.replace(/^(le |la |les |l’)/,"");
+      b.addEventListener("click",function(){ mapUseItem(it); });
+      bag.appendChild(b);
+    });
+  }
+  var badgeSig=MAP_BADGES.map(function(b){ return mapState.flags[b.id]?"1":"0"; }).join("");
+  if(badgeSig!==mapBadgeSig){
+    mapBadgeSig=badgeSig;
+    var row=$("map-badges");
+    row.innerHTML='<span class="bag-label">💞 Moments à deux :</span>';
+    MAP_BADGES.forEach(function(b){
+      var s=document.createElement("span");
+      s.className="rpg-badge"+(mapState.flags[b.id]?" on":"");
+      s.textContent=b.icon+" "+b.label+(mapState.flags[b.id]?" ✓":"");
+      row.appendChild(s);
+    });
+  }
 }
-/* Dessin de la carte : seulement quand quelque chose change
-   (cœur ramassé, endroit visité, taille de fenêtre), jamais à
-   chaque image — les personnages, eux, glissent en transform. */
-function mapDraw(){
+/* ---------- décor pré-dessiné une seule fois ---------- */
+function mapInSea(x,y){
+  var dx=(x-1990)/650, dy=(y-1330)/565;
+  return dx*dx+dy*dy<1;
+}
+function mapInLake(x,y){
+  var dx=(x-540)/215, dy=(y-800)/118;
+  return dx*dx+dy*dy<1;
+}
+function mapRiverDist(x,y){
+  var d=1e9;
+  for(var i=0;i<MAP_RIVER.length-1;i++) d=Math.min(d,mapSegDist(x,y,MAP_RIVER[i],MAP_RIVER[i+1]));
+  return d;
+}
+function mapBuildTerrain(){
+  var c=document.createElement("canvas");
+  c.width=MAP_W; c.height=MAP_H;
+  var ctx=c.getContext("2d");
+  var seed=987654321;
+  function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+  var grad=ctx.createLinearGradient(0,0,MAP_W,MAP_H);
+  grad.addColorStop(0,"#8fd06a"); grad.addColorStop(0.5,"#79c25f"); grad.addColorStop(1,"#a8d97c");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,MAP_W,MAP_H);
+  /* champs du nord */
+  var fieldCols=["#b7dd7a","#f2d492","#9ccc65","#c5e1a5","#ffe082"];
+  for(var fx=0;fx<5;fx++) for(var fy=0;fy<2;fy++){
+    ctx.fillStyle=fieldCols[(fx+fy*2)%fieldCols.length];
+    ctx.globalAlpha=0.55;
+    ctx.fillRect(30+fx*210,26+fy*120,196,106);
+  }
+  ctx.globalAlpha=1;
+  /* sol de la forêt, places des villes, lavande */
+  ctx.fillStyle="rgba(46,100,50,.35)";
+  ctx.beginPath(); ctx.ellipse(300,560,205,175,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#d7ccc8";
+  [[180,175,300,250],[700,450,330,270],[1290,435,300,240],[1300,865,320,250],[940,305,300,210]].forEach(function(r){
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(r[0]-r[2]/2,r[1]-r[3]/2,r[2],r[3],42); else ctx.rect(r[0]-r[2]/2,r[1]-r[3]/2,r[2],r[3]);
+    ctx.fill();
+  });
+  ctx.fillStyle="#b39ddb";
+  ctx.beginPath(); ctx.ellipse(1160,725,190,120,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="rgba(94,53,177,.55)"; ctx.lineWidth=9; ctx.lineCap="round";
+  for(var ly=0;ly<7;ly++){
+    ctx.beginPath();
+    ctx.moveTo(1000,655+ly*24);
+    ctx.quadraticCurveTo(1160,635+ly*24,1320,660+ly*24);
+    ctx.stroke();
+  }
+  /* chemins */
+  MAP_PATHS.forEach(function(points){
+    ctx.strokeStyle="#e8cf9e"; ctx.lineWidth=30; ctx.lineJoin="round"; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(points[0][0],points[0][1]);
+    for(var j=1;j<points.length;j++) ctx.lineTo(points[j][0],points[j][1]);
+    ctx.stroke();
+    ctx.strokeStyle="rgba(160,120,60,.5)"; ctx.lineWidth=3; ctx.setLineDash([12,14]);
+    ctx.stroke(); ctx.setLineDash([]);
+  });
+  /* rivière, lac, mer et sable */
+  ctx.strokeStyle="#4db6d9"; ctx.lineWidth=48; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(MAP_RIVER[0][0],MAP_RIVER[0][1]);
+  for(var ri=1;ri<MAP_RIVER.length;ri++) ctx.lineTo(MAP_RIVER[ri][0],MAP_RIVER[ri][1]);
+  ctx.stroke();
+  ctx.fillStyle="#f2d492";
+  ctx.beginPath(); ctx.ellipse(1990,1330,692,606,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(540,800,232,134,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#4db6d9";
+  ctx.beginPath(); ctx.ellipse(1990,1330,650,565,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(540,800,215,118,0,0,Math.PI*2); ctx.fill();
+  /* île du phare et jetées */
+  ctx.fillStyle="#f2d492";
+  ctx.beginPath(); ctx.arc(1565,1055,98,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#a8d97c";
+  ctx.beginPath(); ctx.arc(1565,1055,84,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#b08968"; ctx.lineWidth=46; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(1445,975); ctx.lineTo(1512,1040); ctx.stroke();
+  ctx.strokeStyle="rgba(90,60,30,.6)"; ctx.lineWidth=3;
+  for(var pi=0;pi<6;pi++){
+    var px=1452+pi*12, py=982+pi*12;
+    ctx.beginPath(); ctx.moveTo(px-16,py+16); ctx.lineTo(px+16,py-16); ctx.stroke();
+  }
+  ctx.strokeStyle="#b08968"; ctx.lineWidth=34;
+  ctx.beginPath(); ctx.moveTo(345,765); ctx.lineTo(450,798); ctx.stroke();
+  /* ponts */
+  MAP_BRIDGES.forEach(function(b){
+    ctx.fillStyle="#b08968";
+    ctx.beginPath(); ctx.arc(b.x,b.y,56,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="rgba(90,60,30,.65)"; ctx.lineWidth=4;
+    for(var bi=-3;bi<=3;bi++){
+      ctx.beginPath(); ctx.moveTo(b.x-48,b.y+bi*14); ctx.lineTo(b.x+48,b.y+bi*14); ctx.stroke();
+    }
+  });
+  /* montagnes enneigées */
+  [[800,762,105],[905,822,92],[732,848,80]].forEach(function(m){
+    ctx.fillStyle="#8d9db6";
+    ctx.beginPath();
+    ctx.moveTo(m[0]-m[2],m[1]+m[2]*0.72); ctx.lineTo(m[0],m[1]-m[2]); ctx.lineTo(m[0]+m[2],m[1]+m[2]*0.72);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(m[0]-m[2]*0.34,m[1]-m[2]*0.42); ctx.lineTo(m[0],m[1]-m[2]); ctx.lineTo(m[0]+m[2]*0.34,m[1]-m[2]*0.42);
+    ctx.lineTo(m[0]+m[2]*0.12,m[1]-m[2]*0.3); ctx.lineTo(m[0],m[1]-m[2]*0.44); ctx.lineTo(m[0]-m[2]*0.14,m[1]-m[2]*0.3);
+    ctx.closePath(); ctx.fill();
+  });
+  /* arbres décoratifs, jamais sur les chemins ni dans l'eau */
+  function nearPath(x,y){
+    for(var a=0;a<MAP_PATHS.length;a++)
+      for(var b=0;b<MAP_PATHS[a].length-1;b++)
+        if(mapSegDist(x,y,MAP_PATHS[a][b],MAP_PATHS[a][b+1])<52) return true;
+    return false;
+  }
+  var planted=0, guard=0;
+  while(planted<150&&guard<3000){
+    guard++;
+    var tx=36+rnd()*(MAP_W-72), ty=36+rnd()*(MAP_H-72);
+    if(mapInSea(tx,ty)||mapInLake(tx,ty)||mapRiverDist(tx,ty)<58||nearPath(tx,ty)) continue;
+    if(MAP_PLACES.some(function(pl){ return Math.hypot(pl.x-tx,pl.y-ty)<86; })) continue;
+    if(Math.hypot(tx-1160,ty-725)<200&&Math.abs(ty-725)<125) continue;
+    var tr=13+rnd()*15;
+    ctx.fillStyle="rgba(46,125,50,.75)";
+    ctx.beginPath(); ctx.arc(tx,ty,tr,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="rgba(104,187,94,.8)";
+    ctx.beginPath(); ctx.arc(tx-tr*0.3,ty-tr*0.35,tr*0.62,0,Math.PI*2); ctx.fill();
+    planted++;
+  }
+  /* fleurs des champs */
+  var flowerCols=["#ff8fab","#ffc24b","#ffffff","#a78bfa"];
+  for(var fi=0;fi<260;fi++){
+    var fxx=24+rnd()*(MAP_W-48), fyy=24+rnd()*(MAP_H-48);
+    if(mapInSea(fxx,fyy)||mapInLake(fxx,fyy)) continue;
+    ctx.fillStyle=flowerCols[fi%flowerCols.length];
+    ctx.beginPath(); ctx.arc(fxx,fyy,3.4,0,Math.PI*2); ctx.fill();
+  }
+  /* maisons, étals, palmiers, arbres et rochers solides */
+  MAP_SOLIDS.forEach(function(s){
+    if(s.kind==="house"){
+      ctx.fillStyle="rgba(0,0,0,.18)";
+      ctx.fillRect(s.x-32,s.y-16,68,44);
+      ctx.fillStyle=s.c; ctx.fillRect(s.x-32,s.y-22,64,46);
+      ctx.fillStyle="#8d4b3a";
+      ctx.beginPath();
+      ctx.moveTo(s.x-38,s.y-20); ctx.lineTo(s.x,s.y-52); ctx.lineTo(s.x+38,s.y-20);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle="#5d4037"; ctx.fillRect(s.x-8,s.y-2,16,26);
+      ctx.fillStyle="#fff9c4";
+      ctx.fillRect(s.x-26,s.y-12,13,13); ctx.fillRect(s.x+13,s.y-12,13,13);
+    }else if(s.kind==="stall"){
+      ctx.fillStyle="#8d6e63"; ctx.fillRect(s.x-30,s.y-6,60,30);
+      ctx.fillStyle=s.c;
+      ctx.beginPath();
+      ctx.moveTo(s.x-38,s.y-6); ctx.lineTo(s.x-26,s.y-34); ctx.lineTo(s.x+26,s.y-34); ctx.lineTo(s.x+38,s.y-6);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.75)";
+      for(var si=-2;si<=2;si++) ctx.fillRect(s.x+si*15-4,s.y-32,8,24);
+    }else if(s.kind==="palm"){
+      ctx.strokeStyle="#8d6e63"; ctx.lineWidth=8; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(s.x,s.y+22); ctx.quadraticCurveTo(s.x+6,s.y-8,s.x+2,s.y-30); ctx.stroke();
+      ctx.strokeStyle="#2e9e57"; ctx.lineWidth=7;
+      for(var pa=0;pa<6;pa++){
+        var ang=pa/6*Math.PI*2;
+        ctx.beginPath(); ctx.moveTo(s.x+2,s.y-30);
+        ctx.quadraticCurveTo(s.x+2+Math.cos(ang)*30,s.y-30+Math.sin(ang)*16-12,
+                             s.x+2+Math.cos(ang)*46,s.y-30+Math.sin(ang)*26+8);
+        ctx.stroke();
+      }
+    }else if(s.kind==="tree"){
+      ctx.fillStyle="#6d4c41"; ctx.fillRect(s.x-5,s.y+8,10,24);
+      ctx.fillStyle="#2e7d32";
+      ctx.beginPath(); ctx.arc(s.x,s.y-8,s.r*0.78,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="#43a047";
+      ctx.beginPath(); ctx.arc(s.x-s.r*0.3,s.y-s.r*0.42,s.r*0.5,0,Math.PI*2); ctx.fill();
+    }else if(s.kind==="rock"&&s.r<40){
+      ctx.fillStyle="rgba(120,130,145,.9)";
+      ctx.beginPath(); ctx.ellipse(s.x,s.y,s.r,s.r*0.66,0,0,Math.PI*2); ctx.fill();
+    }
+  });
+  /* tour Eiffel, fontaine, grande roue, phare, bateaux */
+  ctx.strokeStyle="#6d4c41"; ctx.lineWidth=9; ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(662,452); ctx.quadraticCurveTo(688,360,700,282);
+  ctx.moveTo(738,452); ctx.quadraticCurveTo(712,360,700,282);
+  ctx.moveTo(672,398); ctx.lineTo(728,398);
+  ctx.moveTo(684,342); ctx.lineTo(716,342);
+  ctx.stroke();
+  ctx.fillStyle="#4db6d9";
+  ctx.beginPath(); ctx.arc(1090,520,40,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#eceff1"; ctx.lineWidth=7;
+  ctx.beginPath(); ctx.arc(1090,520,40,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle="#eceff1";
+  ctx.beginPath(); ctx.arc(1090,520,11,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="#7e57c2"; ctx.lineWidth=8;
+  ctx.beginPath();
+  ctx.moveTo(1460,748); ctx.lineTo(1418,668); ctx.moveTo(1460,748); ctx.lineTo(1502,668);
+  ctx.stroke();
+  ctx.lineWidth=6;
+  ctx.beginPath(); ctx.arc(1460,662,72,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle="#ffffff"; ctx.fillRect(1542,952,46,104);
+  ctx.fillStyle="#ff5c7a";
+  ctx.fillRect(1542,978,46,22); ctx.fillRect(1542,1022,46,22);
+  ctx.fillStyle="#3d2b52"; ctx.fillRect(1536,932,58,22);
+  ctx.fillStyle="#ffe082"; ctx.fillRect(1552,936,26,14);
+  [[1396,1096],[1448,1132],[470,812]].forEach(function(bt){
+    ctx.fillStyle="#8d4b3a";
+    ctx.beginPath();
+    ctx.moveTo(bt[0]-34,bt[1]); ctx.lineTo(bt[0]+34,bt[1]); ctx.lineTo(bt[0]+20,bt[1]+20); ctx.lineTo(bt[0]-20,bt[1]+20);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle="#5d4037"; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.moveTo(bt[0],bt[1]); ctx.lineTo(bt[0],bt[1]-46); ctx.stroke();
+    ctx.fillStyle="#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(bt[0]+3,bt[1]-44); ctx.lineTo(bt[0]+3,bt[1]-4); ctx.lineTo(bt[0]+30,bt[1]-4);
+    ctx.closePath(); ctx.fill();
+  });
+  return c;
+}
+function mapSpawnHearts(x,y,n){
+  var chars=["♥","✦","★"];
+  for(var i=0;i<(n||10);i++){
+    mapParticles.push({
+      x:x+(Math.random()-0.5)*56, y:y+(Math.random()-0.5)*20,
+      vx:(Math.random()-0.5)*36, vy:-52-Math.random()*56,
+      life:1.5+Math.random()*0.7, t:0,
+      char:chars[i%chars.length],
+      color:["#ff5c7a","#ffc24b","#ff8fab"][i%3],
+      size:22+Math.random()*16
+    });
+  }
+}
+function mapNpcPos(npc,t){
+  return {
+    x:npc.x+Math.sin(t*0.00042+npc.x)*34,
+    y:npc.y+Math.cos(t*0.00035+npc.y)*20
+  };
+}
+function mapDraw(t){
   var wrap=$("map-wrap"), canvas=$("map-canvas");
   var w=wrap.clientWidth, h=wrap.clientHeight;
   if(w<10||h<10) return;
-  var d=Math.min(2,window.devicePixelRatio||1);
+  var d=Math.min(1.75,window.devicePixelRatio||1);
   if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
     canvas.width=Math.round(w*d); canvas.height=Math.round(h*d);
   }
+  mapView.w=Math.max(600,Math.min(1020,w*1.12));
+  mapView.h=mapView.w*h/w;
+  mapView.scale=w/mapView.w;
+  var me=mapPos[liveMyName];
+  var tx=mapView.w>=MAP_W?(MAP_W-mapView.w)/2:Math.max(0,Math.min(MAP_W-mapView.w,me.x-mapView.w/2));
+  var ty=mapView.h>=MAP_H?(MAP_H-mapView.h)/2:Math.max(0,Math.min(MAP_H-mapView.h,me.y-mapView.h/2));
+  if(!mapCam.init){ mapCam.x=tx; mapCam.y=ty; mapCam.init=true; }
+  else{
+    var k=0.16;
+    mapCam.x+=(tx-mapCam.x)*k; mapCam.y+=(ty-mapCam.y)*k;
+  }
+  if(!mapTerrain) mapTerrain=mapBuildTerrain();
   var ctx=canvas.getContext("2d");
-  ctx.setTransform(canvas.width/MAP_W,0,0,canvas.height/MAP_H,0,0);
-  var grad=ctx.createLinearGradient(0,0,MAP_W,MAP_H);
-  grad.addColorStop(0,"#8fd06a"); grad.addColorStop(0.55,"#79c25f"); grad.addColorStop(1,"#a8d97c");
-  ctx.fillStyle=grad; ctx.fillRect(0,0,MAP_W,MAP_H);
-  /* arbres et buissons, toujours aux mêmes endroits */
-  var seed=1234567;
-  function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
-  for(var i=0;i<90;i++){
-    var tx=20+rnd()*(MAP_W-40), ty=20+rnd()*(MAP_H-40), tr=7+rnd()*10;
-    ctx.fillStyle=rnd()>0.5?"rgba(46,125,50,.5)":"rgba(67,160,71,.45)";
-    ctx.beginPath(); ctx.arc(tx,ty,tr,0,Math.PI*2); ctx.fill();
-  }
-  /* la mer, en bas à droite, et son sable */
-  ctx.fillStyle="#f2d492";
-  ctx.beginPath(); ctx.ellipse(872,642,352,228,0,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle="#4db6d9";
-  ctx.beginPath(); ctx.ellipse(880,650,330,210,0,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle="rgba(255,255,255,.65)"; ctx.lineWidth=3; ctx.lineCap="round";
-  [[700,540],[752,512],[716,578],[788,548]].forEach(function(p){
-    ctx.beginPath(); ctx.arc(p[0],p[1],16,Math.PI*1.08,Math.PI*1.72); ctx.stroke();
-  });
-  /* le chemin d'Arras à Salou, avec ses détours */
-  function path(points){
-    ctx.strokeStyle="#e8cf9e"; ctx.lineWidth=17; ctx.lineJoin="round"; ctx.lineCap="round";
-    ctx.beginPath();
-    ctx.moveTo(points[0][0],points[0][1]);
-    for(var j=1;j<points.length;j++) ctx.lineTo(points[j][0],points[j][1]);
-    ctx.stroke();
-    ctx.strokeStyle="rgba(160,120,60,.55)"; ctx.lineWidth=2.5; ctx.setLineDash([9,11]);
-    ctx.stroke(); ctx.setLineDash([]);
-  }
-  path([[96,88],[240,152],[344,240],[472,320],[600,470],[688,492]]);
-  path([[344,240],[520,190],[640,300],[712,392]]);
-  path([[600,470],[712,392]]);
-  /* endroits à visiter */
+  var s=canvas.width/mapView.w;
+  ctx.setTransform(s,0,0,s,-mapCam.x*s,-mapCam.y*s);
+  ctx.drawImage(mapTerrain,0,0);
+  var vx0=mapCam.x-90, vy0=mapCam.y-90, vx1=mapCam.x+mapView.w+90, vy1=mapCam.y+mapView.h+90;
+  function visible(x,y){ return x>vx0&&x<vx1&&y>vy0&&y<vy1; }
   ctx.textAlign="center"; ctx.textBaseline="middle";
+  /* reflets sur l'eau et lucioles */
+  ctx.strokeStyle="rgba(255,255,255,.65)"; ctx.lineWidth=3.4; ctx.lineCap="round";
+  for(var wi=0;wi<16;wi++){
+    var wx=1330+((wi*173)%330), wy=760+((wi*211)%400);
+    if(!visible(wx,wy)||!mapInSea(wx,wy)) continue;
+    var wob=Math.sin(t*0.002+wi*1.7)*7;
+    ctx.beginPath(); ctx.arc(wx+wob,wy,17,Math.PI*1.08,Math.PI*1.7); ctx.stroke();
+  }
+  for(var fi2=0;fi2<22;fi2++){
+    var fx2=150+((fi2*97)%310), fy2=430+((fi2*131)%270);
+    if(!visible(fx2,fy2)) continue;
+    var tw=0.35+0.65*Math.abs(Math.sin(t*0.0022+fi2*2.3));
+    ctx.fillStyle="rgba(255,240,150,"+(0.85*tw)+")";
+    ctx.beginPath();
+    ctx.arc(fx2+Math.sin(t*0.001+fi2)*12,fy2+Math.cos(t*0.0013+fi2)*9,4.2,0,Math.PI*2);
+    ctx.fill();
+  }
+  /* cabines de la grande roue */
+  if(visible(1460,662)){
+    var cabinCols=["#ff5c7a","#ffc24b","#2dd4bf","#a78bfa"];
+    for(var ci=0;ci<8;ci++){
+      var ang=t*0.00022+ci/8*Math.PI*2;
+      var cx=1460+Math.cos(ang)*72, cy=662+Math.sin(ang)*72;
+      ctx.fillStyle=cabinCols[ci%4];
+      ctx.beginPath(); ctx.arc(cx,cy+12,14,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="rgba(61,43,82,.7)"; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,cy+2); ctx.stroke();
+    }
+  }
+  /* jet de la fontaine */
+  if(visible(1090,520)){
+    ctx.strokeStyle="rgba(255,255,255,.85)"; ctx.lineWidth=4;
+    for(var ji=-2;ji<=2;ji++){
+      ctx.beginPath();
+      ctx.moveTo(1090,512);
+      ctx.quadraticCurveTo(1090+ji*13,462+Math.sin(t*0.006+ji)*5,1090+ji*22,514);
+      ctx.stroke();
+    }
+  }
+  /* dalles à actionner à deux */
+  MAP_PLATES.forEach(function(pl){
+    if(!visible(pl.x,pl.y)) return;
+    var on=mapPlateActive(pl.id);
+    ctx.fillStyle=on?"#ffc24b":"rgba(255,255,255,.88)";
+    ctx.strokeStyle=on?"#e09a00":"#7e57c2"; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.arc(pl.x,pl.y,34+(on?Math.sin(t*0.01)*2.5:0),0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.font="30px sans-serif"; ctx.fillStyle="#3d2b52";
+    ctx.fillText("♥",pl.x,pl.y+1);
+  });
+  /* grille de la jetée */
+  if(visible(MAP_GATE.x,MAP_GATE.y)){
+    if(mapState.gate){
+      ctx.font="30px sans-serif";
+      ctx.fillText("✦",MAP_GATE.x,MAP_GATE.y-34+Math.sin(t*0.004)*4);
+    }else{
+      ctx.strokeStyle="#5d4037"; ctx.lineWidth=8; ctx.lineCap="round";
+      for(var gi=-2;gi<=2;gi++){
+        ctx.beginPath();
+        ctx.moveTo(MAP_GATE.x+gi*15-14,MAP_GATE.y+gi*15+14);
+        ctx.lineTo(MAP_GATE.x+gi*15-14,MAP_GATE.y+gi*15-40);
+        ctx.stroke();
+      }
+      ctx.lineWidth=6;
+      ctx.beginPath();
+      ctx.moveTo(MAP_GATE.x-52,MAP_GATE.y-6); ctx.lineTo(MAP_GATE.x+24,MAP_GATE.y-70);
+      ctx.stroke();
+      ctx.font="28px sans-serif";
+      ctx.fillText("🔒",MAP_GATE.x-12,MAP_GATE.y-38);
+    }
+  }
+  /* coffre du phare */
+  if(visible(MAP_CHEST.x,MAP_CHEST.y)){
+    ctx.font="40px sans-serif";
+    ctx.fillText(mapState.flags.coffre?"⭐":"🧰",MAP_CHEST.x,MAP_CHEST.y+Math.sin(t*0.003)*3);
+  }
+  /* endroits à visiter */
+  var qi=mapQuestIndex();
+  var qTarget=qi<MAP_QUESTS.length?MAP_QUESTS[qi].target():null;
   MAP_PLACES.forEach(function(pl){
+    if(!visible(pl.x,pl.y)) return;
     var done=!!mapState.visited[pl.id];
-    ctx.fillStyle=done?"#ffc24b":"rgba(255,255,255,.92)";
-    ctx.strokeStyle=done?"#e09a00":"rgba(90,60,120,.45)"; ctx.lineWidth=2.5;
-    ctx.beginPath(); ctx.arc(pl.x,pl.y,27,0,Math.PI*2); ctx.fill(); ctx.stroke();
-    ctx.font="30px sans-serif";
+    ctx.fillStyle=done?"#ffc24b":"rgba(255,255,255,.94)";
+    ctx.strokeStyle=done?"#e09a00":"rgba(90,60,120,.5)"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(pl.x,pl.y,29,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.font="31px sans-serif";
     ctx.fillText(pl.icon,pl.x,pl.y+1);
-    ctx.font="900 19px Nunito, sans-serif";
-    ctx.lineWidth=4; ctx.strokeStyle="rgba(255,255,255,.85)";
-    ctx.strokeText(pl.name,pl.x,pl.y+42);
+    ctx.font="900 20px Nunito, sans-serif";
+    ctx.lineWidth=5; ctx.strokeStyle="rgba(255,255,255,.88)";
+    ctx.strokeText(pl.name,pl.x,pl.y+46);
     ctx.fillStyle="#3d2b52";
-    ctx.fillText(pl.name,pl.x,pl.y+42);
+    ctx.fillText(pl.name,pl.x,pl.y+46);
     if(done){
-      ctx.font="900 20px Nunito, sans-serif"; ctx.fillStyle="#2e7d32";
-      ctx.fillText("✓",pl.x+24,pl.y-24);
+      ctx.font="900 21px Nunito, sans-serif"; ctx.fillStyle="#2e7d32";
+      ctx.fillText("✓",pl.x+26,pl.y-26);
     }
   });
-  /* cœurs et objets à ramasser */
+  /* personnages à rencontrer */
+  MAP_NPCS.forEach(function(npc){
+    var p=mapNpcPos(npc,t);
+    if(!visible(p.x,p.y)) return;
+    ctx.fillStyle="rgba(20,40,20,.3)";
+    ctx.beginPath(); ctx.ellipse(p.x,p.y+26,20,7,0,0,Math.PI*2); ctx.fill();
+    ctx.font="42px sans-serif";
+    ctx.fillText(npc.icon,p.x,p.y+Math.sin(t*0.004+npc.x)*3.5);
+    ctx.font="900 17px Nunito, sans-serif";
+    ctx.lineWidth=4.5; ctx.strokeStyle="rgba(255,255,255,.88)";
+    ctx.strokeText(npc.name,p.x,p.y+44);
+    ctx.fillStyle="#3d2b52";
+    ctx.fillText(npc.name,p.x,p.y+44);
+    ctx.font="900 24px Nunito, sans-serif"; ctx.fillStyle="#ff5c7a";
+    ctx.fillText("!",p.x,p.y-40+Math.sin(t*0.005+npc.y)*4);
+  });
+  /* cœurs et objets */
   MAP_ITEMS.forEach(function(it){
-    if(mapState.taken[it.id]) return;
+    if(mapState.taken[it.id]||it.special||!visible(it.x,it.y)) return;
+    var bob=Math.sin(t*0.004+it.x*0.7+it.y)*4.5;
     if(it.heart){
-      ctx.font="30px sans-serif";
-      ctx.lineWidth=5; ctx.strokeStyle="rgba(255,255,255,.9)";
-      ctx.strokeText("♥",it.x,it.y);
+      var pulse=30+Math.sin(t*0.006+it.x)*3.5;
+      ctx.font=pulse+"px sans-serif";
+      ctx.lineWidth=5; ctx.strokeStyle="rgba(255,255,255,.92)";
+      ctx.strokeText("♥",it.x,it.y+bob);
       ctx.fillStyle="#ff5c7a";
-      ctx.fillText("♥",it.x,it.y);
+      ctx.fillText("♥",it.x,it.y+bob);
     }else{
-      ctx.fillStyle="rgba(255,255,255,.92)";
-      ctx.strokeStyle="rgba(90,60,120,.4)"; ctx.lineWidth=2;
-      ctx.beginPath(); ctx.arc(it.x,it.y,20,0,Math.PI*2); ctx.fill(); ctx.stroke();
-      ctx.font="24px sans-serif";
-      ctx.fillText(it.icon,it.x,it.y+1);
+      ctx.fillStyle="rgba(255,255,255,.94)";
+      ctx.strokeStyle="rgba(90,60,120,.45)"; ctx.lineWidth=2.5;
+      ctx.beginPath(); ctx.arc(it.x,it.y+bob,22,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.font="26px sans-serif";
+      ctx.fillText(it.icon,it.x,it.y+bob+1);
     }
+  });
+  /* marqueur de quête : sur la cible, ou flèche au bord de l'écran */
+  if(qTarget){
+    if(visible(qTarget.x,qTarget.y)){
+      ctx.font="900 34px Nunito, sans-serif";
+      ctx.lineWidth=6; ctx.strokeStyle="rgba(255,255,255,.92)";
+      var qy=qTarget.y-58+Math.sin(t*0.006)*6;
+      ctx.strokeText("!",qTarget.x,qy);
+      ctx.fillStyle="#ff9f1a";
+      ctx.fillText("!",qTarget.x,qy);
+    }else{
+      var ax=Math.max(mapCam.x+44,Math.min(mapCam.x+mapView.w-44,qTarget.x));
+      var ay=Math.max(mapCam.y+44,Math.min(mapCam.y+mapView.h-44,qTarget.y));
+      var ang2=Math.atan2(qTarget.y-me.y,qTarget.x-me.x);
+      ctx.fillStyle="#ffc24b";
+      ctx.strokeStyle="#ffffff"; ctx.lineWidth=3.5;
+      ctx.beginPath(); ctx.arc(ax,ay,25,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.save();
+      ctx.translate(ax,ay); ctx.rotate(ang2);
+      ctx.fillStyle="#3d2b52";
+      ctx.beginPath();
+      ctx.moveTo(13,0); ctx.lineTo(-7,-9); ctx.lineTo(-3,0); ctx.lineTo(-7,9);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+  }
+  /* particules */
+  var nowSec=t/1000;
+  mapParticles=mapParticles.filter(function(p){ return nowSec-(p.born||nowSec)<p.life; });
+  mapParticles.forEach(function(p){
+    if(!p.born) p.born=nowSec;
+    var age=nowSec-p.born, dtP=Math.min(0.05,age-(p.age||0));
+    p.age=age;
+    p.x+=p.vx*dtP; p.y+=p.vy*dtP; p.vy-=14*dtP;
+    ctx.globalAlpha=Math.max(0,1-age/p.life);
+    ctx.font=p.size+"px sans-serif";
+    ctx.fillStyle=p.color;
+    ctx.fillText(p.char,p.x,p.y);
+    ctx.globalAlpha=1;
+  });
+  mapPlaceChars();
+  if(t-mapLastMini>140){ mapLastMini=t; mapDrawMini(qTarget); }
+}
+function mapDrawMini(qTarget){
+  var mini=$("map-mini"), ctx=mini.getContext("2d");
+  var sx=mini.width/MAP_W, sy=mini.height/MAP_H;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle="#79c25f"; ctx.fillRect(0,0,mini.width,mini.height);
+  ctx.fillStyle="#4db6d9";
+  ctx.beginPath(); ctx.ellipse(1990*sx,1330*sy,650*sx,565*sy,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(540*sx,800*sy,215*sx,118*sy,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=2;
+  ctx.strokeRect(mapCam.x*sx,mapCam.y*sy,mapView.w*sx,mapView.h*sy);
+  MAP_PLACES.forEach(function(pl){
+    ctx.fillStyle=mapState.visited[pl.id]?"#ffc24b":"rgba(255,255,255,.9)";
+    ctx.beginPath(); ctx.arc(pl.x*sx,pl.y*sy,4.4,0,Math.PI*2); ctx.fill();
+  });
+  if(qTarget){
+    ctx.fillStyle="#ff9f1a";
+    ctx.beginPath(); ctx.arc(qTarget.x*sx,qTarget.y*sy,6.5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="#ffffff"; ctx.lineWidth=2; ctx.stroke();
+  }
+  [["Flo","#0d9488"],["Sara","#ff5c7a"]].forEach(function(pair){
+    var p=mapPos[pair[0]];
+    ctx.fillStyle=pair[1];
+    ctx.beginPath(); ctx.arc(p.x*sx,p.y*sy,pair[0]===liveMyName?7:6,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="#ffffff"; ctx.lineWidth=2.4; ctx.stroke();
   });
 }
 function mapPlaceChars(){
-  var wrap=$("map-wrap"), w=wrap.clientWidth, h=wrap.clientHeight;
-  if(w<10) return;
+  var scale=mapView.scale;
   ["Flo","Sara"].forEach(function(name){
     var el=$(name==="Flo"?"map-char-flo":"map-char-sara");
-    var p=mapPos[name], cw=el.clientWidth||46;
-    el.style.transform="translate3d("+(p.x/MAP_W*w-cw/2)+"px,"+(p.y/MAP_H*h-cw/2)+"px,0)";
+    var p=mapPos[name];
+    var sx=(p.x-mapCam.x)*scale, sy=(p.y-mapCam.y)*scale;
+    el.style.setProperty("--char-pos","translate3d("+sx+"px,"+sy+"px,0) translate(-50%,-84%)");
+    if(!el.classList.contains("dancing")) el.style.transform="var(--char-pos)";
     el.style.zIndex=p.y>mapPos[mapOther()].y?6:5;
+    el.classList.toggle("moving",!!p.moving);
   });
+  var cat=$("map-cat");
+  var csx=(mapCat.x-mapCam.x)*scale, csy=(mapCat.y-mapCam.y)*scale;
+  cat.style.transform="translate3d("+csx+"px,"+csy+"px,0) translate(-50%,-78%) scaleX("+(mapCat.dir<0?-1:1)+")";
+  cat.classList.toggle("moving",!!mapCat.moving);
 }
-function mapInSea(x,y){
-  var dx=(x-880)/330, dy=(y-650)/210;
-  return dx*dx+dy*dy<1;
+function mapZoneCheck(){
+  var me=mapPos[liveMyName], name="";
+  var nearest=null, nd=1e9;
+  MAP_PLACES.forEach(function(pl){
+    var d=mapDist(me,pl); if(d<nd){ nd=d; nearest=pl; }
+  });
+  if(nd<215) name=nearest.icon+" "+nearest.name;
+  else if(Math.hypot(me.x-1565,me.y-1055)<150) name="🛟 L’île du phare";
+  else if(me.x<560&&me.y<430) name="🌾 Les champs du Nord";
+  else if(me.x<560&&me.y>900) name="🌻 Les prairies du Sud";
+  else if(me.y<430&&me.x>1050) name="🌿 Les collines";
+  else if(me.x>1150&&me.y>600) name="🌴 La côte de Salou";
+  else name="🧭 Sur les chemins";
+  if(name!==mapZoneName){
+    mapZoneName=name;
+    var el=$("map-zone");
+    el.textContent=name;
+    el.classList.add("show");
+    if(mapZoneTimer) clearTimeout(mapZoneTimer);
+    mapZoneTimer=setTimeout(function(){ el.classList.remove("show"); },2600);
+  }
+}
+/* ---------- déplacements et collisions ---------- */
+function mapBlocked(x,y){
+  if(x<26||x>MAP_W-26||y<26||y>MAP_H-26) return true;
+  var onPier=mapSegDist(x,y,[1445,975],[1512,1040])<32;
+  var onIsland=Math.hypot(x-1565,y-1055)<96;
+  if(mapInSea(x,y)&&!onPier&&!onIsland) return true;
+  var onDock=mapSegDist(x,y,[345,765],[450,798])<28;
+  if(mapInLake(x,y)&&!onDock) return true;
+  if(mapRiverDist(x,y)<27&&!MAP_BRIDGES.some(function(b){ return Math.hypot(x-b.x,y-b.y)<62; })) return true;
+  if(!mapState.gate&&Math.hypot(x-MAP_GATE.x,y-MAP_GATE.y)<46) return true;
+  for(var i=0;i<MAP_SOLIDS.length;i++){
+    var s=MAP_SOLIDS[i];
+    if(Math.hypot(x-s.x,y-s.y)<s.r+13) return true;
+  }
+  return false;
+}
+function mapPlateActive(id){
+  var now=Date.now();
+  return (mapPlateMine[id]&&mapPlateMine[id]>now)||(mapPlateOther[id]&&mapPlateOther[id]>now);
 }
 function mapSendPos(force){
   if(!liveConnected) return;
@@ -7896,47 +8667,88 @@ function mapSendPos(force){
   if(!force&&now-mapLastPosSent<80) return;
   mapLastPosSent=now;
   var p=mapPos[liveMyName];
-  liveSend({type:"rpg-pos",name:liveMyName,x:Math.round(p.x),y:Math.round(p.y)});
+  liveSend({type:"rpg-pos",name:liveMyName,x:Math.round(p.x),y:Math.round(p.y),
+    dir:p.dir,moving:!!p.moving,
+    cat:mapState.catOwner===liveMyName?[Math.round(mapCat.x),Math.round(mapCat.y)]:null});
 }
 function mapBroadcastState(){
   if(!liveConnected) return;
   liveSend({type:"rpg-state",epoch:mapState.epoch,
     taken:Object.keys(mapState.taken),visited:Object.keys(mapState.visited),
+    flags:mapState.flags,gate:mapState.gate,
+    catOwner:mapState.catOwner,catAt:mapState.catAt,
     pos:{Flo:[Math.round(mapPos.Flo.x),Math.round(mapPos.Flo.y)],
          Sara:[Math.round(mapPos.Sara.x),Math.round(mapPos.Sara.y)]}});
 }
 function mapCollectChecks(){
   var p=mapPos[liveMyName];
   MAP_ITEMS.forEach(function(it){
-    if(mapState.taken[it.id]) return;
-    if(Math.hypot(p.x-it.x,p.y-it.y)<38){
+    if(mapState.taken[it.id]||it.special) return;
+    if(mapDist(p,it)<42){
       mapState.taken[it.id]=true;
       beep(it.heart?880:990,0.14);
+      mapSpawnHearts(it.x,it.y-16,it.heart?8:12);
       mapSetMsg(it.heart
-        ? liveMyName+" a ramassé un cœur ♥ ("+mapHeartsTaken()+"/12)"
-        : liveMyName+" a trouvé "+it.icon+" "+it.name+" !");
+        ? liveMyName+" a ramassé un cœur ♥ ("+mapHeartsTaken()+"/24)"
+        : liveMyName+" a trouvé "+it.icon+" "+it.name+" ! Il est dans ton sac, en dessous.");
       if(liveConnected) liveSend({type:"rpg-take",id:it.id,by:liveMyName,epoch:mapState.epoch});
-      rpgRender(); mapCheckComplete(true);
+      mapSaveSoon(); rpgRender(); mapCheckProgress(true);
     }
   });
   MAP_PLACES.forEach(function(pl){
     if(mapState.visited[pl.id]) return;
-    if(Math.hypot(p.x-pl.x,p.y-pl.y)<52){
+    if(mapDist(p,pl)<60){
       mapState.visited[pl.id]=true;
       beep(659,0.16);
       mapSetMsg(pl.icon+" "+pl.text);
       if(liveConnected) liveSend({type:"rpg-visit",id:pl.id,by:liveMyName,epoch:mapState.epoch});
-      rpgRender(); mapCheckComplete(true);
+      mapSaveSoon(); rpgRender(); mapCheckProgress(true);
     }
   });
-  var other=mapPos[mapOther()], near=Math.hypot(p.x-other.x,p.y-other.y)<58;
-  if(near&&!mapMet){
-    mapMet=true;
-    mapSetMsg("💞 Flo et Sara sont enfin ensemble !");
+}
+function mapTogetherChecks(){
+  var me=mapPos[liveMyName], other=mapPos[mapOther()];
+  var together=mapDist(me,other)<78;
+  if(together&&!mapState.flags.rencontre){
+    mapSetFlag("rencontre","💞 Flo et Sara sont enfin ensemble !");
     beep(1047,0.22);
+    mapSpawnHearts((me.x+other.x)/2,(me.y+other.y)/2-40,18);
     if(typeof hearts==="function") hearts("map-wrap");
-  }else if(!near&&Math.hypot(p.x-other.x,p.y-other.y)>110){
-    mapMet=false;
+  }
+  if(liveConnected&&together){
+    if(mapDist(me,mapPlace("fontaine"))<105&&mapDist(other,mapPlace("fontaine"))<105)
+      mapSetFlag("voeu","⛲ Vous avez fait un vœu à deux à la fontaine… il se réalisera, c’est promis.");
+    if(mapDist(me,mapPlace("roue"))<115&&mapDist(other,mapPlace("roue"))<115)
+      mapSetFlag("danse","🎡 Vous dansez tous les deux au pied de la grande roue !");
+    if(mapDist(me,mapPlace("plage"))<120&&mapDist(other,mapPlace("plage"))<120){
+      mapSetFlag("sunset","🌅 Coucher de soleil à deux sur la plage de Salou.");
+      if(mapQuestIndex()>=MAP_QUESTS.length-1)
+        mapSetFlag("final","🌅 Flo et Sara, enfin ensemble sur la plage. L’aventure est terminée… et elle ne fait que commencer.");
+    }
+  }
+  if(!liveConnected&&mapQuestIndex()>=MAP_QUESTS.length-1&&mapDist(me,mapPlace("plage"))<90)
+    mapSetFlag("final","🌅 Sur la plage de Salou, en attendant "+mapOther()+" pour le vrai coucher de soleil à deux.");
+  /* dalles : la mienne reste allumée 6 secondes après que je la quitte */
+  var now=Date.now();
+  MAP_PLATES.forEach(function(pl){
+    var standing=mapDist(me,pl)<44;
+    if(standing) mapPlateMine[pl.id]=now+6000;
+    var active=!!(mapPlateMine[pl.id]&&mapPlateMine[pl.id]>now);
+    if(mapPlateSent[pl.id]!==active){
+      mapPlateSent[pl.id]=active;
+      if(liveConnected) liveSend({type:"rpg-plate",id:pl.id,on:active,epoch:mapState.epoch});
+      if(active) mapSetMsg("♥ Une dalle s’allume ! "+(liveConnected
+        ? mapOther()+" doit se tenir sur l’autre dalle, vite !"
+        : "Cours vite sur l’autre dalle avant qu’elle s’éteigne !"));
+    }
+  });
+  if(!mapState.gate&&MAP_PLATES.every(function(pl){ return mapPlateActive(pl.id); })){
+    mapState.gate=true;
+    mapSetMsg("🗝️ Les deux dalles brillent ensemble : la grille de la jetée du phare s’ouvre !");
+    beep(659,0.18); beep(880,0.18,0.14); beep(1175,0.28,0.28);
+    mapSpawnHearts(MAP_GATE.x,MAP_GATE.y-30,18);
+    if(liveConnected) liveSend({type:"rpg-gate",epoch:mapState.epoch});
+    mapSaveSoon(); rpgRender(); mapCheckProgress(true);
   }
 }
 function mapStep(t){
@@ -7950,37 +8762,68 @@ function mapStep(t){
   if(mapKeys.up) vy-=1;
   if(mapKeys.down) vy+=1;
   var p=mapPos[liveMyName];
-  if(!vx&&!vy&&mapWalkTo){
+  if(!vx&&!vy&&mapWalkTo&&!mapDialogue){
     var dx=mapWalkTo.x-p.x, dy=mapWalkTo.y-p.y, dist=Math.hypot(dx,dy);
-    if(dist<8) mapWalkTo=null;
+    if(dist<9) mapWalkTo=null;
     else { vx=dx/dist; vy=dy/dist; }
   }
-  var len=Math.hypot(vx,vy), moving=len>0.12;
+  var len=Math.hypot(vx,vy), moving=len>0.12&&!mapDialogue;
   if(moving){
-    var speed=205*Math.min(1,len);
+    if(Math.abs(vx)>0.08) p.dir=vx>0?1:-1;
+    var speed=238*Math.min(1,len);
     var nx=p.x+vx/len*speed*dt, ny=p.y+vy/len*speed*dt;
-    nx=Math.max(24,Math.min(MAP_W-24,nx));
-    ny=Math.max(24,Math.min(MAP_H-24,ny));
-    if(!mapInSea(nx,p.y)) p.x=nx;
-    if(!mapInSea(p.x,ny)) p.y=ny;
+    if(!mapBlocked(nx,p.y)) p.x=nx;
+    if(!mapBlocked(p.x,ny)) p.y=ny;
     p.tx=p.x; p.ty=p.y;
+    if(mapWalkTo){
+      if(t-mapStuck.t>650){
+        if(Math.hypot(p.x-mapStuck.x,p.y-mapStuck.y)<7) mapWalkTo=null;
+        mapStuck={x:p.x,y:p.y,t:t};
+      }
+    }
     mapSendPos(false);
     mapCollectChecks();
+    mapSaveSoon();
   }else if(mapWasMoving){
     mapSendPos(true);
+    mapSave();
   }
   mapWasMoving=moving;
-  $(liveMyName==="Flo"?"map-char-flo":"map-char-sara").classList.toggle("moving",moving);
+  p.moving=moving;
   /* l'autre glisse en douceur vers sa dernière position reçue */
   var o=mapPos[mapOther()];
   var odx=o.tx-o.x, ody=o.ty-o.y;
   if(Math.abs(odx)>0.5||Math.abs(ody)>0.5){
     var k=Math.min(1,dt*9);
     o.x+=odx*k; o.y+=ody*k;
+    if(!liveConnected) o.moving=Math.hypot(odx,ody)>5;
+  }else if(!liveConnected) o.moving=false;
+  /* le petit chat suit celle ou celui qui l'a adopté */
+  var catTarget=null;
+  if(mapState.catOwner===liveMyName){
+    catTarget={x:p.x-p.dir*46,y:p.y+30};
+    mapCat.tx=catTarget.x; mapCat.ty=catTarget.y;
+  }else if(mapState.catOwner===mapOther()){
+    catTarget={x:mapCat.tx,y:mapCat.ty};
+  }else{
+    catTarget={x:1060+Math.sin(t*0.0006)*22,y:945+Math.cos(t*0.0005)*12};
+    mapCat.tx=catTarget.x; mapCat.ty=catTarget.y;
   }
-  $(mapOther()==="Flo"?"map-char-flo":"map-char-sara")
-    .classList.toggle("moving",Math.hypot(odx,ody)>4);
-  mapPlaceChars();
+  var cdx=catTarget.x-mapCat.x, cdy=catTarget.y-mapCat.y, cdist=Math.hypot(cdx,cdy);
+  mapCat.moving=cdist>14;
+  if(mapCat.moving){
+    var cspeed=Math.min(300,90+cdist*1.6);
+    mapCat.x+=cdx/cdist*cspeed*dt;
+    mapCat.y+=cdy/cdist*cspeed*dt;
+    if(Math.abs(cdx)>4) mapCat.dir=cdx>0?1:-1;
+  }
+  if(t-mapLastSlow>150){
+    mapLastSlow=t;
+    mapTogetherChecks();
+    mapActionCheck(t);
+    mapZoneCheck();
+  }
+  mapDraw(t);
   mapLoopId=requestAnimationFrame(mapStep);
 }
 function mapStartLoop(){
@@ -7992,12 +8835,179 @@ function mapStopLoop(){
   if(mapLoopId) cancelAnimationFrame(mapLoopId);
   mapLoopId=null; mapKeys={}; mapJoy={x:0,y:0,id:null}; mapWalkTo=null;
   $("map-knob").style.transform="";
-  ["map-char-flo","map-char-sara"].forEach(function(id){ $(id).classList.remove("moving"); });
+  mapPos.Flo.moving=false; mapPos.Sara.moving=false; mapCat.moving=false;
 }
+/* ---------- dialogues, action contextuelle, objets ---------- */
+function mapShowDialogue(who,lines,onDone){
+  mapDialogue={lines:lines.slice(),index:0,onDone:onDone||null};
+  $("map-dialogue-who").textContent=who;
+  $("map-dialogue-text").textContent=lines[0];
+  $("map-dialogue-next").textContent=lines.length>1?"Suite →":"D’accord ♥";
+  $("map-dialogue").hidden=false;
+  mapWalkTo=null;
+}
+function mapCloseDialogue(){
+  var done=mapDialogue&&mapDialogue.onDone;
+  mapDialogue=null;
+  $("map-dialogue").hidden=true;
+  if(done) done();
+}
+$("map-dialogue-next").addEventListener("click",function(){
+  if(!mapDialogue) return;
+  mapDialogue.index++;
+  if(mapDialogue.index>=mapDialogue.lines.length){ mapCloseDialogue(); return; }
+  $("map-dialogue-text").textContent=mapDialogue.lines[mapDialogue.index];
+  $("map-dialogue-next").textContent=mapDialogue.index<mapDialogue.lines.length-1?"Suite →":"D’accord ♥";
+  beep(740,0.08);
+});
+$("map-dialogue-close").addEventListener("click",mapCloseDialogue);
+function mapActionCheck(t){
+  var me=mapPos[liveMyName], other=mapPos[mapOther()];
+  var action=null;
+  var npc=null, nd=1e9;
+  MAP_NPCS.forEach(function(n){
+    var d=mapDist(me,mapNpcPos(n,t||performance.now()));
+    if(d<nd){ nd=d; npc=n; }
+  });
+  if(npc&&nd<88) action={kind:"npc",npc:npc,label:"💬 Parler à "+npc.name};
+  else if(mapDist(me,mapCat)<76&&mapState.catOwner!==liveMyName)
+    action={kind:"cat",label:"🐱 Caresser le petit chat"};
+  else if(mapDist(me,MAP_CHEST)<84&&!mapState.flags.coffre)
+    action={kind:"chest",label:mapState.taken.cle?"🗝️ Ouvrir le coffre avec la clé dorée":"🧰 Le coffre verrouillé"};
+  else if(mapDist(me,mapPlace("roue"))<104&&mapState.taken.ticket&&!mapState.flags.roue)
+    action={kind:"roue",label:"🎡 Monter dans la grande roue"};
+  else if(mapDist(me,other)<92&&liveConnected)
+    action=mapState.taken.fleurs&&!mapState.flags.cadeau
+      ? {kind:"gift",label:"💐 Offrir les fleurs à "+mapOther()}
+      : {kind:"hug",label:"💞 Faire un câlin à "+mapOther()};
+  else{
+    var place=null, pd=1e9;
+    MAP_PLACES.forEach(function(pl){
+      var d=mapDist(me,pl); if(d<pd){ pd=d; place=pl; }
+    });
+    if(place&&pd<92) action={kind:"place",place:place,label:place.icon+" "+place.name};
+  }
+  var sig=action?action.kind+(action.npc?action.npc.id:"")+(action.place?action.place.id:""):"";
+  if(sig!==mapActionSig){
+    mapActionSig=sig;
+    mapAction=action;
+    var btn=$("map-action");
+    btn.hidden=!action;
+    if(action) btn.textContent=action.label;
+  }else{
+    mapAction=action;
+  }
+}
+function mapShowBubble(name,emoji,dance){
+  var el=$(name==="Flo"?"map-char-flo":"map-char-sara");
+  var bubble=el.querySelector(".bubble");
+  bubble.textContent=emoji;
+  bubble.classList.add("show");
+  if(dance) el.classList.add("dancing");
+  if(mapBubbleTimers[name]) clearTimeout(mapBubbleTimers[name]);
+  mapBubbleTimers[name]=setTimeout(function(){
+    bubble.classList.remove("show");
+    el.classList.remove("dancing");
+    el.style.transform="var(--char-pos)";
+  },2400);
+}
+function mapEmote(emoji,fromOther){
+  var name=fromOther?mapOther():liveMyName;
+  mapShowBubble(name,emoji,emoji==="💃");
+  beep(emoji==="♥"?1047:880,0.12);
+  var now=Date.now();
+  if(fromOther) mapEmoteAt.other=now; else mapEmoteAt.mine=now;
+  if(Math.abs(mapEmoteAt.mine-mapEmoteAt.other)<10000&&mapEmoteAt.mine&&mapEmoteAt.other)
+    mapSetFlag("salut","👋 Vous vous êtes dit bonjour en même temps !");
+  if(!fromOther&&liveConnected) liveSend({type:"rpg-emote",name:liveMyName,emoji:emoji});
+}
+document.querySelectorAll("[data-emote]").forEach(function(btn){
+  btn.addEventListener("click",function(){ mapEmote(btn.getAttribute("data-emote"),false); });
+});
+function mapGift(fromOther){
+  mapSetFlag("cadeau",fromOther
+    ? "💐 "+mapOther()+" t’offre les fleurs de la lavande !"
+    : "💐 Tu offres les fleurs à "+mapOther()+". Elle ou il a les yeux qui brillent.");
+  var me=mapPos[liveMyName], other=mapPos[mapOther()];
+  mapSpawnHearts((me.x+other.x)/2,(me.y+other.y)/2-46,20);
+  mapShowBubble(fromOther?mapOther():liveMyName,"💐",false);
+  mapShowBubble(fromOther?liveMyName:mapOther(),"😍",false);
+  beep(880,0.16); beep(1175,0.24,0.14);
+  if(!fromOther&&liveConnected) liveSend({type:"rpg-gift",name:liveMyName});
+}
+function mapHug(fromOther){
+  var me=mapPos[liveMyName], other=mapPos[mapOther()];
+  mapSetMsg(fromOther?("💞 "+mapOther()+" te fait un gros câlin !"):("💞 Gros câlin à "+mapOther()+" !"));
+  mapSpawnHearts((me.x+other.x)/2,(me.y+other.y)/2-46,18);
+  mapShowBubble(fromOther?mapOther():liveMyName,"💞",false);
+  beep(784,0.16); beep(1047,0.22,0.13);
+  if(!fromOther&&liveConnected) liveSend({type:"rpg-hug",name:liveMyName});
+}
+$("map-action").addEventListener("click",function(){
+  if(!mapAction) return;
+  var a=mapAction;
+  if(a.kind==="npc"){
+    var lines=a.npc.lines.slice();
+    var qi=mapQuestIndex();
+    if(a.npc.id==="mamie"&&qi<MAP_QUESTS.length)
+      lines.push("Votre quête du moment : "+MAP_QUESTS[qi].desc);
+    mapShowDialogue(a.npc.icon+" "+a.npc.name,lines);
+  }else if(a.kind==="cat"){
+    mapState.catOwner=liveMyName;
+    mapState.catAt=Date.now();
+    mapSetFlag("chat","🐱 Le petit chat a choisi "+liveMyName+" : il vous suit partout maintenant !");
+    mapShowDialogue("🐱 Le petit chat",["Miaou ! Le petit chat se frotte contre tes jambes et décide de te suivre partout.","Sara voulait un chaton… en voilà un qui vous a adoptés tous les deux."]);
+    beep(1175,0.14); beep(1568,0.18,0.12);
+    mapBroadcastState(); mapSaveSoon();
+  }else if(a.kind==="chest"){
+    if(mapState.taken.cle){
+      mapState.taken.etoile=true;
+      mapSetFlag("coffre","⭐ Le coffre s’ouvre : l’étoile du phare est à vous !");
+      mapShowDialogue("🧰 Le coffre du phare",["La clé dorée tourne dans la serrure… clic !","À l’intérieur, une étoile qui brille comme le phare : c’est le trésor de Flo et Sara."]);
+      jingle();
+      mapSpawnHearts(MAP_CHEST.x,MAP_CHEST.y-40,22);
+      if(liveConnected) liveSend({type:"rpg-take",id:"etoile",by:liveMyName,epoch:mapState.epoch});
+      mapSaveSoon(); rpgRender(); mapCheckProgress(true);
+    }else{
+      mapShowDialogue("🧰 Le coffre verrouillé",["Le coffre est fermé à clé. Une serrure dorée, en forme de cœur.","La clé doit être cachée quelque part dans les montagnes…"]);
+    }
+  }else if(a.kind==="roue"){
+    mapSetFlag("roue","🎡 Vous montez dans la grande roue : Salou brille en dessous, main dans la main.");
+    mapShowDialogue("🎡 La grande roue",["Le ticket est composté, la cabine monte doucement…","En haut, on voit la plage, le port, le phare, et même le chemin jusqu’à Arras.","Flo et Sara, tout en haut du monde."]);
+    beep(659,0.16); beep(880,0.16,0.14); beep(1175,0.26,0.28);
+    mapSpawnHearts(mapPos[liveMyName].x,mapPos[liveMyName].y-50,16);
+  }else if(a.kind==="gift"){
+    mapGift(false);
+  }else if(a.kind==="hug"){
+    mapHug(false);
+  }else if(a.kind==="place"){
+    mapShowDialogue(a.place.icon+" "+a.place.name,[a.place.text]);
+  }
+  mapActionSig=""; mapActionCheck(performance.now());
+});
+function mapUseItem(it){
+  if(it.id==="lettre"){
+    mapShowDialogue("💌 La lettre de Flo",[
+      "« Sara,",
+      "Je compte les jours avant de te retrouver à Salou. Chaque cœur ramassé sur ce chemin, c’est un jour de moins avant de te serrer dans mes bras.",
+      "Je t’aime. — Flo ♥ »"
+    ]);
+  }else if(it.id==="photo"){
+    mapShowDialogue("📸 La photo souvenir",["Flo et Sara devant la tour Eiffel, main dans la main, le sourire jusqu’aux oreilles.","C’est votre photo préférée. Elle ira dans un cadre, un jour, chez vous."]);
+    mapSpawnHearts(mapPos[liveMyName].x,mapPos[liveMyName].y-46,12);
+  }else if(it.id==="fleurs"&&liveConnected&&mapDist(mapPos[liveMyName],mapPos[mapOther()])<110&&!mapState.flags.cadeau){
+    mapGift(false);
+  }else{
+    mapShowDialogue(it.icon+" "+it.name,[it.desc]);
+  }
+}
+/* ---------- ouvrir, fermer, synchroniser ---------- */
 function rpgOpen(broadcast){
   $("rpg-overlay").hidden=false;
   document.body.style.overflow="hidden";
   mapState.started=true;
+  mapCam.init=false;
+  mapCheckProgress(false);
   rpgRender();
   mapStartLoop();
   if(broadcast&&liveConnected){
@@ -8010,21 +9020,42 @@ function rpgOpen(broadcast){
 }
 function rpgClose(){
   mapSendPos(true);
+  mapSave();
+  mapCloseDialogue();
   $("rpg-overlay").hidden=true;
   mapStopLoop();
   if($("who-overlay").hidden) document.body.style.overflow="";
 }
 function mapApplyState(data){
-  if(typeof data.epoch!=="number"||data.epoch<mapState.epoch) return;
+  if(typeof data.epoch!=="number") return;
+  if(data.epoch<mapState.epoch){
+    if(mapState.started) mapBroadcastState();
+    return;
+  }
   var fresh=data.epoch>mapState.epoch;
   mapState.epoch=data.epoch;
-  if(fresh){ mapState.taken={}; mapState.visited={}; mapCelebrated=false; }
+  if(fresh){
+    mapState.taken={}; mapState.visited={}; mapState.flags={};
+    mapState.gate=false; mapState.catOwner=""; mapState.catAt=0;
+    mapQuestSeen=-1; mapLevelSeen=-1;
+  }
   (Array.isArray(data.taken)?data.taken:[]).forEach(function(id){
-    if(MAP_ITEMS.some(function(it){ return it.id===id; })) mapState.taken[id]=true;
+    if(mapItem(id)) mapState.taken[id]=true;
   });
   (Array.isArray(data.visited)?data.visited:[]).forEach(function(id){
-    if(MAP_PLACES.some(function(pl){ return pl.id===id; })) mapState.visited[id]=true;
+    if(mapPlace(id)) mapState.visited[id]=true;
   });
+  if(data.flags&&typeof data.flags==="object"){
+    Object.keys(data.flags).forEach(function(id){
+      if(data.flags[id]) mapState.flags[id]=true;
+    });
+  }
+  if(data.gate) mapState.gate=true;
+  if((data.catOwner==="Flo"||data.catOwner==="Sara")
+     &&typeof data.catAt==="number"&&data.catAt>=mapState.catAt){
+    mapState.catOwner=data.catOwner;
+    mapState.catAt=data.catAt;
+  }
   if(data.pos&&typeof data.pos==="object"){
     var other=mapOther(), pair=data.pos[other];
     if(Array.isArray(pair)&&typeof pair[0]==="number"&&typeof pair[1]==="number"){
@@ -8035,8 +9066,9 @@ function mapApplyState(data){
     }
   }
   mapState.started=true;
-  if(mapComplete()) mapCelebrated=true;
+  mapSaveSoon();
   rpgRender();
+  mapCheckProgress(true);
 }
 function rpgHandleData(data){
   if(data.type==="rpg-view"){
@@ -8055,44 +9087,88 @@ function rpgHandleData(data){
     var o=mapPos[mapOther()];
     o.tx=Math.max(0,Math.min(MAP_W,data.x));
     o.ty=Math.max(0,Math.min(MAP_H,data.y));
+    if(data.dir===1||data.dir===-1) o.dir=data.dir;
+    o.moving=!!data.moving;
     if(!mapOpen_()){ o.x=o.tx; o.y=o.ty; }
+    if(Array.isArray(data.cat)&&typeof data.cat[0]==="number"&&typeof data.cat[1]==="number"){
+      mapCat.tx=data.cat[0]; mapCat.ty=data.cat[1];
+      if(!mapOpen_()){ mapCat.x=mapCat.tx; mapCat.y=mapCat.ty; }
+    }
     return;
   }
   if(data.type==="rpg-take"&&typeof data.epoch==="number"&&data.epoch>=mapState.epoch){
-    var item=MAP_ITEMS.filter(function(it){ return it.id===data.id; })[0];
+    var item=mapItem(data.id);
     if(item&&!mapState.taken[item.id]){
       mapState.taken[item.id]=true;
       mapSetMsg(item.heart
-        ? mapOther()+" a ramassé un cœur ♥ ("+mapHeartsTaken()+"/12)"
+        ? mapOther()+" a ramassé un cœur ♥ ("+mapHeartsTaken()+"/24)"
         : mapOther()+" a trouvé "+item.icon+" "+item.name+" !");
-      rpgRender(); mapCheckComplete(true);
+      mapSaveSoon(); rpgRender(); mapCheckProgress(true);
     }
     return;
   }
   if(data.type==="rpg-visit"&&typeof data.epoch==="number"&&data.epoch>=mapState.epoch){
-    var place=MAP_PLACES.filter(function(pl){ return pl.id===data.id; })[0];
+    var place=mapPlace(data.id);
     if(place&&!mapState.visited[place.id]){
       mapState.visited[place.id]=true;
       mapSetMsg(place.icon+" "+mapOther()+" visite "+place.name+" : "+place.text);
-      rpgRender(); mapCheckComplete(true);
+      mapSaveSoon(); rpgRender(); mapCheckProgress(true);
     }
     return;
   }
+  if(data.type==="rpg-flag"&&typeof data.id==="string"){
+    if(!mapState.flags[data.id]){
+      mapState.flags[data.id]=true;
+      var badge=MAP_BADGES.filter(function(b){ return b.id===data.id; })[0];
+      if(badge) mapSetMsg(badge.icon+" Moment à deux débloqué : "+badge.label+" !");
+      mapSaveSoon(); rpgRender(); mapCheckProgress(true);
+    }
+    return;
+  }
+  if(data.type==="rpg-gate"){
+    if(!mapState.gate){
+      mapState.gate=true;
+      mapSetMsg("🗝️ Les deux dalles brillent ensemble : la grille de la jetée du phare s’ouvre !");
+      beep(659,0.18); beep(880,0.18,0.14); beep(1175,0.28,0.28);
+      mapSaveSoon(); rpgRender(); mapCheckProgress(true);
+    }
+    return;
+  }
+  if(data.type==="rpg-plate"&&typeof data.id==="string"){
+    mapPlateOther[data.id]=data.on?Date.now()+6500:0;
+    if(data.on) mapSetMsg("♥ "+mapOther()+" est sur une dalle ! Vite, tiens-toi sur l’autre !");
+    return;
+  }
+  if(data.type==="rpg-emote"&&typeof data.emoji==="string"){
+    mapEmote(data.emoji.slice(0,4),true);
+    return;
+  }
+  if(data.type==="rpg-gift"){ mapGift(true); return; }
+  if(data.type==="rpg-hug"){ mapHug(true); return; }
   if(data.type==="rpg-reset"&&typeof data.epoch==="number"&&data.epoch>mapState.epoch){
     mapReset(data.epoch,false);
+    mapSetMsg(mapOther()+" a recommencé l’aventure : Flo repart d’Arras, Sara de Salou.");
     return;
   }
   if(data.type==="rpg-state") mapApplyState(data);
 }
 function mapReset(epoch,broadcast){
-  mapState={taken:{},visited:{},epoch:epoch,started:true};
-  mapCelebrated=false; mapMet=false;
+  mapState={taken:{},visited:{},flags:{},gate:false,epoch:epoch,started:true,catOwner:"",catAt:0};
+  mapQuestSeen=-1; mapLevelSeen=-1;
+  mapPlateMine={}; mapPlateOther={}; mapPlateSent={};
+  mapParticles=[]; mapBagSig=""; mapBadgeSig="";
   ["Flo","Sara"].forEach(function(name){
     mapPos[name]={x:MAP_START[name].x,y:MAP_START[name].y,
-                  tx:MAP_START[name].x,ty:MAP_START[name].y};
+                  tx:MAP_START[name].x,ty:MAP_START[name].y,
+                  dir:name==="Flo"?1:-1,moving:false};
   });
-  mapSetMsg("Nouvelle balade ! Flo repart d’Arras, Sara de Salou : à vous de vous retrouver.");
+  mapCat={x:1060,y:945,tx:1060,ty:945,dir:1,moving:false};
+  mapCam.init=false;
+  mapCloseDialogue();
+  mapSetMsg("Nouvelle aventure ! Flo repart d’Arras, Sara de Salou : à vous de vous retrouver.");
+  mapSave();
   rpgRender();
+  mapCheckProgress(false);
   if(broadcast&&liveConnected){
     liveSend({type:"rpg-reset",epoch:epoch});
     mapBroadcastState();
@@ -8102,11 +9178,20 @@ function mapReset(epoch,broadcast){
 function rpgSyncOnConnect(){
   if(mapState.started){ mapBroadcastState(); mapSendPos(true); }
 }
-$("secret-heart").addEventListener("click",function(){ rpgOpen(true); });
-$("secret-heart-2").addEventListener("click",function(){ rpgOpen(true); });
 $("rpg-close").addEventListener("click",rpgClose);
 $("map-restart").addEventListener("click",function(){
-  mapReset(mapState.epoch+1,true);
+  var btn=$("map-restart"), now=Date.now();
+  if(now-mapRestartArm<3500){
+    mapRestartArm=0;
+    btn.textContent="↺ Recommencer l’aventure";
+    mapReset(mapState.epoch+1,true);
+  }else{
+    mapRestartArm=now;
+    btn.textContent="Sûr ? Tout recommencer à zéro";
+    setTimeout(function(){
+      if(Date.now()-mapRestartArm>=3400) btn.textContent="↺ Recommencer l’aventure";
+    },3600);
+  }
 });
 /* Joystick tactile (et souris) */
 (function(){
@@ -8137,17 +9222,19 @@ $("map-restart").addEventListener("click",function(){
   joy.addEventListener("pointerup",end);
   joy.addEventListener("pointercancel",end);
 })();
-/* Toucher la carte : le personnage marche jusqu'à l'endroit touché */
+/* Toucher le monde : le personnage marche jusqu'à l'endroit touché */
 (function(){
   var wrap=$("map-wrap"), downId=null;
   function target(ev){
     var r=wrap.getBoundingClientRect();
     mapWalkTo={
-      x:Math.max(24,Math.min(MAP_W-24,(ev.clientX-r.left)/r.width*MAP_W)),
-      y:Math.max(24,Math.min(MAP_H-24,(ev.clientY-r.top)/r.height*MAP_H))
+      x:Math.max(26,Math.min(MAP_W-26,mapCam.x+(ev.clientX-r.left)/r.width*mapView.w)),
+      y:Math.max(26,Math.min(MAP_H-26,mapCam.y+(ev.clientY-r.top)/r.height*mapView.h))
     };
+    mapStuck={x:mapPos[liveMyName].x,y:mapPos[liveMyName].y,t:performance.now()};
   }
   wrap.addEventListener("pointerdown",function(ev){
+    if(ev.target.closest&&ev.target.closest(".map-dialogue,.map-joy")) return;
     ev.preventDefault(); downId=ev.pointerId; target(ev);
     try{ wrap.setPointerCapture(ev.pointerId); }catch(err){}
   });
@@ -8157,11 +9244,12 @@ $("map-restart").addEventListener("click",function(){
   wrap.addEventListener("pointerup",function(){ downId=null; });
   wrap.addEventListener("pointercancel",function(){ downId=null; });
 })();
-/* Flèches et ZQSD/WASD, seulement quand la carte est ouverte */
+/* Flèches et ZQSD/WASD, seulement quand le monde est ouvert */
 var MAP_KEYMAP={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",
   q:"left",d:"right",z:"up",s:"down",a:"left",w:"up"};
 document.addEventListener("keydown",function(ev){
   if(ev.key==="Escape"){
+    if(mapDialogue){ mapCloseDialogue(); return; }
     if(mapOpen_()) rpgClose();
     else if(!$("who-overlay").hidden&&liveNameChosen) closeWho();
     return;
@@ -8176,7 +9264,45 @@ document.addEventListener("keyup",function(ev){
   var dir=MAP_KEYMAP[ev.key]||MAP_KEYMAP[String(ev.key).toLowerCase()];
   if(dir) mapKeys[dir]=false;
 });
-window.addEventListener("resize",function(){ if(mapOpen_()) rpgRender(); });
+window.addEventListener("resize",function(){ if(mapOpen_()) mapCam.init=false; });
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&mapState.started) mapSave();
+});
+/* ---------- l'entrée secrète, vraiment discrète ----------
+   Toucher cinq fois de suite la photo en haut de la page.
+   Rien ne le montre : le cœur du titre est un simple cœur,
+   et un minuscule éclat n'apparaît qu'après le troisième
+   toucher, pour confirmer que ça compte. */
+(function(){
+  var taps=0, lastTap=0, sparkTimer=null;
+  var img=$("hero-img"), spark=$("secret-spark");
+  if(!img) return;
+  img.addEventListener("click",function(){
+    var now=Date.now();
+    if(now-lastTap>2600) taps=0;
+    lastTap=now;
+    taps++;
+    if(spark){
+      if(taps>=3) spark.classList.add("show");
+      if(sparkTimer) clearTimeout(sparkTimer);
+      sparkTimer=setTimeout(function(){
+        spark.classList.remove("show");
+        taps=0;
+      },2600);
+    }
+    if(taps>=5){
+      taps=0;
+      if(spark) spark.classList.remove("show");
+      if(sparkTimer) clearTimeout(sparkTimer);
+      beep(1047,0.16); beep(1319,0.22,0.12);
+      rpgOpen(true);
+    }
+  });
+})();
+/* Reprendre la progression sauvegardée sur cet appareil. */
+mapLoad();
+mapCheckProgress(false);
+rpgRender();
 
 /* Prénom : appliquer celui mémorisé, ou demander à la première
    ouverture sur cet appareil. */
