@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#17101c" />
 <link rel="icon" href="data:," />
-<title>Puzzle Flo et Sara</title>
+<title>Jeux Flo et Sara — puzzle et coloriage à deux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -60,6 +60,7 @@
 
   /* ---------- Panels ---------- */
   .panel{display:block; margin-top:14px}
+  .panel[hidden]{display:none}
   .row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
   .spacer{flex:1}
   .btn{
@@ -183,7 +184,7 @@
   }
   @keyframes pz-pulse{from{opacity:.45} to{opacity:1}}
   @media (max-width:760px){
-    .pz-toolbar{max-width:calc(100% - 24px); top:84px}
+    .pz-toolbar{left:12px; right:12px; max-width:none; top:84px; justify-content:center}
     .pz-preview{top:142px}
     .pz-banner{max-width:calc(100% - 24px); bottom:calc(68px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size:.88rem; padding:8px 13px}
     .win{top:142px}
@@ -374,6 +375,93 @@
     .pz-celebrate-card h2{font-size:1.55rem}
     .pz-celebrate .row .btn{flex:1}
   }
+  /* ---------- Coloriage à deux, par numéros ---------- */
+  #panel-coloriage{width:100vw; margin-left:calc(50% - 50vw)}
+  .col-shell{max-width:920px; margin:0 auto; padding:4px 16px 8px}
+  .col-top{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px}
+  .col-top h2{font-size:1.55rem; font-weight:800}
+  .col-top h2 .heart{color:var(--coral)}
+  .col-progress-pill{
+    display:flex; flex-direction:column; gap:1px; background:var(--pill);
+    border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:7px 16px;
+    font-weight:900; box-shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+  .col-progress-pill #col-pct{color:var(--pink); font-size:1.12rem}
+  .col-progress-pill #col-good{color:var(--muted); font-size:.9rem; margin-left:7px}
+  .col-board-wrap{position:relative}
+  .col-scroll{
+    overflow:auto; border-radius:22px; border:2px solid var(--line);
+    background:#fffdf7; box-shadow:var(--shadow); max-height:76dvh;
+    overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  }
+  .col-inner{position:relative; width:100%}
+  .col-svg{display:block; width:100%; height:auto; touch-action:manipulation}
+  .col-region{fill:#fffdf7; stroke:#8d7a9e; stroke-width:1.6; cursor:pointer; transition:fill .35s ease}
+  .col-region.done{cursor:default}
+  .col-svg.highlight .col-region.todo.sel{stroke:var(--sun); stroke-width:4}
+  .col-region.wrong{animation:col-wiggle .4s ease; transform-box:fill-box; transform-origin:center}
+  @keyframes col-wiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .col-num{fill:#6d5a80; font-family:"Nunito",sans-serif; font-weight:900; text-anchor:middle; dominant-baseline:central; pointer-events:none; user-select:none}
+  .col-deco{fill:none; stroke:#4a3560; stroke-width:3.5; stroke-linecap:round; pointer-events:none}
+  .col-remote-cursor{position:absolute; z-index:85; display:none; pointer-events:none; transform:translate(-2px,-2px); color:#ff5c7a; font-weight:900; font-size:.82rem; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
+  .col-remote-cursor.show{display:block}
+  .col-remote-cursor svg{display:block; width:24px; height:24px}
+  .col-remote-cursor span{display:inline-block; margin:-3px 0 0 15px; background:currentColor; color:#fff; border-radius:999px; padding:2px 9px; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .col-remote-cursor span i{font-style:normal; color:#fff}
+  .col-bar{height:8px; border-radius:99px; background:rgba(255,255,255,.12); margin:12px 0 4px; overflow:hidden}
+  .col-bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--coral)); transition:width .35s ease}
+  .col-msg{min-height:1.5em; font-weight:900; margin:6px 0 0}
+  .col-palette{display:flex; flex-wrap:wrap; gap:9px; margin:12px 0 4px}
+  .col-swatch{
+    position:relative; width:58px; height:58px; border-radius:16px; border:3px solid rgba(255,255,255,.35);
+    color:#fff; font-weight:900; font-size:1.05rem; padding:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05;
+    text-shadow:0 1px 3px rgba(0,0,0,.55); box-shadow:0 4px 12px rgba(0,0,0,.35);
+  }
+  .col-swatch small{font-size:.72rem; font-weight:900; opacity:.95}
+  .col-swatch.on{border-color:#fff; outline:3px solid var(--sun); outline-offset:2px; transform:translateY(-3px)}
+  .col-swatch.finished{opacity:.45}
+  @media (max-width:520px){.col-swatch{width:52px; height:52px}}
+  .col-tools{display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin-top:12px}
+  .col-tools .btn{padding:9px 17px; font-size:.96rem}
+  .col-chooser{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 8px}
+  @media (min-width:760px){.col-chooser{grid-template-columns:repeat(6,1fr); gap:9px} .col-chooser button{font-size:.82rem}}
+  @media (max-width:520px){.col-chooser{gap:8px} .col-chooser button{font-size:.78rem; padding:4px}}
+  .col-chooser button{
+    border:3px solid transparent; background:var(--card2); border-radius:18px; padding:6px;
+    color:var(--ink); font-weight:900; font-size:.95rem; line-height:1.2;
+    display:flex; flex-direction:column; gap:6px; align-items:stretch;
+  }
+  .col-chooser button.on{border-color:var(--coral)}
+  .col-chooser svg{width:100%; height:auto; border-radius:12px; display:block; background:#fffdf7}
+  .col-chooser .col-thumb-region{stroke:rgba(255,255,255,.55); stroke-width:1.2}
+  /* ---------- Petit menu « ⋯ » ---------- */
+  .menu-wrap{position:fixed; z-index:200; top:10px; right:12px}
+  .menu-btn{
+    width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.22);
+    background:var(--pill); color:var(--ink); font-size:1.5rem; font-weight:900; line-height:1;
+    box-shadow:0 10px 28px rgba(0,0,0,.45); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    display:flex; align-items:center; justify-content:center; padding:0 0 8px;
+  }
+  .menu-btn:hover{background:rgba(255,92,122,.28)}
+  .menu-pop{
+    display:none; position:absolute; top:56px; right:0; width:238px;
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    box-shadow:var(--shadow); padding:8px;
+  }
+  .menu-pop.show{display:block; animation:pz-pop .25s cubic-bezier(.2,1.4,.4,1)}
+  .menu-pop button{
+    display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+    border:none; background:transparent; color:var(--ink); border-radius:14px;
+    padding:11px 13px; font-weight:900; font-size:1rem; min-height:48px;
+  }
+  .menu-pop button:hover{background:rgba(255,92,122,.18)}
+  .menu-pop button.on{background:var(--coral); color:#fff}
+  .menu-pop button small{display:block; color:var(--muted); font-weight:800; font-size:.82rem}
+  .menu-pop button.on small{color:#ffe3ea}
+  .menu-pop svg{width:22px; height:22px; flex:none}
+  .menu-dot{margin-left:auto; width:11px; height:11px; border-radius:50%; background:#9aa7ba; flex:none}
+  .menu-dot.online{background:#2fbf71; box-shadow:0 0 0 4px rgba(47,191,113,.18)}
   footer{text-align:center; color:var(--muted); font-weight:800; margin-top:30px}
   /* Confettis et cœurs dans le plateau (ils marchent aussi en plein écran) */
   .confetti{position:absolute; top:-40px; z-index:95; pointer-events:none; font-size:26px; animation:fall 2.8s ease-in forwards}
@@ -386,17 +474,40 @@
 </style>
 </head>
 <body>
+<div class="menu-wrap">
+  <button type="button" class="menu-btn" id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-pop" aria-label="Menu des jeux">⋯</button>
+  <nav class="menu-pop" id="menu-pop" role="menu" aria-label="Menu des jeux">
+    <button type="button" role="menuitem" id="menu-puzzle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a2 2 0 1 1 4 0h4a1 1 0 0 1 1 1v4a2 2 0 1 0 0 4v4a1 1 0 0 1-1 1h-4a2 2 0 1 0-4 0H5a1 1 0 0 1-1-1v-4a2 2 0 1 0 0-4V5a1 1 0 0 1 1-1h4Z"/></svg>
+      <span>Puzzle<small>Pièces qui s’emboîtent</small></span>
+    </button>
+    <button type="button" role="menuitem" id="menu-coloriage">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-.7-.4-1.2-.4-1.9 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.1" fill="currentColor"/></svg>
+      <span>Coloriage<small>Par numéros, à deux</small></span>
+    </button>
+    <button type="button" role="menuitem" id="menu-salon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+      <span>Salon<small id="menu-salon-sub">Présence et discussion</small></span>
+      <span class="menu-dot" id="menu-dot" aria-hidden="true"></span>
+    </button>
+    <button type="button" role="menuitem" id="menu-sound">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+      <span id="menu-sound-label">Son : oui</span>
+    </button>
+  </nav>
+</div>
 <div class="wrap">
 
   <header class="hero">
     <div class="hero-text">
       <h1>Flo <span class="heart">♥</span> Sara</h1>
-      <div class="route">Arras ⇄ Salou · votre puzzle à deux</div>
-      <p>Un vrai puzzle à pièces qui s’emboîtent, de 100 à 3&nbsp;000 pièces, sur un grand plateau plein écran — à faire ensemble, même de loin.</p>
-      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et faites le <strong>même puzzle en direct</strong>&nbsp;: chaque pièce posée apparaît tout de suite sur l’autre écran&nbsp;!</div>
+      <div class="route">Arras ⇄ Salou · vos jeux à deux</div>
+      <p>Un vrai puzzle à pièces qui s’emboîtent, de 100 à 3&nbsp;000 pièces, et un coloriage par numéros — à faire ensemble, même de loin.</p>
+      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée et chaque zone coloriée apparaît tout de suite sur l’autre écran&nbsp;!</div>
       <div class="row">
         <button type="button" class="btn hero-cta" id="hero-puzzle">Jouer au puzzle ↓</button>
-        <button type="button" class="btn alt hero-cta" id="hero-photo">Puzzle avec ma photo</button>
+        <button type="button" class="btn alt hero-cta" id="hero-coloriage">Coloriage</button>
+        <button type="button" class="btn ghost hero-cta" id="hero-photo">Puzzle avec ma photo</button>
       </div>
     </div>
     <img id="hero-img" alt="Flo, cheveux blonds bouclés, et Sara, longs cheveux noirs, lunettes et bonnet blanc, main dans la main" />
@@ -404,16 +515,16 @@
 
   <section class="live" id="live" aria-label="Jouer ensemble en direct">
     <div class="live-head">
-      <h2>Faire le puzzle ensemble en direct</h2>
+      <h2>Jouer ensemble en direct</h2>
       <div class="presence" id="live-presence" aria-live="polite">
         <span class="presence-dot" aria-hidden="true"></span>
         <span id="live-presence-text">Pas encore connectés</span>
       </div>
       <button type="button" class="btn alt live-toggle" id="live-toggle" aria-expanded="false" aria-controls="live-body">Ouvrir</button>
     </div>
-    <p class="live-teaser">Crée une salle, envoie le code à l’autre, et faites le même puzzle en direct avec discussion.</p>
+    <p class="live-teaser">Crée une salle, envoie le code à l’autre, et jouez au même puzzle ou au même coloriage en direct, avec discussion.</p>
     <div class="live-body" id="live-body">
-    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous faites <strong>exactement le même puzzle</strong>&nbsp;: chaque pièce attrapée, déplacée et posée apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau.</p>
+    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous jouez <strong>exactement au même jeu</strong>&nbsp;: chaque pièce attrapée, déplacée et posée, et chaque zone coloriée, apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct. Le bouton «&nbsp;Coloriage&nbsp;» vous emmène tous les deux sur le coloriage, et le bouton «&nbsp;Puzzle&nbsp;» vous ramène tous les deux au puzzle.</p>
 
     <div class="row live-name">
       <strong>Je suis&nbsp;:</strong>
@@ -507,6 +618,10 @@
         <button type="button" id="pz-shuffle" aria-label="Mélanger les pièces libres autour du cadre">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l10 12h4"/><path d="m19 15 3 3-3 3"/><path d="M4 18h4l2.5-3"/><path d="M13.5 9 18 6h4"/><path d="m19 3 3 3-3 3"/></svg>
           <span>Mélanger</span>
+        </button>
+        <button type="button" id="pz-coloriage" aria-label="Aller au coloriage à deux">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-.7-.4-1.2-.4-1.9 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.1" fill="currentColor"/></svg>
+          <span>Coloriage</span>
         </button>
         <button type="button" id="pz-fullscreen" aria-label="Puzzle en plein écran">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg>
@@ -620,6 +735,66 @@
     </div>
   </section>
 
+  <!-- ============ COLORIAGE À DEUX ============ -->
+  <section class="panel" id="panel-coloriage" aria-label="Coloriage à deux" hidden>
+    <div class="col-shell">
+      <div class="col-top">
+        <button type="button" class="btn alt" id="col-puzzle">← Puzzle</button>
+        <h2>Coloriage <span class="heart">♥</span> à deux</h2>
+        <div class="spacer"></div>
+        <div class="col-progress-pill">
+          <div role="status"><span id="col-pct">0%</span><span id="col-good">0/0 zones</span></div>
+          <div class="pz-score-line" aria-hidden="true">⏱ <b id="col-time">0:00</b><span id="col-score-flo-wrap"> · <span class="pz-score-dot flo"></span>Flo <b id="col-score-flo">0</b></span><span id="col-score-sara-wrap" hidden> · <span class="pz-score-dot sara"></span>Sara <b id="col-score-sara">0</b></span></div>
+        </div>
+      </div>
+      <p class="tip" style="margin:0 0 12px">Choisis une couleur numérotée dans la palette, puis touche les zones qui portent le même numéro. Dans le salon en direct, chaque zone coloriée par l’un se remplit tout de suite chez l’autre, avec son curseur coloré sur le dessin.</p>
+      <div class="col-board-wrap" id="col-board-wrap">
+        <div class="col-scroll" id="col-scroll">
+          <div class="col-inner" id="col-inner">
+            <svg class="col-svg" id="col-svg" viewBox="0 0 600 600" role="img" aria-label="Dessin à colorier par numéros : choisis une couleur dans la palette puis touche les zones du même numéro"></svg>
+            <div class="col-remote-cursor" id="col-remote-cursor" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="currentColor" stroke="#fff" stroke-width="1.6"/></svg>
+              <span><i id="col-remote-cursor-name">Sara</i></span>
+            </div>
+          </div>
+        </div>
+        <div class="pz-celebrate" id="col-celebrate">
+          <div class="pz-celebrate-card" role="dialog" aria-modal="false" aria-labelledby="col-celebrate-title">
+            <div class="pz-celebrate-hearts" aria-hidden="true">♥<span class="sun">★</span><span class="teal">♥</span><span class="sun">✿</span>♥</div>
+            <h2 id="col-celebrate-title" tabindex="-1">Coloriage terminé&nbsp;!</h2>
+            <p class="pz-celebrate-sub" id="col-celebrate-sub"></p>
+            <div class="pz-celebrate-stats" id="col-celebrate-stats">
+              <div class="pz-celebrate-stat"><div class="value" id="col-celebrate-time">0:00</div><div class="label">Temps</div></div>
+              <div class="pz-celebrate-stat flo" id="col-celebrate-flo-box"><div class="value" id="col-celebrate-flo">0</div><div class="label">Zones de Flo</div></div>
+              <div class="pz-celebrate-stat sara" id="col-celebrate-sara-box"><div class="value" id="col-celebrate-sara">0</div><div class="label">Zones de Sara</div></div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn" id="col-celebrate-new">Choisir un autre dessin</button>
+              <button type="button" class="btn alt" id="col-celebrate-puzzle">Aller au puzzle</button>
+            </div>
+            <button type="button" class="btn ghost pz-celebrate-admire" id="col-celebrate-admire">Admirer le coloriage fini</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-bar" aria-hidden="true"><i id="col-bar"></i></div>
+      <p class="col-msg" id="col-msg" aria-live="polite"></p>
+      <div class="col-palette" id="col-palette" role="group" aria-label="Palette de couleurs numérotées"></div>
+      <div class="col-tools">
+        <button type="button" class="btn ghost" id="col-highlight" aria-pressed="false">Montrer les zones : non</button>
+        <button type="button" class="btn ghost" id="col-zoom-out" aria-label="Dézoomer le dessin">Zoom −</button>
+        <button type="button" class="btn ghost" id="col-zoom-in" aria-label="Zoomer le dessin">Zoom +</button>
+        <button type="button" class="btn ghost" id="col-zoom-reset">Tout voir</button>
+        <button type="button" class="btn ghost" id="col-sound">Son : oui</button>
+        <div class="spacer"></div>
+        <button type="button" class="btn ghost" id="col-restart">Recommencer ce dessin</button>
+      </div>
+      <p class="pz-save-status" id="col-save-status" aria-live="polite"></p>
+      <h3 class="pz-sub" id="col-choose-title">Choisir un dessin</h3>
+      <div class="col-chooser" id="col-chooser" role="group" aria-label="Choisir le dessin à colorier"></div>
+      <p class="tip">Chaque dessin commencé est sauvegardé automatiquement sur cet appareil : tu peux changer de dessin ou fermer la page et reprendre plus tard. Dans le salon, quand l’un change de dessin ou recommence, l’autre arrive sur le même dessin, dans le même état.</p>
+    </div>
+  </section>
+
   <section class="countdown" aria-label="Compte à rebours avant de vous voir">
     <div class="days" id="count-days">…</div>
     <div>
@@ -664,11 +839,11 @@ function storageRemove(key){
   try{ window.localStorage.removeItem(key); }catch(err){}
 }
 
-function hearts(){
+function hearts(hostId){
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var chars=["♥","★","♥","✿","●","♥"];
   var colors=["#ff5c7a","#ffc24b","#ff8fab","#2dd4bf","#a78bfa"];
-  var host=$("pz-scroll");
+  var host=$(hostId||"pz-scroll");
   for(var wave=0;wave<2;wave++){
     for(var i=0;i<34;i++){
       var s=document.createElement("span");
@@ -790,11 +965,18 @@ document.addEventListener("keydown",function(ev){
   if(ev.key==="Escape"&&$("pz-celebrate").classList.contains("show")) pzHideCelebration();
 });
 
-/* ---------- retour au puzzle (seul jeu de la page) ---------- */
+/* ---------- navigation entre les deux jeux ----------
+   Le puzzle et le coloriage vivent sur la même page, comme deux
+   onglets : le bouton « Coloriage » (et le menu « ⋯ ») montre le
+   coloriage et cache le puzzle, le bouton « Puzzle » fait l'inverse.
+   Dans le salon, l'autre suit automatiquement (voir showGame). */
 function openGame(){
+  showGame("puzzle",true);
   $("pz-scroll").scrollIntoView({behavior:"smooth", block:"start"});
 }
 $("hero-puzzle").addEventListener("click",openGame);
+$("hero-coloriage").addEventListener("click",function(){ showGame("coloriage",true); });
+$("pz-coloriage").addEventListener("click",function(){ showGame("coloriage",true); });
 
 /* ================= JOUER ENSEMBLE EN DIRECT =================
    Connexion directe entre les deux navigateurs (WebRTC, via PeerJS).
@@ -826,6 +1008,7 @@ function liveSetPresence(state,text){
   var box=$("live-presence");
   box.className="presence"+(state?" "+state:"");
   $("live-presence-text").textContent=text;
+  updateMenu();
 }
 function liveOtherName(){ return liveMyName==="Flo"?"Sara":"Flo"; }
 function liveCleanName(name){
@@ -931,6 +1114,7 @@ function liveCleanupPeer(){
   pzStats();
   liveRemoteDragIndex=-1;
   liveHideRemoteCursor();
+  colHideRemoteCursor(); colStats();
   if(liveConn){ try{ liveConn.close(); }catch(err){} liveConn=null; }
   if(livePeer){ try{ livePeer.destroy(); }catch(err){} livePeer=null; }
   liveRole=""; liveCode=""; liveRemoteName=""; liveAwaitingSnapshot=false;
@@ -1165,11 +1349,13 @@ function liveHandleData(data){
   if(data.type==="hello"||data.type==="welcome"){
     liveRemoteName=liveCleanName(data.name);
     liveSetPresence("online",liveRemoteName+" est là !");
-    liveSetStatus(liveRemoteName+" est là avec toi. Vous pouvez discuter et faire le même puzzle ensemble.");
+    liveSetStatus(liveRemoteName+" est là avec toi. Vous pouvez discuter, faire le même puzzle et le même coloriage ensemble.");
     if(liveRole==="host"&&data.type==="hello"&&liveConn&&!liveConn._liveWelcomed){
       liveConn._liveWelcomed=true;
       liveSend({type:"welcome",name:liveMyName});
       liveBroadcastSnapshot("join");
+      colBroadcastSnapshot("join");
+      liveSend({type:"game-view",game:currentGame});
       liveAddChat("",liveRemoteName+" vient d’entrer dans la salle.","system");
     }
     return;
@@ -1206,6 +1392,22 @@ function liveHandleData(data){
     return;
   }
   if(data.type==="cursor-hide"){ liveHideRemoteCursor(); return; }
+  if(data.type==="game-view"&&(data.game==="puzzle"||data.game==="coloriage")){
+    if(data.game!==currentGame){
+      showGame(data.game,false);
+      liveAddChat("",liveRemoteName+" vous a emmenés sur le "
+        +(data.game==="coloriage"?"coloriage":"puzzle")+".","system");
+    }
+    return;
+  }
+  if(data.type==="color-snapshot"){ colApplySnapshot(data); return; }
+  if(data.type==="color-request"){ colBroadcastSnapshot("request"); return; }
+  if(data.type==="color-fill"){ colApplyFill(data); return; }
+  if(data.type==="color-cursor"&&typeof data.x==="number"&&typeof data.y==="number"){
+    colShowRemoteCursor(data.x,data.y);
+    return;
+  }
+  if(data.type==="color-cursor-hide"){ colHideRemoteCursor(); return; }
   if(data.type==="room-full"){
     liveSetStatus("Cette salle est déjà occupée, ou l’ancienne connexion n’est pas encore fermée. Attends quelques secondes, puis réessaie avec le même code.");
     liveCleanupPeer();
@@ -1223,7 +1425,7 @@ function liveSetupConnection(conn){
     if(conn!==liveConn) return;
     clearTimeout(liveJoinTimer); liveJoinTimer=null;
     liveConnected=true;
-    pzStats();
+    pzStats(); colStats();
     liveLastSeen=Date.now();
     liveStartHeartbeat();
     $("live-chat").classList.add("show");
@@ -1249,6 +1451,7 @@ function liveSetupConnection(conn){
     liveRemoteName="";
     liveRemoteDragIndex=-1;
     liveHideRemoteCursor();
+    colHideRemoteCursor(); colStats();
     liveStopHeartbeat();
     $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
     $("live-go-puzzle").hidden=true;
@@ -1352,6 +1555,7 @@ document.querySelectorAll("[data-live-name]").forEach(function(btn){
       b.classList.toggle("on",b===btn);
     });
     pzStats(); /* en solo, le compteur affiche le prénom choisi */
+    colStats();
     if(liveConnected) liveSend({type:"hello",name:liveMyName});
     else if(liveRole==="host") liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
   });
@@ -2745,11 +2949,7 @@ function pzTidy(returnLoose){
   liveBroadcastSnapshot("tidy");
 }
 $("pz-tidy").addEventListener("click",function(){ pzTidy(true); if(pzGameStarted) pzSaveGame(); });
-$("pz-sound").addEventListener("click",function(){
-  soundOn=!soundOn;
-  this.textContent=soundOn?"Son : oui":"Son : non";
-  if(soundOn) beep(660,0.14);
-});
+$("pz-sound").addEventListener("click",function(){ setSound(!soundOn); });
 $("pz-ghost-btn").addEventListener("click",function(){
   pzGhost=!pzGhost;
   pzApplyGhost();
@@ -3055,6 +3255,782 @@ function recordPuzzleScore(seconds,pieces,name){
   renderScores();
 }
 renderScores();
+
+
+/* ================= COLORIAGE À DEUX, PAR NUMÉROS =================
+   Un coloriage adulte par numéros, dans le même salon que le puzzle :
+   on choisit une couleur numérotée dans la palette, on touche les
+   zones du même numéro, et chaque zone remplie apparaît tout de
+   suite chez l'autre, avec son curseur coloré sur le dessin.
+   Les dessins sont dessinés en formes simples (pétales, secteurs,
+   écailles, triangles) assemblées par le code : le fichier reste
+   léger pour GitHub Pages, sans image à télécharger.
+   Chaque dessin commencé est sauvegardé sur l'appareil. */
+var COL_SAVE_KEY="jeux-flo-et-sara:coloriage:v1";
+var currentGame="puzzle";
+var colDesign=0, colRegions=[], colFilled=[], colScores={Flo:0,Sara:0};
+var colSeconds=0, colSelected=0, colHighlight=false, colZoom=1;
+var colCelebrated=false, colRestartArmed=false, colRestartTimer=null;
+var colCursorHideTimer=null, colLastCursorSent=0;
+var colSaves=storageGet(COL_SAVE_KEY)||{};
+if(!colSaves||typeof colSaves!=="object") colSaves={};
+
+function colRound(n){ return Math.round(n*10)/10; }
+function colPolar(cx,cy,r,deg){
+  var a=deg*Math.PI/180;
+  return [cx+r*Math.cos(a), cy+r*Math.sin(a)];
+}
+function colPt(p){ return colRound(p[0])+" "+colRound(p[1]); }
+/* Une zone : chemin SVG, numéro de couleur (indice palette),
+   endroit du numéro, taille du numéro. */
+function colCircle(cx,cy,r,c){
+  return {d:"M "+colRound(cx-r)+" "+colRound(cy)+" a "+r+" "+r+" 0 1 0 "+(2*r)+" 0 a "+r+" "+r+" 0 1 0 "+(-2*r)+" 0 Z",
+    c:c, x:cx, y:cy, s:Math.max(9,Math.min(17,r*0.85))};
+}
+function colEllipse(cx,cy,rx,ry,c){
+  return {d:"M "+colRound(cx-rx)+" "+colRound(cy)+" a "+rx+" "+ry+" 0 1 0 "+(2*rx)+" 0 a "+rx+" "+ry+" 0 1 0 "+(-2*rx)+" 0 Z",
+    c:c, x:cx, y:cy, s:Math.max(9,Math.min(16,Math.min(rx,ry)*0.8))};
+}
+function colPetal(cx,cy,deg,r0,r1,w,c){
+  var base=colPolar(cx,cy,r0,deg), tip=colPolar(cx,cy,r1,deg);
+  var mid=r0+(r1-r0)*0.45;
+  var c1=colPolar(cx,cy,mid,deg), c2=colPolar(cx,cy,mid,deg);
+  var a=deg*Math.PI/180, px=-Math.sin(a)*w, py=Math.cos(a)*w;
+  c1=[c1[0]+px,c1[1]+py]; c2=[c2[0]-px,c2[1]-py];
+  var num=colPolar(cx,cy,r0+(r1-r0)*0.58,deg);
+  return {d:"M "+colPt(base)+" Q "+colPt(c1)+" "+colPt(tip)+" Q "+colPt(c2)+" "+colPt(base)+" Z",
+    c:c, x:num[0], y:num[1], s:Math.max(9,Math.min(16,w*0.62))};
+}
+function colSector(cx,cy,r0,r1,a0,a1,c){
+  var p1=colPolar(cx,cy,r1,a0), p2=colPolar(cx,cy,r1,a1);
+  var large=(a1-a0)>180?1:0, d;
+  if(r0<=0){
+    d="M "+cx+" "+cy+" L "+colPt(p1)+" A "+r1+" "+r1+" 0 "+large+" 1 "+colPt(p2)+" Z";
+  }else{
+    var p3=colPolar(cx,cy,r0,a1), p4=colPolar(cx,cy,r0,a0);
+    d="M "+colPt(p1)+" A "+r1+" "+r1+" 0 "+large+" 1 "+colPt(p2)
+      +" L "+colPt(p3)+" A "+r0+" "+r0+" 0 "+large+" 0 "+colPt(p4)+" Z";
+  }
+  var num=colPolar(cx,cy,(r0+r1)/2,(a0+a1)/2);
+  return {d:d, c:c, x:num[0], y:num[1],
+    s:Math.max(9,Math.min(16,(r1-r0)*0.42))};
+}
+function colPoly(points,c){
+  var sx=0, sy=0;
+  points.forEach(function(p){ sx+=p[0]; sy+=p[1]; });
+  return {d:"M "+points.map(colPt).join(" L ")+" Z", c:c,
+    x:sx/points.length, y:sy/points.length, s:13};
+}
+function colBg(c){
+  return {d:"M 0 0 H 600 V 600 H 0 Z", c:c, x:34, y:34, s:15};
+}
+function colBand(y0,y1,wave,c){
+  var top="", bot="", x;
+  for(x=0;x<=600;x+=75){
+    top+=(x===0?"M ":" L ")+x+" "+colRound(y0+((x/75)%2?wave:-wave));
+  }
+  for(x=600;x>=0;x-=75){
+    bot+=" L "+x+" "+colRound(y1+((x/75)%2?-wave:wave));
+  }
+  return {d:top+bot+" Z", c:c, x:300, y:(y0+y1)/2, s:14};
+}
+function colPick(pattern,i){ return pattern[i%pattern.length]; }
+/* Montagne découpée en petits triangles, comme une mosaïque */
+function colTriMesh(regions,p1,p2,p3,levels,pattern,snowY,snowC,seed){
+  if(levels===0){
+    var cy=(p1[1]+p2[1]+p3[1])/3;
+    var c=(snowY&&cy<snowY)?snowC:colPick(pattern,seed);
+    var region=colPoly([p1,p2,p3],c);
+    region.s=11;
+    regions.push(region);
+    return seed+1;
+  }
+  function mid(a,b){ return [(a[0]+b[0])/2,(a[1]+b[1])/2]; }
+  var m12=mid(p1,p2), m23=mid(p2,p3), m31=mid(p3,p1);
+  seed=colTriMesh(regions,p1,m12,m31,levels-1,pattern,snowY,snowC,seed);
+  seed=colTriMesh(regions,m12,p2,m23,levels-1,pattern,snowY,snowC,seed+1);
+  seed=colTriMesh(regions,m31,m23,p3,levels-1,pattern,snowY,snowC,seed+2);
+  seed=colTriMesh(regions,m12,m23,m31,levels-1,pattern,snowY,snowC,seed+3);
+  return seed;
+}
+
+var COL_DESIGNS=[
+{ id:"mandala", name:"Mandala soleil",
+  palette:["#f7e3b8","#ff5c7a","#ff9e4f","#ffc24b","#2dd4bf","#3a86ff","#a78bfa","#ff8fab","#7bc96f"],
+  build:function(){
+    var R=[colBg(0)], i;
+    for(i=0;i<24;i++) R.push(colSector(300,300,276,294,i*15,(i+1)*15,colPick([5,6],i)));
+    for(i=0;i<24;i++) R.push(colPetal(300,300,i*15+7.5,202,276,27,colPick([1,2,7],i)));
+    for(i=0;i<16;i++){ var p=colPolar(300,300,186,i*22.5); R.push(colCircle(p[0],p[1],15,colPick([3,4],i))); }
+    for(i=0;i<16;i++) R.push(colPetal(300,300,i*22.5+11.25,116,170,30,colPick([4,5,8],i)));
+    for(i=0;i<12;i++){ var q=colPolar(300,300,100,i*30+15); R.push(colCircle(q[0],q[1],13,colPick([2,6],i))); }
+    for(i=0;i<8;i++) R.push(colPetal(300,300,i*45,40,88,34,colPick([1,3],i)));
+    R.push(colCircle(300,300,40,2));
+    R.push(colCircle(300,300,21,3));
+    R.push(colCircle(300,300,10,1));
+    return {regions:R,deco:[]};
+  }},
+{ id:"papillon", name:"Papillon",
+  palette:["#e9e2fb","#ff5c7a","#ff9e4f","#ffc24b","#2dd4bf","#3a86ff","#a78bfa","#ff8fab","#3b2d4d","#ffffff","#7bc96f"],
+  build:function(){
+    var R=[colBg(0)], i, ring, side;
+    for(i=0;i<10;i++) R.push(colPoly([[i*60,600],[i*60+30,548],[i*60+60,600]],10));
+    [[70,540],[180,556],[430,556],[535,540]].forEach(function(f,j){
+      R.push(colCircle(f[0],f[1],15,colPick([1,7,3],j)));
+      R.push(colCircle(f[0],f[1],6.5,3));
+    });
+    for(side=0;side<2;side++){
+      for(ring=0;ring<3;ring++){
+        var r0=[68,132,196][ring], r1=[132,196,262][ring];
+        for(i=0;i<4;i++){
+          var a0=-82+i*18, a1=a0+18;
+          if(side) { var t=a0; a0=180-a1; a1=180-t; }
+          R.push(colSector(300,298,r0,r1,a0,a1,colPick([1,2,7,6,4,5],ring*2+i+side)));
+        }
+        for(i=0;i<3;i++){
+          var b0=14+i*20, b1=b0+20;
+          var rr0=[64,120,174][ring], rr1=[120,174,226][ring];
+          if(side) { var u=b0; b0=180-b1; b1=180-u; }
+          R.push(colSector(300,312,rr0,rr1,b0,b1,colPick([4,5,6,1,7,2],ring*2+i+side)));
+        }
+      }
+    }
+    [[-64,164],[-38,222],[-58,120],[38,150],[58,96],[30,196]].forEach(function(s,j){
+      [1,-1].forEach(function(m){
+        var p=colPolar(300,300,s[1],m>0?s[0]:180-s[0]);
+        R.push(colCircle(p[0],p[1],j%2?15:19,colPick([9,3,9,4],j)));
+      });
+    });
+    for(i=0;i<6;i++) R.push(colEllipse(300,212+i*40,25,29,i%2?6:8));
+    R.push(colCircle(300,168,34,8));
+    R.push(colCircle(288,162,8,9));
+    R.push(colCircle(312,162,8,9));
+    R.push(colEllipse(300,186,11,7,7));
+    return {regions:R,deco:[
+      "M 288 140 Q 252 96 218 92","M 312 140 Q 348 96 382 92"]};
+  }},
+{ id:"tortue", name:"Tortue marine",
+  palette:["#cdeffd","#3a86ff","#2dd4bf","#1b9aaa","#57cc99","#2e8b57","#ffc24b","#ff8fab","#ffffff","#ff9e4f","#22577a"],
+  build:function(){
+    var R=[colBg(0)], i;
+    R.push(colBand(468,516,10,2));
+    R.push(colBand(516,562,10,1));
+    R.push(colBand(562,612,10,10));
+    [[70,90,17],[140,60,12],[520,80,15],[452,128,11],[96,196,12],[540,210,13],
+     [60,320,11],[548,350,12],[180,86,10],[386,66,12]].forEach(function(b,j){
+      R.push(colCircle(b[0],b[1],b[2],colPick([8,2],j)));
+    });
+    /* nageoires et queue, sous la carapace */
+    R.push(colPetal(300,300,148,120,238,44,4));
+    R.push(colPetal(300,300,212,120,238,44,4));
+    R.push(colPetal(300,300,32,120,226,40,5));
+    R.push(colPetal(300,300,-32,120,226,40,5));
+    R.push(colPetal(300,300,180,150,232,24,5));
+    R.push(colPetal(300,300,148,150,218,24,7));
+    R.push(colPetal(300,300,212,150,218,24,7));
+    /* carapace en mosaïque */
+    for(i=0;i<16;i++) R.push(colSector(285,300,134,184,i*22.5,(i+1)*22.5,colPick([5,3,4,10],i)));
+    for(i=0;i<12;i++) R.push(colSector(285,300,84,134,i*30+15,(i+1)*30+15,colPick([4,6,5,2],i)));
+    for(i=0;i<8;i++) R.push(colSector(285,300,38,84,i*45,(i+1)*45,colPick([3,4,7,5],i)));
+    R.push(colCircle(285,300,38,6));
+    R.push(colCircle(285,300,19,9));
+    /* tête */
+    R.push(colCircle(492,262,43,4));
+    R.push(colCircle(506,250,11,8));
+    R.push(colCircle(508,252,5.5,10));
+    R.push(colEllipse(486,282,13,9,7));
+    /* petits poissons et étoile de mer */
+    [[112,412],[478,428]].forEach(function(f,j){
+      R.push(colPetal(f[0],f[1],j?-168:-12,4,52,21,colPick([9,7],j)));
+      R.push(colPoly([[f[0]+(j?44:-44),f[1]],[f[0]+(j?72:-72),f[1]-20],[f[0]+(j?72:-72),f[1]+20]],colPick([6,2],j)));
+      R.push(colCircle(f[0]+(j?30:-30),f[1]-4,5,8));
+    });
+    for(i=0;i<5;i++) R.push(colPetal(150,540,-90+i*72,6,40,15,9));
+    R.push(colCircle(150,540,13,6));
+    return {regions:R,deco:[]};
+  }},
+{ id:"arbre", name:"Arbre de vie",
+  palette:["#fdf0d5","#ffc24b","#ff9e4f","#57cc99","#2e8b57","#95d5b2","#ff8fab","#e63946","#8b5e34","#6f4518","#a78bfa"],
+  build:function(){
+    var R=[colBg(0)], i;
+    for(i=0;i<8;i++) R.push(colPetal(508,92,i*45,52,84,15,2));
+    R.push(colCircle(508,92,52,1));
+    R.push(colCircle(508,92,34,2));
+    R.push(colCircle(508,92,17,1));
+    /* tronc et racines, sous le feuillage */
+    for(i=0;i<4;i++){
+      var y0=368+i*40, w0=44-i*5, w1=39-i*5;
+      R.push(colPoly([[300-w0,y0],[300+w0,y0],[300+w1,y0+42],[300-w1,y0+42]],i%2?9:8));
+    }
+    R.push(colPetal(288,522,158,4,86,17,9));
+    R.push(colPetal(312,522,22,4,86,17,9));
+    R.push(colPetal(294,528,122,4,64,14,8));
+    R.push(colPetal(306,528,58,4,64,14,8));
+    R.push(colBand(516,612,9,3));
+    /* feuillage en couronnes de pétales */
+    for(i=0;i<16;i++) R.push(colPetal(300,238,i*22.5,118,186,38,colPick([3,4,6,5],i)));
+    for(i=0;i<12;i++){ var p=colPolar(300,238,104,i*30+15); R.push(colCircle(p[0],p[1],21,colPick([6,5,3],i))); }
+    for(i=0;i<12;i++) R.push(colPetal(300,238,i*30,52,96,30,colPick([4,6,3,5],i)));
+    R.push(colCircle(300,238,52,5));
+    R.push(colCircle(300,238,28,6));
+    [[-140,120],[-70,158],[20,140],[95,128],[150,92],[-110,60],[120,40],[-30,92],[60,84],[0,180]].forEach(function(s,j){
+      var p=colPolar(300,238,s[1],s[0]);
+      R.push(colCircle(p[0],p[1],11,7));
+    });
+    for(i=0;i<8;i++){
+      var fx=52+i*70;
+      R.push(colCircle(fx,556+(i%2)*22,14,colPick([6,10,1],i)));
+      R.push(colCircle(fx,556+(i%2)*22,6,2));
+    }
+    return {regions:R,deco:["M 84 120 q 12 -12 24 0 q 12 -12 24 0",
+      "M 140 84 q 10 -10 20 0 q 10 -10 20 0"]};
+  }},
+{ id:"montagnes", name:"Montagnes et lune",
+  palette:["#232946","#f4d35e","#ffffff","#5e60ce","#4361ee","#7209b7","#8ecae6","#2a9d8f","#1b4332","#ee6c4d"],
+  build:function(){
+    var R=[colBg(0)], i;
+    [[60,70,11],[140,120,9],[220,60,12],[320,96,9],[90,190,10],[410,52,10],
+     [180,170,9],[540,180,11],[40,280,9],[566,300,10],[262,140,8],[470,120,8]].forEach(function(s,j){
+      R.push(colCircle(s[0],s[1],s[2],colPick([2,1],j)));
+    });
+    R.push(colCircle(492,104,54,1));
+    R.push(colCircle(474,88,13,9));
+    R.push(colCircle(500,128,10,9));
+    R.push(colCircle(522,102,46,0));
+    colTriMesh(R,[356,132],[206,486],[516,486],2,[3,5,4,6],216,2,0);
+    colTriMesh(R,[196,202],[36,486],[356,486],2,[4,3,6,5],272,2,2);
+    colTriMesh(R,[478,248],[356,486],[600,486],2,[5,4,3,6],308,2,1);
+    R.push(colBand(480,524,8,7));
+    R.push(colBand(524,566,8,4));
+    R.push(colBand(566,612,8,3));
+    [[452,502],[486,540],[438,576],[500,592]].forEach(function(e){
+      R.push(colEllipse(e[0],e[1],26,8,1));
+    });
+    [66,128,540].forEach(function(tx,j){
+      for(i=0;i<3;i++){
+        var w=42-i*10, y=486-i*34;
+        R.push(colPoly([[tx-w,y],[tx,y-58],[tx+w,y]],i%2?7:8));
+      }
+      R.push(colPoly([[tx-8,486],[tx+8,486],[tx+8,512],[tx-8,512]],9));
+    });
+    return {regions:R,deco:[]};
+  }},
+{ id:"hibou", name:"Hibou du soir",
+  palette:["#3d348b","#f4d35e","#ffffff","#8b5e34","#b08968","#e6ccb2","#ddb892","#2a9d8f","#ff8fab","#3b2d4d","#ff9e4f","#57cc99"],
+  build:function(){
+    var R=[colBg(0)], i, row;
+    [[70,80,10],[150,52,8],[452,66,9],[536,120,11],[60,210,8],[548,250,9],
+     [210,84,8],[386,48,10],[96,330,8],[520,360,8]].forEach(function(s,j){
+      R.push(colCircle(s[0],s[1],s[2],colPick([2,1],j)));
+    });
+    R.push(colCircle(104,118,46,1));
+    R.push(colCircle(124,104,38,0));
+    R.push(colBand(472,506,7,3));
+    for(i=0;i<6;i++) R.push(colPetal(66+i*94,486,-118+(i%3)*26,4,44,14,colPick([11,7],i)));
+    /* ailes */
+    for(i=0;i<3;i++){
+      R.push(colPetal(222,330,96+i*22,10,132-i*16,30,colPick([7,3,4],i)));
+      R.push(colPetal(378,330,84-i*22,10,132-i*16,30,colPick([7,4,3],i)));
+    }
+    /* corps en écailles */
+    var rows=[[4,292],[6,328],[6,364],[6,400],[5,436],[4,468]];
+    rows.forEach(function(rw,ri){
+      var n=rw[0], y=rw[1], w=40;
+      for(i=0;i<n;i++){
+        var x=300-(n*w)/2+i*w+(ri%2?8:-8);
+        var belly=Math.abs(i-(n-1)/2)<1.2;
+        R.push({d:"M "+x+" "+(y-20)+" H "+(x+w)+" V "+(y+2)
+          +" A "+(w/2)+" "+(w/2)+" 0 0 1 "+x+" "+(y+2)+" Z",
+          c:belly?colPick([5,6],i+ri):colPick([3,4,6,10],i+ri*2),
+          x:x+w/2, y:y-4, s:12});
+      }
+    });
+    /* tête */
+    R.push(colPoly([[228,150],[252,96],[282,140]],3));
+    R.push(colPoly([[372,150],[348,96],[318,140]],3));
+    R.push(colCircle(300,208,98,4));
+    R.push(colCircle(260,204,44,5));
+    R.push(colCircle(340,204,44,5));
+    R.push(colCircle(260,204,19,9));
+    R.push(colCircle(340,204,19,9));
+    R.push(colCircle(266,197,6,2));
+    R.push(colCircle(346,197,6,2));
+    R.push(colPoly([[282,238],[318,238],[300,264]],10));
+    R.push(colEllipse(222,248,17,11,8));
+    R.push(colEllipse(378,248,17,11,8));
+    R.push(colEllipse(262,492,24,12,10));
+    R.push(colEllipse(338,492,24,12,10));
+    return {regions:R,deco:[]};
+  }}
+];
+COL_DESIGNS.forEach(function(design){
+  var built=design.build();
+  design.regions=built.regions;
+  design.deco=built.deco;
+});
+
+function colDesignById(id){
+  for(var i=0;i<COL_DESIGNS.length;i++) if(COL_DESIGNS[i].id===id) return i;
+  return -1;
+}
+function colFilledCount(){
+  return colFilled.filter(Boolean).length;
+}
+function colRemaining(colorIndex){
+  var n=0;
+  colRegions.forEach(function(r,i){ if(r.c===colorIndex&&!colFilled[i]) n++; });
+  return n;
+}
+function colSave(){
+  var design=COL_DESIGNS[colDesign];
+  colSaves[design.id]={
+    filled:colFilled.map(function(f,i){ return f?i:-1; }).filter(function(i){ return i>=0; }),
+    scores:{Flo:colScores.Flo,Sara:colScores.Sara},
+    seconds:colSeconds
+  };
+  var ok=storageSet(COL_SAVE_KEY,colSaves);
+  $("col-save-status").textContent=ok
+    ? "« "+design.name+" » sauvegardé automatiquement sur cet appareil · "
+      +colFilledCount()+"/"+colRegions.length+" zones coloriées."
+    : "La sauvegarde automatique n’a pas pu être enregistrée sur cet appareil.";
+}
+function colLoadDesign(index){
+  colDesign=index;
+  var design=COL_DESIGNS[index];
+  colRegions=design.regions;
+  var save=colSaves[design.id];
+  colFilled=colRegions.map(function(){ return false; });
+  colScores={Flo:0,Sara:0};
+  colSeconds=0;
+  if(save&&Array.isArray(save.filled)){
+    save.filled.forEach(function(i){
+      if(i>=0&&i<colRegions.length) colFilled[i]=true;
+    });
+    var done=colFilledCount();
+    colScores=pzCleanScores(save.scores,colRegions.length,done,liveMyName);
+    colSeconds=Math.max(0,Math.floor(save.seconds||0));
+  }
+  colCelebrated=colFilledCount()>=colRegions.length;
+  colSelected=0;
+  while(colSelected<design.palette.length&&colRemaining(colSelected)===0) colSelected++;
+  if(colSelected>=design.palette.length) colSelected=0;
+  colRender();
+}
+function colRender(){
+  var design=COL_DESIGNS[colDesign];
+  var svg=$("col-svg");
+  var html="";
+  colRegions.forEach(function(r,i){
+    var done=colFilled[i];
+    html+='<path class="col-region'+(done?" done":" todo")+(r.c===colSelected?" sel":"")
+      +'" data-col="'+i+'" d="'+r.d+'"'
+      +(done?' fill="'+design.palette[r.c]+'" style="fill:'+design.palette[r.c]+'"':"")
+      +"></path>";
+  });
+  design.deco.forEach(function(d){
+    html+='<path class="col-deco" d="'+d+'"></path>';
+  });
+  colRegions.forEach(function(r,i){
+    if(!colFilled[i])
+      html+='<text class="col-num" x="'+colRound(r.x)+'" y="'+colRound(r.y)
+        +'" font-size="'+r.s+'">'+(r.c+1)+"</text>";
+  });
+  svg.innerHTML=html;
+  svg.classList.toggle("highlight",colHighlight);
+  svg.setAttribute("aria-label","Coloriage « "+design.name+" » par numéros : "
+    +colFilledCount()+" zones coloriées sur "+colRegions.length);
+  document.querySelectorAll("#col-chooser button").forEach(function(b,i){
+    b.classList.toggle("on",i===colDesign);
+  });
+  colRenderPalette();
+  colStats();
+}
+function colRenderPalette(){
+  var design=COL_DESIGNS[colDesign];
+  var box=$("col-palette");
+  box.innerHTML="";
+  design.palette.forEach(function(color,i){
+    var left=colRemaining(i);
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="col-swatch"+(i===colSelected?" on":"")+(left===0?" finished":"");
+    btn.style.background=color;
+    btn.setAttribute("aria-pressed",i===colSelected?"true":"false");
+    btn.setAttribute("aria-label","Couleur "+(i+1)
+      +(left===0?", terminée":", "+left+" zone"+(left>1?"s":"")+" restante"+(left>1?"s":"")));
+    btn.innerHTML="<span>"+(left===0?"✓":(i+1))+"</span><small>"
+      +(left===0?"fini":left+" zone"+(left>1?"s":""))+"</small>";
+    btn.addEventListener("click",function(){
+      colSelected=i;
+      colRender();
+      $("col-msg").textContent=left===0
+        ? "La couleur "+(i+1)+" est terminée, bravo !"
+        : "Couleur "+(i+1)+" choisie : touche les zones marquées "+(i+1)+".";
+    });
+    box.appendChild(btn);
+  });
+}
+function colStats(){
+  if(!colRegions.length) return;
+  var done=colFilledCount(), total=colRegions.length;
+  var pct=total?Math.round(done/total*100):0;
+  $("col-pct").textContent=pct+"%";
+  $("col-good").textContent=done+"/"+total+" zones";
+  $("col-bar").style.width=pct+"%";
+  $("col-time").textContent=pzTimeFmt(colSeconds);
+  $("col-score-flo").textContent=colScores.Flo;
+  $("col-score-sara").textContent=colScores.Sara;
+  $("col-score-flo-wrap").hidden=!liveConnected&&liveMyName!=="Flo";
+  $("col-score-sara-wrap").hidden=!liveConnected&&liveMyName!=="Sara";
+}
+function colHideCelebration(){ $("col-celebrate").classList.remove("show"); }
+function colCelebrate(withEffects){
+  if(colCelebrated&&$("col-celebrate").classList.contains("show")) return;
+  colCelebrated=true;
+  var design=COL_DESIGNS[colDesign];
+  $("col-celebrate-title").innerHTML=liveConnected
+    ? "Coloriage terminé, Flo <span class=\"heart\">♥</span> Sara&nbsp;!"
+    : "Coloriage terminé, "+liveMyName+"&nbsp;!";
+  var gentle;
+  if(!liveConnected) gentle="Bravo, toutes les zones sont coloriées !";
+  else if(colScores.Flo===colScores.Sara)
+    gentle="Égalité parfaite, autant de zones chacun — beau travail à deux !";
+  else gentle=(colScores.Flo>colScores.Sara?"Flo":"Sara")
+    +" en a colorié un peu plus cette fois — beau travail à deux, de loin comme de près !";
+  $("col-celebrate-sub").textContent="« "+design.name+" » · "
+    +colRegions.length+" zones. "+gentle;
+  $("col-celebrate-time").textContent=pzTimeFmt(colSeconds);
+  $("col-celebrate-flo").textContent=colScores.Flo;
+  $("col-celebrate-sara").textContent=colScores.Sara;
+  $("col-celebrate-flo-box").hidden=!liveConnected&&liveMyName!=="Flo";
+  $("col-celebrate-sara-box").hidden=!liveConnected&&liveMyName!=="Sara";
+  $("col-celebrate-stats").classList.toggle("solo",!liveConnected);
+  $("col-celebrate").classList.add("show");
+  if(withEffects){ jingle(); hearts("col-board-wrap"); }
+  try{ $("col-celebrate-title").focus({preventScroll:true}); }catch(err){}
+}
+function colAfterFill(byRemote){
+  colRender();
+  colSave();
+  if(colFilledCount()>=colRegions.length){
+    colCelebrate(true);
+  }else if(colRemaining(colSelected)===0){
+    /* couleur finie : on propose la suivante automatiquement */
+    var design=COL_DESIGNS[colDesign], next=colSelected;
+    do{ next=(next+1)%design.palette.length; }while(colRemaining(next)===0);
+    colSelected=next;
+    colRender();
+    if(!byRemote)
+      $("col-msg").textContent="Couleur terminée ! On continue avec la couleur "+(next+1)+".";
+  }
+}
+function colTryFill(index){
+  var region=colRegions[index];
+  if(!region) return;
+  if(colFilled[index]){
+    $("col-msg").textContent="Cette zone est déjà coloriée.";
+    return;
+  }
+  if(region.c!==colSelected){
+    var el=$("col-svg").querySelector('[data-col="'+index+'"]');
+    if(el){
+      el.classList.remove("wrong");
+      void el.getBoundingClientRect();
+      el.classList.add("wrong");
+    }
+    beep(220,0.14,0,0.08);
+    $("col-msg").textContent="Cette zone attend le numéro "+(region.c+1)
+      +" — tu as choisi la couleur "+(colSelected+1)+".";
+    return;
+  }
+  colFilled[index]=true;
+  colScores[liveMyName]++;
+  var done=colFilledCount();
+  beep(520+Math.round(420*done/colRegions.length),0.16,0,0.12);
+  $("col-msg").textContent=done>=colRegions.length
+    ? "Dernière zone coloriée !"
+    : "Bien vu ! "+done+"/"+colRegions.length+" zones coloriées.";
+  colAfterFill(false);
+  if(liveConnected){
+    liveSend({type:"color-fill",design:COL_DESIGNS[colDesign].id,index:index,
+      by:liveMyName,seconds:colSeconds,
+      scores:{Flo:colScores.Flo,Sara:colScores.Sara}});
+  }
+}
+function colApplyFill(data){
+  if(data.design!==COL_DESIGNS[colDesign].id){
+    liveSend({type:"color-request"});
+    return;
+  }
+  var index=Math.floor(data.index);
+  if(!(index>=0&&index<colRegions.length)) return;
+  if(data.seconds>=0) colSeconds=Math.max(colSeconds,Math.floor(data.seconds));
+  if(colFilled[index]){ colStats(); return; }
+  colFilled[index]=true;
+  var by=(data.by==="Flo"||data.by==="Sara")?data.by:(liveRemoteName||liveOtherName());
+  if(data.scores&&typeof data.scores==="object"){
+    var incoming=pzCleanScores(data.scores,colRegions.length,colFilledCount(),by);
+    colScores.Flo=Math.max(colScores.Flo,incoming.Flo);
+    colScores.Sara=Math.min(colRegions.length-colScores.Flo,
+      Math.max(colScores.Sara,incoming.Sara));
+  }else{
+    colScores[by]++;
+  }
+  beep(660,0.12,0,0.07);
+  $("col-msg").textContent=by+" vient de colorier une zone · "
+    +colFilledCount()+"/"+colRegions.length+" zones.";
+  colAfterFill(true);
+}
+function colBroadcastSnapshot(reason){
+  if(!liveConnected) return false;
+  return liveSend({type:"color-snapshot",reason:reason||"sync",
+    design:COL_DESIGNS[colDesign].id,
+    filled:colFilled.map(function(f,i){ return f?i:-1; }).filter(function(i){ return i>=0; }),
+    scores:{Flo:colScores.Flo,Sara:colScores.Sara},
+    seconds:colSeconds});
+}
+function colApplySnapshot(data){
+  var index=colDesignById(data.design);
+  if(index<0||!Array.isArray(data.filled)) return;
+  var design=COL_DESIGNS[index];
+  colDesign=index;
+  colRegions=design.regions;
+  colFilled=colRegions.map(function(){ return false; });
+  data.filled.forEach(function(i){
+    if(i>=0&&i<colRegions.length) colFilled[Math.floor(i)]=true;
+  });
+  var done=colFilledCount();
+  colScores=pzCleanScores(data.scores,colRegions.length,done,liveRemoteName||liveOtherName());
+  colSeconds=Math.max(0,Math.floor(data.seconds||0));
+  colCelebrated=done>=colRegions.length;
+  if(colRemaining(colSelected)===0&&done<colRegions.length){
+    colSelected=0;
+    while(colSelected<design.palette.length&&colRemaining(colSelected)===0) colSelected++;
+  }
+  colHideCelebration();
+  colRender();
+  colSave();
+  var who=liveRemoteName||liveOtherName();
+  if(data.reason==="design")
+    liveAddChat("",who+" a choisi le coloriage « "+design.name+" ».","system");
+  if(data.reason==="restart")
+    liveAddChat("",who+" a recommencé le coloriage « "+design.name+" ».","system");
+  $("col-msg").textContent=done>=colRegions.length
+    ? "« "+design.name+" » est déjà terminé : choisis un autre dessin ou recommence-le."
+    : "Coloriage synchronisé avec "+who+" : "+done+"/"+colRegions.length+" zones coloriées.";
+  if(done>=colRegions.length&&data.reason==="join") colCelebrate(false);
+}
+function colSelectDesign(index,broadcast){
+  if(index===colDesign&&broadcast) return;
+  colHideCelebration();
+  colLoadDesign(index);
+  colSave();
+  $("col-msg").textContent=colFilledCount()>=colRegions.length
+    ? "« "+COL_DESIGNS[index].name+" » est déjà terminé : recommence-le ou choisis un autre dessin."
+    : "« "+COL_DESIGNS[index].name+" » : choisis une couleur, puis touche les zones du même numéro.";
+  if(broadcast) colBroadcastSnapshot("design");
+}
+function colRestart(){
+  colFilled=colRegions.map(function(){ return false; });
+  colScores={Flo:0,Sara:0};
+  colSeconds=0;
+  colCelebrated=false;
+  colSelected=0;
+  while(colSelected<COL_DESIGNS[colDesign].palette.length
+      &&colRemaining(colSelected)===0) colSelected++;
+  colHideCelebration();
+  colRender();
+  colSave();
+  $("col-msg").textContent="Dessin recommencé : à vos couleurs !";
+  colBroadcastSnapshot("restart");
+}
+/* Curseur de l'autre sur le dessin, en position relative (0 à 1) :
+   il reste au bon endroit même si chacun a un zoom différent. */
+function colShowRemoteCursor(x,y){
+  var el=$("col-remote-cursor");
+  el.style.left=(Math.max(0,Math.min(1,x))*100)+"%";
+  el.style.top=(Math.max(0,Math.min(1,y))*100)+"%";
+  el.style.color=liveRemoteColor();
+  $("col-remote-cursor-name").textContent=liveRemoteName||liveOtherName();
+  el.classList.add("show");
+  clearTimeout(colCursorHideTimer);
+  colCursorHideTimer=setTimeout(colHideRemoteCursor,4000);
+}
+function colHideRemoteCursor(){
+  clearTimeout(colCursorHideTimer); colCursorHideTimer=null;
+  var el=$("col-remote-cursor");
+  if(el) el.classList.remove("show");
+}
+
+/* ---------- navigation puzzle ⇄ coloriage + menu « ⋯ » ---------- */
+function showGame(game,broadcast){
+  if(game!=="puzzle"&&game!=="coloriage") return;
+  var changed=game!==currentGame;
+  currentGame=game;
+  $("panel-puzzle").hidden=game!=="puzzle";
+  $("panel-coloriage").hidden=game!=="coloriage";
+  $("pz-resume").style.display=game==="puzzle"?"":"none";
+  updateMenu();
+  if(game==="puzzle"){
+    /* le plateau retrouve sa taille après avoir été caché */
+    requestAnimationFrame(function(){
+      if(!pzPieces.length) return;
+      if(pzCamTouched){ pzApplyCam(); pzSharpenSoon(); }
+      else pzFitBoard();
+    });
+  }else{
+    colStats();
+  }
+  if(changed){
+    var target=game==="coloriage"?$("panel-coloriage"):$("pz-scroll");
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+    if(broadcast&&liveConnected) liveSend({type:"game-view",game:game});
+  }
+}
+function updateMenu(){
+  var puzzle=$("menu-puzzle"), coloriage=$("menu-coloriage");
+  if(!puzzle||!coloriage) return;
+  puzzle.classList.toggle("on",currentGame==="puzzle");
+  coloriage.classList.toggle("on",currentGame==="coloriage");
+  $("menu-dot").classList.toggle("online",!!liveConnected);
+  $("menu-salon-sub").textContent=liveConnected
+    ? (liveRemoteName||liveOtherName())+" est là — présence et discussion"
+    : "Présence et discussion";
+  $("menu-sound-label").textContent=soundOn?"Son : oui":"Son : non";
+}
+function setSound(on){
+  soundOn=!!on;
+  $("pz-sound").textContent=soundOn?"Son : oui":"Son : non";
+  $("col-sound").textContent=soundOn?"Son : oui":"Son : non";
+  updateMenu();
+  if(soundOn) beep(660,0.14);
+}
+function menuSetOpen(open){
+  $("menu-pop").classList.toggle("show",open);
+  $("menu-btn").setAttribute("aria-expanded",open?"true":"false");
+  if(open) updateMenu();
+}
+$("menu-btn").addEventListener("click",function(ev){
+  ev.stopPropagation();
+  menuSetOpen(!$("menu-pop").classList.contains("show"));
+});
+document.addEventListener("click",function(ev){
+  if(!$("menu-pop").contains(ev.target)) menuSetOpen(false);
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"){
+    menuSetOpen(false);
+    if($("col-celebrate").classList.contains("show")) colHideCelebration();
+  }
+});
+$("menu-puzzle").addEventListener("click",function(){
+  menuSetOpen(false);
+  showGame("puzzle",true);
+});
+$("menu-coloriage").addEventListener("click",function(){
+  menuSetOpen(false);
+  showGame("coloriage",true);
+});
+$("menu-salon").addEventListener("click",function(){
+  menuSetOpen(false);
+  liveSetOpen(true);
+  $("live").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("menu-sound").addEventListener("click",function(){ setSound(!soundOn); });
+
+/* ---------- coloriage : interactions ---------- */
+$("col-puzzle").addEventListener("click",function(){ showGame("puzzle",true); });
+$("col-svg").addEventListener("click",function(ev){
+  var target=ev.target;
+  if(target&&target.getAttribute&&target.getAttribute("data-col")!==null)
+    colTryFill(parseInt(target.getAttribute("data-col"),10));
+});
+$("col-svg").addEventListener("pointermove",function(ev){
+  if(!liveConnected) return;
+  var now=Date.now();
+  if(now-colLastCursorSent<50) return;
+  colLastCursorSent=now;
+  var rect=$("col-svg").getBoundingClientRect();
+  if(!rect.width||!rect.height) return;
+  liveSend({type:"color-cursor",
+    x:(ev.clientX-rect.left)/rect.width,
+    y:(ev.clientY-rect.top)/rect.height});
+});
+$("col-svg").addEventListener("pointerleave",function(){
+  if(liveConnected) liveSend({type:"color-cursor-hide"});
+});
+$("col-highlight").addEventListener("click",function(){
+  colHighlight=!colHighlight;
+  this.textContent="Montrer les zones : "+(colHighlight?"oui":"non");
+  this.setAttribute("aria-pressed",colHighlight?"true":"false");
+  colRender();
+});
+function colApplyZoom(){
+  $("col-inner").style.width=(colZoom*100)+"%";
+}
+$("col-zoom-in").addEventListener("click",function(){
+  colZoom=Math.min(2.75,colZoom+0.25); colApplyZoom();
+});
+$("col-zoom-out").addEventListener("click",function(){
+  colZoom=Math.max(1,colZoom-0.25); colApplyZoom();
+});
+$("col-zoom-reset").addEventListener("click",function(){
+  colZoom=1; colApplyZoom();
+  $("col-scroll").scrollTo({top:0,left:0});
+});
+$("col-sound").addEventListener("click",function(){ setSound(!soundOn); });
+$("col-restart").addEventListener("click",function(){
+  var btn=this;
+  if(!colRestartArmed){
+    colRestartArmed=true;
+    btn.textContent="Sûr ? Tout effacer et recommencer";
+    clearTimeout(colRestartTimer);
+    colRestartTimer=setTimeout(function(){
+      colRestartArmed=false;
+      btn.textContent="Recommencer ce dessin";
+    },3500);
+    return;
+  }
+  clearTimeout(colRestartTimer);
+  colRestartArmed=false;
+  btn.textContent="Recommencer ce dessin";
+  colRestart();
+});
+$("col-celebrate-admire").addEventListener("click",colHideCelebration);
+$("col-celebrate-puzzle").addEventListener("click",function(){
+  colHideCelebration();
+  showGame("puzzle",true);
+});
+$("col-celebrate-new").addEventListener("click",function(){
+  colHideCelebration();
+  $("col-choose-title").scrollIntoView({behavior:"smooth",block:"start"});
+});
+/* vignettes des dessins : l'image finie en miniature */
+(function colBuildChooser(){
+  var box=$("col-chooser");
+  COL_DESIGNS.forEach(function(design,index){
+    var btn=document.createElement("button");
+    btn.type="button";
+    var paths=design.regions.map(function(r){
+      return '<path class="col-thumb-region" d="'+r.d+'" fill="'+design.palette[r.c]+'"></path>';
+    }).join("");
+    btn.innerHTML='<svg viewBox="0 0 600 600" aria-hidden="true">'+paths+"</svg>"
+      +design.name;
+    btn.addEventListener("click",function(){ colSelectDesign(index,true); });
+    box.appendChild(btn);
+  });
+})();
+colLoadDesign(0);
+colSave();
+setInterval(function(){
+  if(currentGame!=="coloriage") return;
+  if(colFilledCount()===0||colFilledCount()>=colRegions.length) return;
+  colSeconds++;
+  $("col-time").textContent=pzTimeFmt(colSeconds);
+  if(colSeconds%5===0) colSave();
+},1000);
+updateMenu();
+
 
 /* ================= COMPTE À REBOURS ================= */
 function renderCountdown(){
