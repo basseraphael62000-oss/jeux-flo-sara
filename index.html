@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#17101c" />
 <link rel="icon" href="data:," />
-<title>Jeux Flo et Sara — puzzle, coloriage et quiz à deux</title>
+<title>Jeux Flo et Sara — puzzle, coloriage, quiz et Murdoku à deux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -644,6 +644,171 @@
     .quiz-progress i{transition:none}
   }
 
+  /* ---------- Murdoku : enquête logique à deux ---------- */
+  .murdoku-stage{
+    position:relative; overflow:hidden; max-width:920px; margin:0 auto;
+    background:
+      radial-gradient(circle at 8% 0%, rgba(255,194,75,.18), transparent 38%),
+      radial-gradient(circle at 96% 12%, rgba(167,139,250,.2), transparent 36%),
+      linear-gradient(165deg,var(--card2),var(--card) 58%,#241631);
+    border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow);
+    padding:20px 22px 26px;
+  }
+  .mk-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .mk-title{font-size:clamp(1.55rem,5vw,2.25rem); font-weight:800}
+  .mk-title .heart{color:var(--sun)}
+  .mk-stats{display:flex; gap:9px; flex-wrap:wrap; margin-left:auto}
+  .mk-stat{
+    display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px;
+    background:rgba(23,16,28,.55); border:1px solid var(--line); font-weight:900;
+  }
+  .mk-stat b{font-family:"Baloo 2",sans-serif; font-size:1.15rem; line-height:1; color:var(--sun)}
+  .mk-subtitle{color:var(--muted); font-weight:900; margin:4px 0 12px}
+  .mk-presence{padding:11px 15px; border-radius:16px; background:var(--pastel4); font-weight:900; margin:0 0 14px}
+  .mk-presence.online{background:var(--pastel2)}
+  .mk-chooser{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px}
+  .mk-chip{
+    border:1px solid var(--line); background:rgba(23,16,28,.5); color:var(--muted);
+    border-radius:999px; padding:8px 14px; font-weight:900; font-size:.94rem; min-height:44px;
+  }
+  .mk-chip.on{background:var(--sun); color:#3a2a05; border-color:var(--sun)}
+  .mk-chip .mk-done{color:var(--teal); font-weight:900}
+  .mk-chip.on .mk-done{color:#0b6e64}
+  .mk-story{
+    background:rgba(23,16,28,.48); border:1px solid rgba(255,255,255,.1);
+    border-radius:20px; padding:16px 18px; margin:0 0 18px;
+  }
+  .mk-story p{margin:0 0 10px; font-weight:800; font-size:1.05rem}
+  .mk-rules{margin:0; padding:0; list-style:none; display:grid; gap:5px; color:var(--muted); font-weight:800; font-size:.96rem}
+  .mk-rules li{padding-left:24px; position:relative}
+  .mk-rules li::before{content:"🔎"; position:absolute; left:0; font-size:.85rem}
+  .mk-rules b{color:var(--ink)}
+  .mk-layout{display:grid; grid-template-columns:minmax(0,540px) minmax(0,1fr); gap:20px; align-items:start}
+  .mk-tray{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px}
+  .mk-person{
+    display:flex; align-items:center; gap:9px; border:2px solid var(--line);
+    background:rgba(23,16,28,.55); color:var(--ink); border-radius:999px;
+    padding:6px 14px 6px 7px; font-weight:900; min-height:52px; text-align:left;
+  }
+  .mk-person small{display:block; color:var(--muted); font-weight:800; font-size:.78rem; line-height:1.1}
+  .mk-person.selected{border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .mk-person.placed{opacity:.62}
+  .mk-avatar{
+    width:38px; height:38px; border-radius:50%; flex:none;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:.92rem; line-height:1; color:#fff;
+    border:2px solid rgba(255,255,255,.55); text-shadow:0 1px 3px rgba(0,0,0,.45);
+  }
+  .mk-avatar.victim{background:#6f6178 !important}
+  .mk-instruction{color:var(--muted); font-weight:800; margin:2px 0 12px; min-height:1.45em}
+  .mk-tools{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 12px}
+  .mk-tools .seg button{min-height:44px}
+  .mk-clear-notes{margin-left:auto; min-height:44px; padding:8px 14px; font-size:.92rem}
+  .mk-board{
+    display:grid; grid-template-columns:repeat(var(--mk-n,4),1fr);
+    border:3px solid rgba(247,238,245,.6); border-radius:18px; overflow:hidden;
+    box-shadow:0 18px 40px rgba(0,0,0,.4); background:#241631;
+  }
+  .mk-cell{
+    position:relative; aspect-ratio:1; min-height:0; border:none; padding:0;
+    border-right:1px solid rgba(255,255,255,.09); border-bottom:1px solid rgba(255,255,255,.09);
+    color:var(--ink); font-family:inherit;
+  }
+  .mk-cell.mk-bt{border-top:3px solid rgba(247,238,245,.55)}
+  .mk-cell.mk-bl{border-left:3px solid rgba(247,238,245,.55)}
+  .mk-cell.mk-br{border-right:3px solid rgba(247,238,245,.55)}
+  .mk-cell.mk-bb{border-bottom:3px solid rgba(247,238,245,.55)}
+  .mk-room-0{background:#5b2a3d} .mk-room-1{background:#17524a}
+  .mk-room-2{background:#5c4718} .mk-room-3{background:#43306b}
+  .mk-room-4{background:#274b73} .mk-room-5{background:#2e5233}
+  .mk-room-label{
+    position:absolute; bottom:3px; left:5px; z-index:3; max-width:94%;
+    text-shadow:0 1px 4px rgba(0,0,0,.8);
+    font-size:min(.62rem,2.1vw); font-weight:900; letter-spacing:.02em; text-transform:uppercase;
+    color:rgba(255,255,255,.75); white-space:nowrap; overflow:hidden; pointer-events:none;
+  }
+  .mk-object{
+    position:absolute; right:3px; bottom:1px; z-index:1; pointer-events:none;
+    font-size:clamp(14px,3.6vw,21px); line-height:1; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
+  }
+  .mk-note{
+    position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center;
+    font-size:clamp(20px,5vw,30px); font-weight:900; color:rgba(255,255,255,.5); pointer-events:none;
+  }
+  .mk-token{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2;
+    width:72%; height:72%; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; line-height:1; font-size:clamp(15px,4.2vw,24px);
+    color:#fff; border:3px solid rgba(255,255,255,.8);
+    box-shadow:0 6px 16px rgba(0,0,0,.45); text-shadow:0 1px 3px rgba(0,0,0,.5);
+    pointer-events:none;
+  }
+  .mk-token.victim{background:#6f6178 !important; border-style:dashed}
+  .mk-token .mk-victim-x{
+    position:absolute; top:-9px; right:-7px; width:22px; height:22px; border-radius:50%;
+    background:#17101c; color:#ffb3c2; border:2px solid #ffb3c2;
+    display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:900;
+  }
+  .mk-token .mk-by-dot{
+    position:absolute; bottom:-3px; right:-3px; width:15px; height:15px; border-radius:50%;
+    border:2px solid #fff;
+  }
+  .mk-by-dot.flo{background:var(--teal)} .mk-by-dot.sara{background:var(--coral)}
+  .mk-cell.conflict{box-shadow:inset 0 0 0 3px var(--sun)}
+  .mk-cell.selected-cell .mk-token{box-shadow:0 0 0 4px rgba(255,255,255,.65),0 6px 16px rgba(0,0,0,.45)}
+  .mk-msg{
+    margin:14px 0 0; padding:13px 16px; border-radius:16px; font-weight:900;
+    background:var(--pastel3); min-height:52px; display:flex; align-items:center;
+  }
+  .mk-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .mk-actions .btn{min-height:52px; flex:1 1 auto}
+  .mk-clues{
+    background:rgba(23,16,28,.48); border:1px solid rgba(255,255,255,.1);
+    border-radius:20px; padding:16px 18px;
+  }
+  .mk-clues h3{font-size:1.3rem; font-weight:800; margin-bottom:10px}
+  .mk-clues ol{margin:0; padding-left:24px; display:grid; gap:9px}
+  .mk-clues li{font-weight:800; color:var(--muted)}
+  .mk-clues li b{color:var(--ink)}
+  .mk-clues li.ok{color:#9be8d8}
+  .mk-legend{margin:14px 0 0; color:var(--muted); font-weight:800; font-size:.92rem}
+  .mk-accuse,.mk-solved{
+    margin:0 0 16px; border-radius:20px; padding:18px; text-align:center;
+  }
+  .mk-accuse{background:var(--pastel1); border:1px solid var(--coral)}
+  .mk-solved{background:var(--pastel2); border:1px solid var(--teal)}
+  .mk-accuse h3,.mk-solved h3{font-size:clamp(1.4rem,4.5vw,1.9rem); font-weight:800; margin-bottom:8px}
+  .mk-accuse p,.mk-solved p{color:var(--muted); font-weight:800; margin:0 0 14px}
+  .mk-solved p{color:var(--ink)}
+  .mk-accuse-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .mk-accuse-btn{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    border:2px solid var(--line); background:rgba(23,16,28,.55); color:var(--ink);
+    border-radius:16px; padding:10px; font-weight:900; min-height:58px;
+  }
+  .mk-accuse-btn:hover{border-color:var(--coral)}
+  .mk-solved-stats{display:flex; gap:9px; flex-wrap:wrap; justify-content:center; margin:0 0 14px}
+  .mk-solved-stats .mk-stat b{color:var(--teal)}
+  .mk-solved .mk-actions{justify-content:center}
+  .murdoku-tip{max-width:920px; margin:14px auto 0}
+  @media (max-width:820px){
+    .mk-layout{grid-template-columns:1fr}
+    .mk-stats{margin-left:0}
+  }
+  @media (max-width:640px){
+    .murdoku-stage{margin:0 27px; padding:17px 15px 22px; border-radius:24px}
+    .murdoku-tip{margin-left:27px; margin-right:27px}
+    .mk-person{padding:5px 11px 5px 6px; font-size:.94rem}
+    .mk-avatar{width:34px; height:34px}
+    .mk-actions .btn{flex:1 1 100%}
+    .mk-accuse-grid{grid-template-columns:1fr}
+    .mk-clear-notes{margin-left:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .mk-token{transition:none}
+  }
+
   /* ---------- Petit menu « ⋯ » ---------- */
   .menu-wrap{position:fixed; z-index:200; top:10px; right:12px}
   .menu-btn{
@@ -974,6 +1139,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.8 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6Z"/><path d="M9.8 10.2a2.3 2.3 0 1 1 3.4 2c-.7.3-1.2.8-1.2 1.8"/><path d="M12 17h.01"/></svg>
       <span>Quiz<small>« Tu me connais ? » à deux</small></span>
     </button>
+    <button type="button" role="menuitem" id="menu-murdoku">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m21 21-5.6-5.6"/></svg>
+      <span>Murdoku<small>Enquête logique, démasquez le coupable</small></span>
+    </button>
     <button type="button" role="menuitem" id="menu-salon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
       <span>Salon<small id="menu-salon-sub">Présence et discussion</small></span>
@@ -1039,12 +1208,13 @@
     <div class="hero-text">
       <h1>Flo <span class="heart">♥</span> Sara</h1>
       <div class="route">Arras ⇄ Salou · vos jeux à deux</div>
-      <p>Un vrai puzzle à pièces qui s’emboîtent, en 100 ou 500 pièces, un coloriage adulte par numéros — que des rosaces et des paysages — et un quiz «&nbsp;Tu me connais&nbsp;?&nbsp;», à faire ensemble, même de loin.</p>
-      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée, chaque zone coloriée et chaque réponse du quiz apparaissent au bon moment sur l’autre écran&nbsp;!</div>
+      <p>Un vrai puzzle à pièces qui s’emboîtent, en 100 ou 500 pièces, un coloriage adulte par numéros — que des rosaces et des paysages — un quiz «&nbsp;Tu me connais&nbsp;?&nbsp;» et un Murdoku — une enquête logique où l’on place les suspects pour démasquer le coupable — à faire ensemble, même de loin.</p>
+      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée, chaque zone coloriée, chaque réponse du quiz et chaque suspect placé au Murdoku apparaissent au bon moment sur l’autre écran&nbsp;!</div>
       <div class="row">
         <button type="button" class="btn hero-cta" id="hero-puzzle">Jouer au puzzle ↓</button>
         <button type="button" class="btn alt hero-cta" id="hero-coloriage">Coloriage</button>
         <button type="button" class="btn ghost hero-cta" id="hero-quiz">❤️ Quiz « Tu me connais ? »</button>
+        <button type="button" class="btn ghost hero-cta" id="hero-murdoku">🔎 Murdoku</button>
         <button type="button" class="btn ghost hero-cta" id="hero-photo">Puzzle avec ma photo</button>
         <button type="button" class="btn ghost hero-cta" id="hero-daily">⭐ Puzzle du jour</button>
       </div>
@@ -1061,9 +1231,9 @@
       </div>
       <button type="button" class="btn alt live-toggle" id="live-toggle" aria-expanded="false" aria-controls="live-body">Ouvrir</button>
     </div>
-    <p class="live-teaser">Crée une salle, envoie le code à l’autre, et jouez au même puzzle, au même coloriage ou au quiz « Tu me connais ? » en direct, avec discussion.</p>
+    <p class="live-teaser">Crée une salle, envoie le code à l’autre, et jouez au même puzzle, au même coloriage, au quiz « Tu me connais ? » ou au Murdoku en direct, avec discussion.</p>
     <div class="live-body" id="live-body">
-    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous jouez <strong>exactement au même jeu</strong>&nbsp;: chaque pièce attrapée, déplacée et posée, et chaque zone coloriée, apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct. Le bouton «&nbsp;Coloriage&nbsp;» vous emmène tous les deux sur le coloriage, le bouton «&nbsp;Puzzle&nbsp;» vous ramène tous les deux au puzzle, et le quiz «&nbsp;Tu me connais&nbsp;?&nbsp;» synchronise vos questions, vos réponses secrètes et vos scores. L’onglet «&nbsp;❤️ Réagir&nbsp;» à gauche envoie un cœur ou un emoji qui apparaît en grand, animé, sur l’écran de l’autre.</p>
+    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous jouez <strong>exactement au même jeu</strong>&nbsp;: chaque pièce attrapée, déplacée et posée, et chaque zone coloriée, apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct. Le bouton «&nbsp;Coloriage&nbsp;» vous emmène tous les deux sur le coloriage, le bouton «&nbsp;Puzzle&nbsp;» vous ramène tous les deux au puzzle, le quiz «&nbsp;Tu me connais&nbsp;?&nbsp;» synchronise vos questions, vos réponses secrètes et vos scores, et le Murdoku synchronise la grille d’enquête, les suspects placés, les ✕ de réflexion et l’accusation du coupable. L’onglet «&nbsp;❤️ Réagir&nbsp;» à gauche envoie un cœur ou un emoji qui apparaît en grand, animé, sur l’écran de l’autre.</p>
 
     <div class="row live-name">
       <strong>Je suis&nbsp;:</strong>
@@ -1374,6 +1544,14 @@
       <div id="quiz-content"></div>
     </div>
     <p class="tip quiz-tip">À chaque manche, la question parle de l’un de vous deux : celui ou celle dont on parle donne sa vraie réponse en secret, l’autre devine ce qui va être répondu. Quand les deux réponses sont verrouillées, elles se révèlent en même temps. Si ça correspond, un point tout doux pour celui ou celle qui a deviné. Les questions sont tirées au hasard dans une grande banque, sans répétition pendant la partie, et le jeu se souvient de celles déjà jouées pour éviter de retomber souvent sur les mêmes.</p>
+  </section>
+
+  <!-- ============ MURDOKU : ENQUÊTE LOGIQUE À DEUX ============ -->
+  <section class="panel" id="panel-murdoku" aria-label="Murdoku, enquête logique à deux" hidden>
+    <div class="murdoku-stage" id="murdoku-stage">
+      <div id="murdoku-content"></div>
+    </div>
+    <p class="tip murdoku-tip">Le Murdoku se joue comme une enquête de logique&nbsp;: placez chaque personnage sur la grille, un seul par ligne et par colonne, en suivant les indices. Le coupable était seul avec la victime dans une pièce, tous les innocents avaient un témoin. Touchez un personnage puis une case pour le placer, touchez un personnage sur la grille pour le reprendre, et utilisez le mode «&nbsp;✕ Éliminer&nbsp;» pour marquer les cases impossibles pendant que vous réfléchissez. «&nbsp;Vérifier en douceur&nbsp;» dit combien d’indices sont respectés sans révéler la solution, et le «&nbsp;Coup de pouce&nbsp;» place un personnage au bon endroit quand vous bloquez. Dans le salon en direct, vous enquêtez sur exactement la même grille&nbsp;: placements, ✕, vérification et accusation apparaissent tout de suite sur l’autre écran, avec un petit point turquoise pour Flo et rose pour Sara sur les personnages placés.</p>
   </section>
 
   <section class="countdown" aria-label="Compte à rebours avant de vous voir">
@@ -1719,6 +1897,7 @@ function liveCleanupPeer(){
   if(livePeer){ try{ livePeer.destroy(); }catch(err){} livePeer=null; }
   liveRole=""; liveCode=""; liveRemoteName=""; liveAwaitingSnapshot=false;
   if(typeof quizRender==="function") quizRender();
+    if(typeof murdokuRender==="function") murdokuRender();
   $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
   $("live-room-code").classList.remove("show");
   $("live-code").textContent="";
@@ -1951,7 +2130,7 @@ function liveHandleData(data){
   if(data.type==="hello"||data.type==="welcome"){
     liveRemoteName=liveCleanName(data.name);
     liveSetPresence("online",liveRemoteName+" est là !");
-    liveSetStatus(liveRemoteName+" est là avec toi. Vous pouvez discuter, faire le même puzzle, le même coloriage et le quiz ensemble.");
+    liveSetStatus(liveRemoteName+" est là avec toi. Vous pouvez discuter, faire le même puzzle, le même coloriage, le quiz et le Murdoku ensemble.");
     if(liveRole==="host"&&data.type==="hello"&&liveConn&&!liveConn._liveWelcomed){
       liveConn._liveWelcomed=true;
       liveSend({type:"welcome",name:liveMyName});
@@ -1961,6 +2140,7 @@ function liveHandleData(data){
       liveAddChat("",liveRemoteName+" vient d’entrer dans la salle.","system");
     }
     if(typeof quizSyncOnConnect==="function") quizSyncOnConnect(data.type);
+    if(typeof murdokuSyncOnConnect==="function") murdokuSyncOnConnect();
     return;
   }
   if(data.type==="reaction"){
@@ -1999,16 +2179,20 @@ function liveHandleData(data){
     return;
   }
   if(data.type==="cursor-hide"){ liveHideRemoteCursor(); return; }
-  if(data.type==="game-view"&&(data.game==="puzzle"||data.game==="coloriage"||data.game==="quiz")){
+  if(data.type==="game-view"&&(data.game==="puzzle"||data.game==="coloriage"||data.game==="quiz"||data.game==="murdoku")){
     if(data.game!==currentGame){
       showGame(data.game,false);
       liveAddChat("",liveRemoteName+" vous a emmenés sur "
-        +(data.game==="coloriage"?"le coloriage":data.game==="quiz"?"le quiz « Tu me connais ? »":"le puzzle")+".","system");
+        +(data.game==="coloriage"?"le coloriage":data.game==="quiz"?"le quiz « Tu me connais ? »":data.game==="murdoku"?"le Murdoku":"le puzzle")+".","system");
     }
     return;
   }
   if(data.type.indexOf("quiz-")===0){
     if(typeof quizHandleData==="function") quizHandleData(data);
+    return;
+  }
+  if(data.type.indexOf("murdoku-")===0){
+    if(typeof murdokuHandleData==="function") murdokuHandleData(data);
     return;
   }
   if(data.type==="color-snapshot"){ colApplySnapshot(data); return; }
@@ -2038,6 +2222,7 @@ function liveSetupConnection(conn){
     liveConnected=true;
     pzStats(); colStats();
     if(typeof quizRender==="function") quizRender();
+    if(typeof murdokuRender==="function") murdokuRender();
     liveLastSeen=Date.now();
     liveStartHeartbeat();
     $("live-chat").classList.add("show");
@@ -2065,6 +2250,7 @@ function liveSetupConnection(conn){
     liveHideRemoteCursor();
     colHideRemoteCursor(); colStats();
     if(typeof quizRender==="function") quizRender();
+    if(typeof murdokuRender==="function") murdokuRender();
     liveStopHeartbeat();
     $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
     $("live-go-puzzle").hidden=true;
@@ -2170,6 +2356,7 @@ document.querySelectorAll("[data-live-name]").forEach(function(btn){
     pzStats(); /* en solo, le compteur affiche le prénom choisi */
     colStats();
     if(typeof quizRender==="function") quizRender();
+    if(typeof murdokuRender==="function") murdokuRender();
     if(liveConnected) liveSend({type:"hello",name:liveMyName});
     else if(liveRole==="host") liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
   });
@@ -5339,16 +5526,19 @@ function colHideRemoteCursor(){
 
 /* ---------- navigation puzzle ⇄ coloriage + menu « ⋯ » ---------- */
 function showGame(game,broadcast){
-  if(game!=="puzzle"&&game!=="coloriage"&&game!=="quiz") return;
+  if(game!=="puzzle"&&game!=="coloriage"&&game!=="quiz"&&game!=="murdoku") return;
   var changed=game!==currentGame;
   currentGame=game;
   $("panel-puzzle").hidden=game!=="puzzle";
   $("panel-coloriage").hidden=game!=="coloriage";
   $("panel-quiz").hidden=game!=="quiz";
+  $("panel-murdoku").hidden=game!=="murdoku";
   $("pz-resume").style.display=game==="puzzle"?"":"none";
   updateMenu();
   if(game==="quiz"){
     if(typeof quizRender==="function") quizRender();
+  }else if(game==="murdoku"){
+    if(typeof murdokuRender==="function") murdokuRender();
   }else if(game==="puzzle"){
     /* le plateau retrouve sa taille après avoir été caché */
     requestAnimationFrame(function(){
@@ -5363,17 +5553,18 @@ function showGame(game,broadcast){
     });
   }
   if(changed){
-    var target=game==="coloriage"?$("panel-coloriage"):game==="quiz"?$("panel-quiz"):$("pz-scroll");
+    var target=game==="coloriage"?$("panel-coloriage"):game==="quiz"?$("panel-quiz"):game==="murdoku"?$("panel-murdoku"):$("pz-scroll");
     target.scrollIntoView({behavior:"smooth",block:"start"});
     if(broadcast&&liveConnected) liveSend({type:"game-view",game:game});
   }
 }
 function updateMenu(){
-  var puzzle=$("menu-puzzle"), coloriage=$("menu-coloriage"), quiz=$("menu-quiz");
-  if(!puzzle||!coloriage||!quiz) return;
+  var puzzle=$("menu-puzzle"), coloriage=$("menu-coloriage"), quiz=$("menu-quiz"), murdokuBtn=$("menu-murdoku");
+  if(!puzzle||!coloriage||!quiz||!murdokuBtn) return;
   puzzle.classList.toggle("on",currentGame==="puzzle");
   coloriage.classList.toggle("on",currentGame==="coloriage");
   quiz.classList.toggle("on",currentGame==="quiz");
+  murdokuBtn.classList.toggle("on",currentGame==="murdoku");
   $("menu-dot").classList.toggle("online",!!liveConnected);
   $("menu-salon-sub").textContent=liveConnected
     ? (liveRemoteName||liveOtherName())+" est là — présence et discussion"
@@ -5416,6 +5607,10 @@ $("menu-coloriage").addEventListener("click",function(){
 $("menu-quiz").addEventListener("click",function(){
   menuSetOpen(false);
   showGame("quiz",true);
+});
+$("menu-murdoku").addEventListener("click",function(){
+  menuSetOpen(false);
+  showGame("murdoku",true);
 });
 $("menu-salon").addEventListener("click",function(){
   menuSetOpen(false);
@@ -6367,6 +6562,707 @@ setInterval(function(){
   if(colSeconds%5===0) colSave();
 },1000);
 updateMenu();
+
+
+/* ================= MURDOKU : ENQUÊTE LOGIQUE À DEUX =================
+   Grille découpée en pièces colorées. On place chaque personnage
+   (victime comprise) sur une case, un seul par ligne et par
+   colonne, en suivant les indices. Le coupable était seul avec la
+   victime dans une pièce ; tous les innocents étaient avec au
+   moins un autre personnage, donc ils ont un témoin. Chaque
+   enquête a une solution unique, vérifiée par énumération complète
+   des placements possibles. Dans le salon, la grille, les ✕ de
+   réflexion, la vérification et l'accusation sont synchronisés :
+   chaque changement envoie l'état complet (petit) à l'autre. */
+var MURDOKU_DATA = [{"level":"Facile","n":4,"title":"Le manoir des Lilas","story":"On a retrouvé Mamie Rose sans vie dans le manoir des Lilas, juste après le thé.","ending":"C’était {m}, qui voulait garder le collier de perles de Mamie Rose. La justice s’en occupe maintenant !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Jardin","le jardin"],["Chambre","la chambre"]],"people":["Mamie Rose","Léa","Hugo","Nina"],"victim":0,"objects":[[5,"🪴","la plante"],[14,"🫖","la théière"],[11,"🐱","le chat"]],"grid":[0,0,0,2,1,0,2,2,1,1,3,3,1,3,3,3],"solution":[9,3,6,12],"murderer":3,"clues":[["sameRoom",1,2],["objAdj",2,0],["room",2,2],["room",1,2],["objAdj",0,0],["room",3,1]]},{"level":"Facile","n":4,"title":"Le café du port","story":"Le capitaine Paul a été retrouvé sans vie au café du port, sa tasse encore chaude à la main.","ending":"C’était {m}, qui rêvait de mettre la main sur la carte au trésor du capitaine !","rooms":[["Terrasse","la terrasse"],["Comptoir","le comptoir"],["Réserve","la réserve"],["Salon","le salon"]],"people":["Capitaine Paul","Inès","Marco","Zoé"],"victim":0,"objects":[[5,"⚓","l’ancre"],[1,"💡","la lampe"],[9,"🎹","le piano"]],"grid":[2,0,0,0,2,2,2,0,1,1,1,3,1,3,3,3],"solution":[13,6,0,11],"murderer":3,"clues":[["room",1,2],["objAdj",1,0],["objAdj",0,2],["sameRoom",1,2],["room",2,2],["room",3,3]]},{"level":"Moyen","n":5,"title":"La villa aux oliviers","story":"Oncle Albert a été retrouvé sans vie dans la villa aux oliviers, le soir de son anniversaire.","ending":"C’était {m}, qui voulait hériter de la villa avant tout le monde !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Bureau","le bureau"],["Terrasse","la terrasse"],["Chambre","la chambre"]],"people":["Oncle Albert","Camille","Rayan","Sofia","Théo"],"victim":0,"objects":[[6,"🛋️","le fauteuil"],[18,"🖼️","le tableau"],[7,"🕯️","la bougie"],[23,"🐱","le chat"]],"grid":[3,3,3,2,2,4,4,4,2,2,4,0,1,1,2,0,0,0,1,1,0,0,0,1,1],"solution":[8,20,11,17,4],"murderer":4,"clues":[["objAdj",2,0],["sameRoom",1,2],["objAdj",0,2],["room",3,0],["objAdj",3,1],["sameRoom",1,3],["room",4,2]]},{"level":"Moyen","n":5,"title":"Le train de nuit","story":"Madame Voisin a été retrouvée sans vie dans le train de nuit, entre deux gares.","ending":"C’était {m}, qui voulait voler le rubis cousu dans le manteau de Madame Voisin !","rooms":[["Cabine","la cabine"],["Wagon","le wagon-restaurant"],["Couloir","le couloir"],["Salon","le salon"],["Quai","le quai"]],"people":["Madame Voisin","Élise","Karim","Louise","Noah"],"victim":0,"objects":[[11,"🧳","la valise"],[22,"💡","la lampe"],[2,"📚","le livre"],[13,"🫖","la théière"]],"grid":[4,4,4,1,1,2,2,1,1,1,3,2,1,0,0,3,3,0,0,0,3,3,0,0,0],"solution":[16,20,9,12,3],"murderer":1,"clues":[["objAdj",4,2],["room",3,1],["sameRoom",3,4],["room",1,3],["objAdj",0,0],["sameRoom",2,3],["objAdj",3,0]]},{"level":"Difficile","n":6,"title":"Le château de brume","story":"Le comte Henri a été retrouvé sans vie dans le château de brume, un soir d’orage.","ending":"C’était {m}, qui voulait s’emparer de la clé du coffre du comte !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Biblio.","la bibliothèque"],["Bureau","le bureau"],["Cave","la cave"],["Grenier","le grenier"]],"people":["Comte Henri","Alice","Basile","Chloé","David","Emma"],"victim":0,"objects":[[2,"🕰️","l’horloge"],[19,"🎹","le piano"],[16,"🕯️","la bougie"],[30,"🖼️","le tableau"]],"grid":[2,0,0,5,4,4,2,0,0,5,4,4,2,0,5,5,4,4,2,2,5,1,1,1,3,2,5,1,1,1,3,3,3,3,3,1],"solution":[22,14,3,6,35,25],"murderer":4,"clues":[["objAdj",2,0],["room",4,1],["room",3,2],["objRoom",3,1],["sameRoom",3,5],["objAdj",0,2],["objAdj",5,1],["sameRoom",1,2]]},{"level":"Difficile","n":6,"title":"La croisière du soir","story":"L’armateur Léon a été retrouvé sans vie pendant la croisière du soir, sous les étoiles.","ending":"C’était {m}, qui voulait prendre le contrôle du navire et de sa cargaison !","rooms":[["Pont","le pont"],["Cabine","la cabine"],["Salon","le salon"],["Cuisine","la cuisine"],["Piscine","la piscine"],["Biblio.","la bibliothèque"]],"people":["Armateur Léon","Fanny","Gabriel","Hana","Igor","Jade"],"victim":0,"objects":[[33,"⚓","l’ancre"],[4,"🪴","la plante"],[8,"🛋️","le fauteuil"],[29,"🧳","la valise"]],"grid":[5,5,5,5,3,3,2,2,5,5,3,3,2,2,2,3,3,3,2,1,4,4,4,4,1,1,0,4,4,0,1,1,0,0,0,0],"solution":[7,5,15,34,18,26],"murderer":4,"clues":[["room",2,3],["objAdj",0,2],["objRoom",1,1],["objAdj",3,0],["room",4,2],["objAdj",1,1],["sameRoom",3,5],["sameRoom",1,2]]}];
+var MURDOKU_SAVE_KEY="jeux-flo-et-sara:murdoku-en-cours:v1";
+var MURDOKU_DONE_KEY="jeux-flo-et-sara:murdoku-resolues:v1";
+var MURDOKU_COLORS=["#ff5c7a","#0d9488","#d97706","#7c5cd6","#2563eb","#db2777"];
+var murdoku=null, murdokuDone=[];
+var murdokuSelected=-1, murdokuTool="place", murdokuMsg="";
+var murdokuCelebratedKey="", murdokuRestartArmed=false, murdokuRestartTimer=null;
+var murdokuSwitchArmed=-1, murdokuAdmire=false;
+
+function murdokuPuzzle(){ return MURDOKU_DATA[murdoku?murdoku.puzzle:0]; }
+function murdokuEsc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+}
+function murdokuInitials(name){ return name.slice(0,2); }
+function murdokuNewState(puzzleIdx){
+  return {
+    id:"murdoku-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1000000).toString(36),
+    puzzle:puzzleIdx, placements:{}, placedBy:{}, notes:[],
+    by:{Flo:0,Sara:0}, hints:0, phase:"playing", accused:null,
+    startedAt:Date.now(), solvedAt:null, rev:0, lastBy:"", lastText:""
+  };
+}
+function murdokuBoardCorrect(state){
+  var pz=MURDOKU_DATA[state.puzzle];
+  for(var p=0;p<pz.n;p++) if(state.placements[p]!==pz.solution[p]) return false;
+  return true;
+}
+function murdokuSanitize(data){
+  if(!data||typeof data!=="object") return null;
+  var idx=Math.floor(data.puzzle);
+  if(!(idx>=0&&idx<MURDOKU_DATA.length)) return null;
+  var pz=MURDOKU_DATA[idx];
+  var state=murdokuNewState(idx);
+  if(typeof data.id==="string"&&data.id) state.id=data.id.slice(0,80);
+  var usedCells={};
+  if(data.placements&&typeof data.placements==="object"){
+    for(var p=0;p<pz.n;p++){
+      var cell=Math.floor(data.placements[p]);
+      if(cell>=0&&cell<pz.n*pz.n&&!usedCells[cell]){
+        state.placements[p]=cell; usedCells[cell]=true;
+        var by=data.placedBy&&data.placedBy[p];
+        if(by==="Flo"||by==="Sara") state.placedBy[p]=by;
+      }
+    }
+  }
+  if(Array.isArray(data.notes)){
+    var seenNotes={};
+    data.notes.forEach(function(c){
+      c=Math.floor(c);
+      if(c>=0&&c<pz.n*pz.n&&!usedCells[c]&&!seenNotes[c]){
+        seenNotes[c]=true; state.notes.push(c);
+      }
+    });
+  }
+  state.by.Flo=Math.max(0,Math.min(999,Math.floor(data.by&&data.by.Flo||0)));
+  state.by.Sara=Math.max(0,Math.min(999,Math.floor(data.by&&data.by.Sara||0)));
+  state.hints=Math.max(0,Math.min(99,Math.floor(data.hints||0)));
+  state.rev=Math.max(0,Math.floor(data.rev||0));
+  state.startedAt=(typeof data.startedAt==="number"&&data.startedAt>0)?data.startedAt:Date.now();
+  state.solvedAt=(typeof data.solvedAt==="number"&&data.solvedAt>0)?data.solvedAt:null;
+  state.lastBy=(data.lastBy==="Flo"||data.lastBy==="Sara")?data.lastBy:"";
+  state.lastText=typeof data.lastText==="string"?data.lastText.slice(0,220):"";
+  state.accused=(typeof data.accused==="number")?Math.floor(data.accused):null;
+  state.phase=["playing","accuse","solved"].indexOf(data.phase)>=0?data.phase:"playing";
+  if(state.phase!=="playing"&&!murdokuBoardCorrect(state)) state.phase="playing";
+  if(state.phase==="solved"&&state.accused!==pz.murderer) state.phase="accuse";
+  if(state.phase!=="solved") state.solvedAt=null;
+  return state;
+}
+function murdokuSave(){
+  if(murdoku) storageSet(MURDOKU_SAVE_KEY,murdoku);
+  storageSet(MURDOKU_DONE_KEY,murdokuDone);
+}
+function murdokuLoad(){
+  var done=storageGet(MURDOKU_DONE_KEY);
+  murdokuDone=Array.isArray(done)?done.filter(function(i){
+    return Math.floor(i)>=0&&Math.floor(i)<MURDOKU_DATA.length;
+  }).map(function(i){ return Math.floor(i); }):[];
+  murdoku=murdokuSanitize(storageGet(MURDOKU_SAVE_KEY))||murdokuNewState(0);
+  if(murdoku.phase==="solved") murdokuCelebratedKey=murdoku.id;
+}
+function murdokuPublicState(){
+  var copy=JSON.parse(JSON.stringify(murdoku));
+  copy.fromRole=liveRole;
+  return copy;
+}
+function murdokuBroadcast(explicit){
+  if(liveConnected)
+    liveSend({type:explicit?"murdoku-start":"murdoku-state",state:murdokuPublicState()});
+}
+/* Un changement partagé : on incrémente la révision, on sauvegarde,
+   on réaffiche et on envoie l'état complet à l'autre. */
+function murdokuTouch(lastText){
+  murdoku.rev++;
+  murdoku.lastBy=liveMyName;
+  murdoku.lastText=lastText||"";
+  murdokuMsg="";
+  murdokuSave();
+  murdokuRender();
+  murdokuBroadcast(false);
+}
+function murdokuStartPuzzle(idx,explicit,lastText){
+  murdoku=murdokuNewState(idx);
+  murdoku.lastBy=liveMyName;
+  murdoku.lastText=lastText||"";
+  murdokuSelected=-1; murdokuTool="place"; murdokuMsg="";
+  murdokuSwitchArmed=-1; murdokuAdmire=false; murdokuRestartArmed=false;
+  murdokuSave();
+  murdokuRender();
+  if(explicit&&liveConnected){
+    liveSend({type:"game-view",game:"murdoku"});
+    murdokuBroadcast(true);
+  }
+}
+function murdokuMarkDone(){
+  if(murdokuDone.indexOf(murdoku.puzzle)<0){
+    murdokuDone.push(murdoku.puzzle);
+    murdokuSave();
+  }
+}
+function murdokuApplyState(data,explicit){
+  var incoming=murdokuSanitize(data);
+  if(!incoming) return false;
+  if(!explicit&&murdoku){
+    if(incoming.id===murdoku.id){
+      if(incoming.rev<=murdoku.rev) return false;
+    }else if(murdoku.rev>0&&data.fromRole!=="host"){
+      /* Deux enquêtes différentes : celle de la personne qui a créé
+         la salle gagne, sauf si la nôtre n'a pas encore commencé. */
+      return false;
+    }
+  }
+  var wasSolved=murdoku&&murdoku.phase==="solved"&&murdoku.id===incoming.id;
+  var puzzleChanged=!murdoku||murdoku.puzzle!==incoming.puzzle;
+  murdoku=incoming;
+  murdokuMsg="";
+  murdokuSwitchArmed=-1;
+  if(puzzleChanged||explicit){ murdokuSelected=-1; murdokuAdmire=false; }
+  if(murdokuSelected>=0&&murdoku.placements[murdokuSelected]!=null
+      &&murdoku.phase!=="playing") murdokuSelected=-1;
+  murdokuSave();
+  if(murdoku.phase==="solved"){
+    murdokuMarkDone();
+    if(!wasSolved&&murdokuCelebratedKey!==murdoku.id){
+      murdokuCelebratedKey=murdoku.id;
+      jingle(); hearts("murdoku-stage");
+    }
+  }
+  murdokuRender();
+  return true;
+}
+function murdokuSyncOnConnect(){
+  if(!liveConnected||!murdoku) return;
+  if(murdoku.rev>0||murdoku.phase!=="playing") murdokuBroadcast(false);
+  murdokuRender();
+}
+function murdokuHandleData(data){
+  if(data.type==="murdoku-start"){
+    if(murdokuApplyState(data.state,true)){
+      showGame("murdoku",false);
+      liveAddChat("",(liveRemoteName||liveOtherName())
+        +" a lancé le Murdoku « "+murdokuPuzzle().title+" » ("+murdokuPuzzle().level+").","system");
+      beep(659,0.14); beep(880,0.18,0.1);
+    }
+    return;
+  }
+  if(data.type==="murdoku-state") murdokuApplyState(data.state,false);
+}
+/* ---------- indices ---------- */
+function murdokuObjDe(phrase){
+  /* « à côté de le piano » devient « à côté du piano » */
+  return phrase.indexOf("le ")===0?"du "+phrase.slice(3):"de "+phrase;
+}
+function murdokuClueText(clue){
+  var pz=murdokuPuzzle(), P=pz.people;
+  var a="<b>"+murdokuEsc(P[clue[1]])+"</b>";
+  switch(clue[0]){
+    case "room": return a+" était dans "+murdokuEsc(pz.rooms[clue[2]][1])+".";
+    case "notRoom": return a+" n’était pas dans "+murdokuEsc(pz.rooms[clue[2]][1])+".";
+    case "sameRoom": return a+" et <b>"+murdokuEsc(P[clue[2]])+"</b> étaient dans la même pièce.";
+    case "diffRoom": return a+" et <b>"+murdokuEsc(P[clue[2]])+"</b> n’étaient pas dans la même pièce.";
+    case "adj": return a+" était juste à côté de <b>"+murdokuEsc(P[clue[2]])+"</b>.";
+    case "notAdj": return a+" n’était pas juste à côté de <b>"+murdokuEsc(P[clue[2]])+"</b>.";
+    case "dir":
+      var where={up:"juste au-dessus",down:"juste en dessous",
+        left:"juste à gauche",right:"juste à droite"}[clue[3]];
+      return a+" était "+where+" de <b>"+murdokuEsc(P[clue[2]])+"</b>.";
+    case "objAdj":
+      return a+" était juste à côté "+murdokuEsc(murdokuObjDe(pz.objects[clue[2]][2]))
+        +" "+pz.objects[clue[2]][1]+".";
+    case "objRoom":
+      return a+" était dans la même pièce que "+murdokuEsc(pz.objects[clue[2]][2])
+        +" "+pz.objects[clue[2]][1]+".";
+  }
+  return "";
+}
+function murdokuAdjacent(a,b,n){
+  return Math.abs(Math.floor(a/n)-Math.floor(b/n))+Math.abs((a%n)-(b%n))===1;
+}
+function murdokuClueOk(clue,placements){
+  var pz=murdokuPuzzle(), n=pz.n;
+  var cellOf=function(p){ return placements[p]; };
+  if(cellOf(clue[1])==null) return null;
+  if(["sameRoom","diffRoom","adj","notAdj","dir"].indexOf(clue[0])>=0
+      &&cellOf(clue[2])==null) return null;
+  switch(clue[0]){
+    case "room": return pz.grid[cellOf(clue[1])]===clue[2];
+    case "notRoom": return pz.grid[cellOf(clue[1])]!==clue[2];
+    case "sameRoom": return pz.grid[cellOf(clue[1])]===pz.grid[cellOf(clue[2])];
+    case "diffRoom": return pz.grid[cellOf(clue[1])]!==pz.grid[cellOf(clue[2])];
+    case "adj": return murdokuAdjacent(cellOf(clue[1]),cellOf(clue[2]),n);
+    case "notAdj": return !murdokuAdjacent(cellOf(clue[1]),cellOf(clue[2]),n);
+    case "dir":
+      var rp=Math.floor(cellOf(clue[1])/n), cp=cellOf(clue[1])%n;
+      var rq=Math.floor(cellOf(clue[2])/n), cq=cellOf(clue[2])%n;
+      return {up:rp===rq-1&&cp===cq,down:rp===rq+1&&cp===cq,
+        left:cp===cq-1&&rp===rq,right:cp===cq+1&&rp===rq}[clue[3]];
+    case "objAdj": return murdokuAdjacent(cellOf(clue[1]),pz.objects[clue[2]][0],n);
+    case "objRoom": return pz.grid[cellOf(clue[1])]===pz.grid[pz.objects[clue[2]][0]];
+  }
+  return null;
+}
+function murdokuPlacedCount(){
+  return Object.keys(murdoku.placements).length;
+}
+function murdokuConflicts(){
+  var pz=murdokuPuzzle(), bad={}, placed=Object.keys(murdoku.placements);
+  placed.forEach(function(a){
+    placed.forEach(function(b){
+      if(a>=b) return;
+      var ca=murdoku.placements[a], cb=murdoku.placements[b];
+      if(Math.floor(ca/pz.n)===Math.floor(cb/pz.n)||ca%pz.n===cb%pz.n){
+        bad[a]=true; bad[b]=true;
+      }
+    });
+  });
+  return bad;
+}
+function murdokuGlobalOk(){
+  var pz=murdokuPuzzle(), counts={};
+  for(var p=0;p<pz.n;p++){
+    var cell=murdoku.placements[p];
+    if(cell==null) return false;
+    counts[pz.grid[cell]]=(counts[pz.grid[cell]]||0)+1;
+  }
+  var victimRoom=pz.grid[murdoku.placements[pz.victim]];
+  if(counts[victimRoom]!==2) return false;
+  for(var room in counts) if(+room!==victimRoom&&counts[room]<2) return false;
+  return true;
+}
+function murdokuElapsed(){
+  var end=murdoku.phase==="solved"&&murdoku.solvedAt?murdoku.solvedAt:Date.now();
+  return Math.max(0,Math.floor((end-murdoku.startedAt)/1000));
+}
+function murdokuPersonAt(cell){
+  for(var p in murdoku.placements) if(murdoku.placements[p]===cell) return +p;
+  return -1;
+}
+function murdokuNextUnplaced(){
+  var pz=murdokuPuzzle();
+  for(var p=0;p<pz.n;p++) if(murdoku.placements[p]==null) return p;
+  return -1;
+}
+/* ---------- actions ---------- */
+function murdokuPlace(person,cell,byHint){
+  var pz=murdokuPuzzle();
+  var occupant=murdokuPersonAt(cell);
+  var evicted=-1;
+  if(occupant>=0&&occupant!==person){
+    evicted=occupant;
+    delete murdoku.placements[occupant];
+    delete murdoku.placedBy[occupant];
+  }
+  murdoku.placements[person]=cell;
+  murdoku.placedBy[person]=liveMyName;
+  murdoku.notes=murdoku.notes.filter(function(c){ return c!==cell; });
+  if(!byHint) murdoku.by[liveMyName]++;
+  murdokuSelected=murdokuNextUnplaced();
+  var text=liveMyName+" a placé "+pz.people[person]
+    +" dans "+pz.rooms[pz.grid[cell]][1]+".";
+  if(evicted>=0) text+=" "+pz.people[evicted]+" retourne dans la réserve.";
+  if(murdokuPlacedCount()===pz.n)
+    text+=" Tous les personnages sont placés : vérifiez et accusez le coupable !";
+  murdokuTouch(text);
+  beep(byHint?880:660,0.13);
+}
+function murdokuCellClick(cell){
+  var pz=murdokuPuzzle();
+  if(murdoku.phase==="accuse"){
+    murdokuMsg="La grille est juste ! Choisissez maintenant le coupable ci-dessous.";
+    murdokuRender(); return;
+  }
+  if(murdoku.phase==="solved"){
+    murdokuMsg="Enquête résolue ! Admirez la grille, ou lancez l’enquête suivante.";
+    murdokuRender(); return;
+  }
+  if(murdokuTool==="note"){
+    if(murdokuPersonAt(cell)>=0){
+      murdokuMsg="Cette case est occupée : pas besoin d’y mettre un ✕.";
+      murdokuRender(); return;
+    }
+    var has=murdoku.notes.indexOf(cell)>=0;
+    murdoku.notes=has?murdoku.notes.filter(function(c){ return c!==cell; })
+      :murdoku.notes.concat([cell]);
+    murdokuTouch(liveMyName+(has?" a enlevé un ✕ de réflexion."
+      :" a mis un ✕ sur une case impossible."));
+    beep(has?520:600,0.09);
+    return;
+  }
+  var occupant=murdokuPersonAt(cell);
+  if(occupant>=0&&(murdokuSelected<0||murdokuSelected===occupant)){
+    delete murdoku.placements[occupant];
+    delete murdoku.placedBy[occupant];
+    murdokuSelected=occupant;
+    murdokuTouch(liveMyName+" a repris "+pz.people[occupant]
+      +" : touche une autre case pour le replacer.");
+    beep(520,0.1);
+    return;
+  }
+  if(murdokuSelected<0){
+    murdokuMsg="Choisis d’abord un personnage ci-dessus, puis touche une case.";
+    murdokuRender(); return;
+  }
+  murdokuPlace(murdokuSelected,cell,false);
+}
+function murdokuVerify(){
+  var pz=murdokuPuzzle();
+  if(murdoku.phase!=="playing") return;
+  var placed=murdokuPlacedCount();
+  if(placed<pz.n){
+    var missing=pz.n-placed;
+    murdokuMsg="En douceur : il reste "+missing+" personnage"+(missing>1?"s":"")
+      +" à placer. Continuez, vous êtes sur la piste !";
+    if(Object.keys(murdokuConflicts()).length)
+      murdokuMsg+=" Attention, deux personnages partagent une ligne ou une colonne (cases entourées en jaune).";
+    murdokuRender(); beep(523,0.14);
+    return;
+  }
+  if(murdokuBoardCorrect(murdoku)){
+    murdoku.phase="accuse";
+    murdokuSelected=-1;
+    murdokuTouch(liveMyName+" a vérifié : tout colle avec les indices ! "
+      +"Qui était seul avec "+pz.people[pz.victim]+" dans une pièce ?");
+    beep(784,0.16); beep(988,0.18,0.11); beep(1175,0.24,0.22);
+    var card=document.querySelector(".mk-accuse");
+    if(card) card.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  var ok=0;
+  pz.clues.forEach(function(clue){ if(murdokuClueOk(clue,murdoku.placements)) ok++; });
+  var text=liveMyName+" a vérifié en douceur : pas encore tout à fait, "
+    +ok+"/"+pz.clues.length+" indices sont respectés.";
+  if(Object.keys(murdokuConflicts()).length)
+    text+=" Deux personnages partagent une ligne ou une colonne.";
+  else if(!murdokuGlobalOk())
+    text+=" Pensez à la règle du témoin : le coupable était seul avec la victime, les autres étaient avec quelqu’un.";
+  murdokuTouch(text);
+  beep(523,0.16); beep(659,0.2,0.12);
+}
+function murdokuHint(){
+  var pz=murdokuPuzzle();
+  if(murdoku.phase!=="playing"){
+    murdokuMsg=murdoku.phase==="accuse"
+      ?"Plus besoin de coup de pouce : accusez le coupable !"
+      :"Enquête déjà résolue, bravo !";
+    murdokuRender(); return;
+  }
+  var target=-1;
+  for(var p=0;p<pz.n;p++)
+    if(murdoku.placements[p]==null){ target=p; break; }
+  if(target<0)
+    for(var q=0;q<pz.n;q++)
+      if(murdoku.placements[q]!==pz.solution[q]){ target=q; break; }
+  if(target<0){
+    murdokuMsg="Tout est déjà à sa place : vérifiez et accusez le coupable !";
+    murdokuRender(); return;
+  }
+  murdoku.hints++;
+  murdokuTool="place";
+  var cell=pz.solution[target];
+  var occupant=murdokuPersonAt(cell);
+  if(occupant>=0&&occupant!==target){
+    delete murdoku.placements[occupant];
+    delete murdoku.placedBy[occupant];
+  }
+  murdoku.placements[target]=cell;
+  murdoku.placedBy[target]=liveMyName;
+  murdoku.notes=murdoku.notes.filter(function(c){ return c!==cell; });
+  murdokuSelected=murdokuNextUnplaced();
+  murdokuTouch("Coup de pouce de "+liveMyName+" : "+pz.people[target]
+    +" était bien dans "+pz.rooms[pz.grid[cell]][1]+".");
+  beep(880,0.15); beep(1175,0.18,0.1);
+}
+function murdokuAccuse(person){
+  var pz=murdokuPuzzle();
+  if(murdoku.phase!=="accuse") return;
+  if(person===pz.murderer){
+    murdoku.phase="solved";
+    murdoku.accused=person;
+    murdoku.solvedAt=Date.now();
+    murdokuAdmire=false;
+    murdokuMarkDone();
+    murdokuCelebratedKey=murdoku.id;
+    murdokuTouch(liveMyName+" a démasqué le coupable : "+pz.people[person]+" !");
+    jingle(); hearts("murdoku-stage");
+    var solvedCard=document.querySelector(".mk-solved");
+    if(solvedCard) solvedCard.scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+    murdokuTouch(liveMyName+" a accusé "+pz.people[person]+"… mais "
+      +pz.people[person]+" avait un témoin dans sa pièce. Cherchez encore !");
+    beep(392,0.18); beep(523,0.2,0.13);
+  }
+}
+/* ---------- affichage ---------- */
+function murdokuRender(){
+  var box=$("murdoku-content");
+  if(!box||!murdoku) return;
+  var pz=murdokuPuzzle(), n=pz.n;
+  var active=document.activeElement;
+  var focusKey=active&&active.getAttribute?active.getAttribute("data-mk-focus"):null;
+  var placed=murdokuPlacedCount();
+  var conflicts=murdokuConflicts();
+  var levelCount={};
+  var chips=MURDOKU_DATA.map(function(p,i){
+    levelCount[p.level]=(levelCount[p.level]||0)+1;
+    var label=p.level+" "+levelCount[p.level];
+    return '<button type="button" class="mk-chip'+(i===murdoku.puzzle?" on":"")
+      +'" data-mk-puzzle="'+i+'" data-mk-focus="puzzle-'+i+'" aria-pressed="'
+      +(i===murdoku.puzzle)+'" aria-label="Enquête '+label+' : '+murdokuEsc(p.title)
+      +(murdokuDone.indexOf(i)>=0?", déjà résolue":"")+'">'
+      +(murdokuDone.indexOf(i)>=0?'<span class="mk-done">✓</span> ':"")+label+"</button>";
+  }).join("");
+  var tray=pz.people.map(function(name,p){
+    var isPlaced=murdoku.placements[p]!=null;
+    var sub=p===pz.victim?"victime ✕":(isPlaced?"placé ✓":"à placer");
+    return '<button type="button" class="mk-person'
+      +(murdokuSelected===p?" selected":"")+(isPlaced?" placed":"")
+      +'" data-mk-person="'+p+'" data-mk-focus="person-'+p+'" aria-pressed="'
+      +(murdokuSelected===p)+'" aria-label="'+murdokuEsc(name)+", "+sub+'">'
+      +'<span class="mk-avatar'+(p===pz.victim?" victim":"")
+      +'" style="background:'+MURDOKU_COLORS[p%MURDOKU_COLORS.length]+'" aria-hidden="true">'
+      +murdokuEsc(murdokuInitials(name))+"</span>"
+      +"<span>"+murdokuEsc(name)+"<small>"+sub+"</small></span></button>";
+  }).join("");
+  var firstCellOfRoom={};
+  pz.grid.forEach(function(room,cell){
+    if(firstCellOfRoom[room]==null) firstCellOfRoom[room]=cell;
+  });
+  var objectAt={};
+  pz.objects.forEach(function(obj){ objectAt[obj[0]]=obj; });
+  var cells="";
+  for(var cell=0;cell<n*n;cell++){
+    var r=Math.floor(cell/n), c=cell%n, room=pz.grid[cell];
+    var borders="";
+    if(r===0||pz.grid[cell-n]!==room) borders+=" mk-bt";
+    if(c===0||pz.grid[cell-1]!==room) borders+=" mk-bl";
+    if(c===n-1||pz.grid[cell+1]!==room) borders+=" mk-br";
+    if(r===n-1||pz.grid[cell+n]!==room) borders+=" mk-bb";
+    var person=murdokuPersonAt(cell);
+    var label="Case ligne "+(r+1)+", colonne "+(c+1)+", "+pz.rooms[room][0]
+      +(person>=0?", "+pz.people[person]:"")
+      +(objectAt[cell]?", "+objectAt[cell][2]:"")
+      +(murdoku.notes.indexOf(cell)>=0?", marquée impossible":"");
+    cells+='<button type="button" class="mk-cell mk-room-'+room+borders
+      +(person>=0&&conflicts[person]?" conflict":"")
+      +(person>=0&&person===murdokuSelected?" selected-cell":"")
+      +'" data-mk-cell="'+cell+'" data-mk-focus="cell-'+cell
+      +'" aria-label="'+murdokuEsc(label)+'">'
+      +(firstCellOfRoom[room]===cell
+        ?'<span class="mk-room-label" aria-hidden="true">'+murdokuEsc(pz.rooms[room][0])+"</span>":"")
+      +(murdoku.notes.indexOf(cell)>=0
+        ?'<span class="mk-note" aria-hidden="true">✕</span>':"")
+      +(objectAt[cell]
+        ?'<span class="mk-object" aria-hidden="true">'+objectAt[cell][1]+"</span>":"")
+      +(person>=0
+        ?'<span class="mk-token'+(person===pz.victim?" victim":"")
+          +'" style="background:'+MURDOKU_COLORS[person%MURDOKU_COLORS.length]
+          +'" aria-hidden="true">'+murdokuEsc(murdokuInitials(pz.people[person]))
+          +(person===pz.victim?'<span class="mk-victim-x">✕</span>':"")
+          +(murdoku.placedBy[person]
+            ?'<span class="mk-by-dot '+(murdoku.placedBy[person]==="Flo"?"flo":"sara")+'"></span>':"")
+          +"</span>":"")
+      +"</button>";
+  }
+  var instruction;
+  if(murdoku.phase==="accuse")
+    instruction="La grille est juste : accusez le coupable dans la carte à côté des indices.";
+  else if(murdoku.phase==="solved")
+    instruction="Enquête résolue ! Vous pouvez admirer la grille ou passer à la suivante.";
+  else if(murdokuTool==="note")
+    instruction="Mode ✕ : touche les cases où un personnage ne peut pas être, pour réfléchir à deux.";
+  else if(murdokuSelected>=0)
+    instruction="Touche une case pour placer "+pz.people[murdokuSelected]
+      +". Touche un personnage déjà sur la grille pour le reprendre.";
+  else
+    instruction="Choisis un personnage, puis touche une case de la grille pour le placer.";
+  var msg=murdokuMsg||murdoku.lastText
+    ||"À vous de jouer : placez les personnages en suivant les indices, puis démasquez le coupable.";
+  var clues=pz.clues.map(function(clue){
+    var ok=placed===n?murdokuClueOk(clue,murdoku.placements):null;
+    return '<li'+(ok&&murdoku.phase!=="playing"?' class="ok"':"")+">"
+      +murdokuClueText(clue)+"</li>";
+  }).join("");
+  var sideCard="";
+  if(murdoku.phase==="accuse"){
+    sideCard='<div class="mk-accuse"><h3>Qui est le coupable ?</h3>'
+      +"<p>Tout colle avec les indices ! Qui était <b>seul avec "
+      +murdokuEsc(pz.people[pz.victim])+"</b> dans une pièce, sans témoin ?</p>"
+      +(murdoku.lastText&&murdoku.lastText.indexOf("a accusé")>=0
+        ?'<p aria-live="polite">'+murdokuEsc(murdoku.lastText)+"</p>":"")
+      +'<div class="mk-accuse-grid">'
+      +pz.people.map(function(name,p){
+          if(p===pz.victim) return "";
+          return '<button type="button" class="mk-accuse-btn" data-mk-accuse="'+p
+            +'" data-mk-focus="accuse-'+p+'"><span class="mk-avatar" style="background:'
+            +MURDOKU_COLORS[p%MURDOKU_COLORS.length]+'" aria-hidden="true">'
+            +murdokuEsc(murdokuInitials(name))+"</span>"+murdokuEsc(name)+"</button>";
+        }).join("")
+      +"</div></div>";
+  }else if(murdoku.phase==="solved"&&!murdokuAdmire){
+    var showFlo=liveConnected||murdoku.by.Flo>0||liveMyName==="Flo";
+    var showSara=liveConnected||murdoku.by.Sara>0||liveMyName==="Sara";
+    sideCard='<div class="mk-solved"><h3>Coupable démasqué : '
+      +murdokuEsc(pz.people[pz.murderer])+" !</h3>"
+      +"<p>"+murdokuEsc(pz.ending.replace("{m}",pz.people[pz.murderer]))+"</p>"
+      +'<div class="mk-solved-stats">'
+      +'<span class="mk-stat">⏱ Temps <b>'+pzTimeFmt(murdokuElapsed())+"</b></span>"
+      +(showFlo?'<span class="mk-stat">Placements de Flo <b>'+murdoku.by.Flo+"</b></span>":"")
+      +(showSara?'<span class="mk-stat">Placements de Sara <b>'+murdoku.by.Sara+"</b></span>":"")
+      +'<span class="mk-stat">Coups de pouce <b>'+murdoku.hints+"</b></span>"
+      +"</div>"
+      +'<div class="mk-actions">'
+      +'<button type="button" class="btn" data-mk-next="1" data-mk-focus="next">Enquête suivante →</button>'
+      +'<button type="button" class="btn alt" data-mk-replay="1" data-mk-focus="replay">Rejouer celle-ci</button>'
+      +'<button type="button" class="btn ghost" data-mk-admire="1" data-mk-focus="admire">Admirer la grille</button>'
+      +"</div></div>";
+  }
+  box.innerHTML=
+    '<div class="mk-top"><h2 class="mk-title">🔎 Murdoku <span class="heart">♥</span></h2>'
+    +'<div class="mk-stats"><span class="mk-stat">⏱ <b id="mk-time">'
+    +pzTimeFmt(murdokuElapsed())+'</b></span>'
+    +'<span class="mk-stat">Placés <b>'+placed+"/"+n+"</b></span></div></div>"
+    +'<p class="mk-subtitle">'+pz.level+" · "+murdokuEsc(pz.title)
+    +" · grille "+n+"×"+n+"</p>"
+    +'<p class="mk-presence'+(liveConnected?" online":"")+'">'
+    +(liveConnected
+      ?"En direct avec "+murdokuEsc(liveRemoteName||liveOtherName())
+        +" : chaque placement, chaque ✕ et l’accusation apparaissent tout de suite sur son écran. Le petit point turquoise = placé par Flo, rose = par Sara."
+      :"En solo pour l’instant. Connectez-vous dans le salon (menu ⋯ → Salon) pour enquêter à deux sur la même grille, en direct.")
+    +"</p>"
+    +'<div class="mk-chooser" role="group" aria-label="Choisir une enquête">'+chips+"</div>"
+    +'<div class="mk-story"><p>'+murdokuEsc(pz.story)+"</p>"
+    +'<ul class="mk-rules">'
+    +"<li>Place chaque personnage sur une case : <b>un seul par ligne et par colonne</b>.</li>"
+    +"<li>Le coupable était <b>seul avec la victime</b> dans une pièce.</li>"
+    +"<li>Tous les innocents étaient <b>avec au moins un autre personnage</b> : ils ont un témoin.</li>"
+    +"<li>« Juste à côté » veut dire en haut, en bas, à gauche ou à droite — <b>pas en diagonale</b>.</li>"
+    +"</ul></div>"
+    +'<div class="mk-layout"><div>'
+    +'<div class="mk-tray" role="group" aria-label="Personnages à placer">'+tray+"</div>"
+    +'<p class="mk-instruction">'+murdokuEsc(instruction)+"</p>"
+    +'<div class="mk-tools"><div class="seg" role="group" aria-label="Outil Murdoku">'
+    +'<button type="button" data-mk-tool="place" data-mk-focus="tool-place" class="'
+    +(murdokuTool==="place"?"on":"")+'" aria-pressed="'+(murdokuTool==="place")+'">Placer</button>'
+    +'<button type="button" data-mk-tool="note" data-mk-focus="tool-note" class="'
+    +(murdokuTool==="note"?"on":"")+'" aria-pressed="'+(murdokuTool==="note")+'">✕ Éliminer</button>'
+    +"</div>"
+    +(murdoku.notes.length
+      ?'<button type="button" class="btn ghost mk-clear-notes" data-mk-clear-notes="1" data-mk-focus="clear-notes">Effacer les ✕</button>':"")
+    +"</div>"
+    +'<div class="mk-board" style="--mk-n:'+n+'" role="group" aria-label="Grille Murdoku '
+    +n+" par "+n+", pièces colorées\">"+cells+"</div>"
+    +'<p class="mk-msg" aria-live="polite">'+murdokuEsc(msg)+"</p>"
+    +'<div class="mk-actions">'
+    +'<button type="button" class="btn" data-mk-verify="1" data-mk-focus="verify">'
+    +(placed===n&&murdoku.phase==="playing"
+      ?"Tout est placé : j’accuse !":"Vérifier en douceur")+"</button>"
+    +'<button type="button" class="btn ghost" data-mk-hint="1" data-mk-focus="hint">Coup de pouce</button>'
+    +'<button type="button" class="btn ghost" data-mk-restart="1" data-mk-focus="restart">'
+    +(murdokuRestartArmed?"Sûr ? Tout effacer":"Recommencer")+"</button>"
+    +"</div></div>"
+    +"<div>"+sideCard+'<div class="mk-clues"><h3>Indices</h3><ol>'+clues+"</ol>"
+    +'<p class="mk-legend">Les objets sur la grille (plante, lampe, chat…) servent aux indices : '
+    +"un personnage peut se tenir juste à côté d’un objet, ou dans la même pièce que lui.</p>"
+    +"</div></div></div>";
+  if(focusKey){
+    var el=box.querySelector('[data-mk-focus="'+focusKey+'"]');
+    if(el&&document.activeElement!==el){
+      try{ el.focus({preventScroll:true}); }catch(err){}
+    }
+  }
+}
+$("murdoku-content").addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-mk-puzzle],[data-mk-person],[data-mk-cell],"
+    +"[data-mk-tool],[data-mk-clear-notes],[data-mk-verify],[data-mk-hint],"
+    +"[data-mk-restart],[data-mk-accuse],[data-mk-next],[data-mk-replay],[data-mk-admire]");
+  if(!t) return;
+  if(t.hasAttribute("data-mk-puzzle")){
+    var idx=+t.getAttribute("data-mk-puzzle");
+    if(idx===murdoku.puzzle) return;
+    if(murdokuPlacedCount()>0&&murdoku.phase==="playing"&&murdokuSwitchArmed!==idx){
+      murdokuSwitchArmed=idx;
+      murdokuMsg="Touche encore « "+MURDOKU_DATA[idx].title
+        +" » pour changer d’enquête : celle en cours sera abandonnée.";
+      murdokuRender(); return;
+    }
+    murdokuStartPuzzle(idx,true,
+      liveMyName+" a lancé le Murdoku « "+MURDOKU_DATA[idx].title+" ».");
+    beep(659,0.13);
+    return;
+  }
+  if(t.hasAttribute("data-mk-person")){
+    if(murdoku.phase!=="playing"){
+      murdokuMsg=murdoku.phase==="accuse"
+        ?"La grille est juste ! Choisissez le coupable dans la carte d’accusation."
+        :"Enquête résolue ! Lancez la suivante quand vous voulez.";
+      murdokuRender(); return;
+    }
+    var p=+t.getAttribute("data-mk-person");
+    murdokuTool="place";
+    murdokuSelected=murdokuSelected===p?-1:p;
+    murdokuMsg="";
+    murdokuRender();
+    return;
+  }
+  if(t.hasAttribute("data-mk-cell")){
+    murdokuCellClick(+t.getAttribute("data-mk-cell"));
+    return;
+  }
+  if(t.hasAttribute("data-mk-tool")){
+    murdokuTool=t.getAttribute("data-mk-tool");
+    murdokuMsg="";
+    murdokuRender();
+    return;
+  }
+  if(t.hasAttribute("data-mk-clear-notes")){
+    murdoku.notes=[];
+    murdokuTouch(liveMyName+" a effacé les ✕ de réflexion.");
+    return;
+  }
+  if(t.hasAttribute("data-mk-verify")){ murdokuVerify(); return; }
+  if(t.hasAttribute("data-mk-hint")){ murdokuHint(); return; }
+  if(t.hasAttribute("data-mk-restart")){
+    if(!murdokuRestartArmed){
+      murdokuRestartArmed=true;
+      murdokuRender();
+      clearTimeout(murdokuRestartTimer);
+      murdokuRestartTimer=setTimeout(function(){
+        murdokuRestartArmed=false; murdokuRender();
+      },3500);
+      return;
+    }
+    clearTimeout(murdokuRestartTimer);
+    murdokuRestartArmed=false;
+    murdokuStartPuzzle(murdoku.puzzle,true,
+      liveMyName+" a recommencé l’enquête « "+murdokuPuzzle().title+" ».");
+    return;
+  }
+  if(t.hasAttribute("data-mk-accuse")){
+    murdokuAccuse(+t.getAttribute("data-mk-accuse"));
+    return;
+  }
+  if(t.hasAttribute("data-mk-next")){
+    var next=(murdoku.puzzle+1)%MURDOKU_DATA.length;
+    murdokuStartPuzzle(next,true,
+      liveMyName+" a lancé le Murdoku « "+MURDOKU_DATA[next].title+" ».");
+    return;
+  }
+  if(t.hasAttribute("data-mk-replay")){
+    murdokuStartPuzzle(murdoku.puzzle,true,
+      liveMyName+" rejoue l’enquête « "+murdokuPuzzle().title+" ».");
+    return;
+  }
+  if(t.hasAttribute("data-mk-admire")){
+    murdokuAdmire=true;
+    murdokuMsg="Bravo les détectives ! La grille résolue est à vous. "
+      +"Choisissez une autre enquête ci-dessus quand vous voulez.";
+    murdokuRender();
+  }
+});
+$("hero-murdoku").addEventListener("click",function(){ showGame("murdoku",true); });
+murdokuLoad();
+murdokuRender();
+setInterval(function(){
+  if(currentGame!=="murdoku"||!murdoku||murdoku.phase==="solved") return;
+  var el=$("mk-time");
+  if(el) el.textContent=pzTimeFmt(murdokuElapsed());
+},1000);
 
 
 /* ================= COMPTE À REBOURS ================= */
