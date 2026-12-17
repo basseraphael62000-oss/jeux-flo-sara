@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#17101c" />
 <link rel="icon" href="data:," />
-<title>Jeux Flo et Sara — puzzle et coloriage à deux</title>
+<title>Jeux Flo et Sara — puzzle, coloriage et quiz à deux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -522,6 +522,113 @@
     .col-zoom-pill button{min-width:44px; min-height:44px; padding:5px 7px}
     .col-zoom-pill .col-zoom-reset{font-size:.8rem; padding:5px 8px}
   }
+  /* ---------- Quiz « Tu me connais ? » ---------- */
+  .quiz-stage{
+    position:relative; overflow:hidden; max-width:800px; margin:0 auto;
+    min-height:min(720px,calc(100dvh - 24px));
+    background:
+      radial-gradient(circle at 8% 0%, rgba(255,92,122,.22), transparent 38%),
+      radial-gradient(circle at 96% 12%, rgba(45,212,191,.16), transparent 36%),
+      linear-gradient(165deg,var(--card2),var(--card) 58%,#241631);
+    border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow);
+    padding:20px 22px 26px;
+  }
+  .quiz-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .quiz-title{font-size:clamp(1.55rem,5vw,2.25rem); font-weight:800}
+  .quiz-title .heart{color:var(--coral)}
+  .quiz-subtitle{color:var(--muted); font-weight:800; margin:4px 0 16px}
+  .quiz-scores{display:flex; gap:9px; flex-wrap:wrap; margin-left:auto}
+  .quiz-score{
+    display:flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px;
+    background:rgba(23,16,28,.55); border:1px solid var(--line); font-weight:900;
+  }
+  .quiz-score b{font-family:"Baloo 2",sans-serif; font-size:1.25rem; line-height:1}
+  .quiz-score.flo b{color:var(--teal)} .quiz-score.sara b{color:var(--pink)}
+  .quiz-progress{height:10px; border-radius:999px; background:rgba(23,16,28,.65); overflow:hidden; margin:14px 0 8px}
+  .quiz-progress i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--teal),var(--sun),var(--coral)); transition:width .45s ease}
+  .quiz-meta{display:flex; align-items:center; gap:9px; flex-wrap:wrap; color:var(--muted); font-weight:900; font-size:.94rem}
+  .quiz-cat{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:var(--pastel4); color:var(--ink)}
+  .quiz-card{
+    margin-top:18px; padding:24px; border-radius:24px;
+    background:rgba(23,16,28,.48); border:1px solid rgba(255,255,255,.1);
+  }
+  .quiz-subject{font-weight:900; color:var(--sun); margin:0 0 8px}
+  .quiz-question{font-family:"Baloo 2","Nunito",sans-serif; font-size:clamp(1.65rem,6vw,2.5rem); line-height:1.16; font-weight:800; margin:0}
+  .quiz-instruction{color:var(--muted); font-weight:800; margin:12px 0 18px}
+  .quiz-form{display:grid; gap:12px}
+  .quiz-form label{font-weight:900}
+  .quiz-answer-row{display:flex; gap:10px; flex-wrap:wrap}
+  .quiz-answer-row input{
+    flex:1 1 240px; min-width:0; min-height:58px; border:2px solid var(--line); border-radius:18px;
+    background:var(--bg); color:var(--ink); font:inherit; font-size:1.08rem; font-weight:800; padding:12px 16px;
+  }
+  .quiz-answer-row input:focus{outline:3px solid var(--teal); outline-offset:2px; border-color:var(--teal)}
+  .quiz-answer-row .btn{min-height:58px; padding-inline:24px}
+  .quiz-error{color:#ffb3c2; font-weight:900; margin:0}
+  .quiz-error[hidden]{display:none}
+  .quiz-status-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px}
+  .quiz-status{padding:13px 15px; border-radius:18px; background:var(--card); border:1px solid var(--line); font-weight:900}
+  .quiz-status small{display:block; color:var(--muted); font-weight:800; margin-top:2px}
+  .quiz-status.done{border-color:var(--teal)}
+  .quiz-waiting{text-align:center; padding:12px 4px 2px}
+  .quiz-waiting .quiz-big-icon{font-size:3.4rem; line-height:1; display:block; margin-bottom:10px}
+  .quiz-waiting h3{font-size:1.55rem; font-weight:800}
+  .quiz-waiting p{color:var(--muted); font-weight:800; max-width:520px; margin:9px auto 18px}
+  .quiz-actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:18px}
+  .quiz-actions .btn{min-height:52px}
+  .quiz-reveal-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
+  .quiz-reveal-card{padding:18px; border-radius:20px; background:var(--card); border:1px solid var(--line); min-width:0}
+  .quiz-reveal-card.truth{border-color:var(--teal)}
+  .quiz-reveal-card.guess{border-color:var(--coral)}
+  .quiz-reveal-card small{display:block; color:var(--muted); font-weight:900; margin-bottom:6px}
+  .quiz-reveal-card strong{font-family:"Baloo 2",sans-serif; font-size:1.45rem; line-height:1.2; overflow-wrap:anywhere}
+  .quiz-verdict{margin-top:16px; padding:16px 18px; border-radius:20px; text-align:center; font-weight:900; font-size:1.08rem; background:var(--pastel3)}
+  .quiz-verdict.match{background:var(--pastel2); border:1px solid var(--teal)}
+  .quiz-lobby-points{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0}
+  .quiz-lobby-point{padding:15px; border-radius:19px; background:rgba(23,16,28,.48); border:1px solid rgba(255,255,255,.09); font-weight:800; color:var(--muted)}
+  .quiz-lobby-point b{display:block; color:var(--ink); font-size:1.05rem; margin-bottom:3px}
+  .quiz-lobby-point .quiz-point-icon{font-size:1.7rem; display:block; margin-bottom:6px}
+  .quiz-choice-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:16px 0}
+  .quiz-choice-row>strong{min-width:118px}
+  .quiz-presence{padding:14px 16px; border-radius:18px; background:var(--pastel4); font-weight:900}
+  .quiz-presence.online{background:var(--pastel2)}
+  .quiz-final{text-align:center; padding-top:8px}
+  .quiz-final .quiz-big-icon{font-size:3.6rem; line-height:1; display:block}
+  .quiz-final h3{font-size:clamp(1.8rem,6vw,2.6rem); font-weight:800; margin-top:8px}
+  .quiz-final p{color:var(--muted); font-weight:800; max-width:560px; margin:10px auto}
+  .quiz-final-scores{display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:520px; margin:20px auto}
+  .quiz-final-score{padding:18px; border-radius:22px; background:rgba(23,16,28,.52); border:1px solid var(--line)}
+  .quiz-final-score b{font-family:"Baloo 2",sans-serif; font-size:2.5rem; line-height:1; display:block}
+  .quiz-final-score.flo b{color:var(--teal)} .quiz-final-score.sara b{color:var(--pink)}
+  .quiz-final-score span{font-weight:900; color:var(--muted)}
+  .quiz-recap{text-align:left; margin-top:22px; background:rgba(23,16,28,.45); border:1px solid var(--line); border-radius:20px; padding:16px 18px}
+  .quiz-recap summary{cursor:pointer; font-weight:900; min-height:44px; display:flex; align-items:center}
+  .quiz-recap ol{margin:8px 0 0; padding-left:22px; display:grid; gap:12px}
+  .quiz-recap li{font-weight:800; color:var(--muted)}
+  .quiz-recap li b{color:var(--ink)}
+  .quiz-small-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .quiz-small-actions .btn{min-height:46px; padding:8px 15px; font-size:.94rem}
+  .quiz-tip{max-width:800px; margin:14px auto 0}
+  @media (max-width:640px){
+    .quiz-stage{margin:0 27px; padding:17px 15px 22px; border-radius:24px; min-height:calc(100dvh - 20px)}
+    .quiz-tip{margin-left:27px; margin-right:27px}
+    .quiz-scores{margin-left:0}
+    .quiz-card{padding:19px 16px}
+    .quiz-lobby-points{grid-template-columns:1fr}
+    .quiz-reveal-grid,.quiz-status-grid{grid-template-columns:1fr}
+    .quiz-answer-row .btn{flex:1}
+    .quiz-choice-row>strong{min-width:0; width:100%}
+    .quiz-actions .btn{flex:1 1 100%}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    .quiz-stage{min-height:0}
+    .quiz-card{padding:17px}
+    .quiz-question{font-size:1.8rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .quiz-progress i{transition:none}
+  }
+
   /* ---------- Petit menu « ⋯ » ---------- */
   .menu-wrap{position:fixed; z-index:200; top:10px; right:12px}
   .menu-btn{
@@ -848,6 +955,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-.7-.4-1.2-.4-1.9 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5Z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.1" fill="currentColor"/></svg>
       <span>Coloriage<small>Rosaces et paysages, par numéros</small></span>
     </button>
+    <button type="button" role="menuitem" id="menu-quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.8 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6Z"/><path d="M9.8 10.2a2.3 2.3 0 1 1 3.4 2c-.7.3-1.2.8-1.2 1.8"/><path d="M12 17h.01"/></svg>
+      <span>Quiz<small>« Tu me connais ? » à deux</small></span>
+    </button>
     <button type="button" role="menuitem" id="menu-salon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
       <span>Salon<small id="menu-salon-sub">Présence et discussion</small></span>
@@ -913,11 +1024,12 @@
     <div class="hero-text">
       <h1>Flo <span class="heart">♥</span> Sara</h1>
       <div class="route">Arras ⇄ Salou · vos jeux à deux</div>
-      <p>Un vrai puzzle à pièces qui s’emboîtent, de 100 à 3&nbsp;000 pièces, et un coloriage adulte par numéros — que des rosaces et des paysages — en grand format, à faire ensemble, même de loin.</p>
-      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée et chaque zone coloriée apparaît tout de suite sur l’autre écran&nbsp;!</div>
+      <p>Un vrai puzzle à pièces qui s’emboîtent, de 100 à 3&nbsp;000 pièces, un coloriage adulte par numéros — que des rosaces et des paysages — et un quiz «&nbsp;Tu me connais&nbsp;?&nbsp;», à faire ensemble, même de loin.</p>
+      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée, chaque zone coloriée et chaque réponse du quiz apparaissent au bon moment sur l’autre écran&nbsp;!</div>
       <div class="row">
         <button type="button" class="btn hero-cta" id="hero-puzzle">Jouer au puzzle ↓</button>
         <button type="button" class="btn alt hero-cta" id="hero-coloriage">Coloriage</button>
+        <button type="button" class="btn ghost hero-cta" id="hero-quiz">❤️ Quiz « Tu me connais ? »</button>
         <button type="button" class="btn ghost hero-cta" id="hero-photo">Puzzle avec ma photo</button>
         <button type="button" class="btn ghost hero-cta" id="hero-daily">⭐ Puzzle du jour</button>
       </div>
@@ -934,9 +1046,9 @@
       </div>
       <button type="button" class="btn alt live-toggle" id="live-toggle" aria-expanded="false" aria-controls="live-body">Ouvrir</button>
     </div>
-    <p class="live-teaser">Crée une salle, envoie le code à l’autre, et jouez au même puzzle ou au même coloriage en direct, avec discussion.</p>
+    <p class="live-teaser">Crée une salle, envoie le code à l’autre, et jouez au même puzzle, au même coloriage ou au quiz « Tu me connais ? » en direct, avec discussion.</p>
     <div class="live-body" id="live-body">
-    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous jouez <strong>exactement au même jeu</strong>&nbsp;: chaque pièce attrapée, déplacée et posée, et chaque zone coloriée, apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct. Le bouton «&nbsp;Coloriage&nbsp;» vous emmène tous les deux sur le coloriage, et le bouton «&nbsp;Puzzle&nbsp;» vous ramène tous les deux au puzzle. L’onglet «&nbsp;❤️ Réagir&nbsp;» à gauche envoie un cœur ou un emoji qui apparaît en grand, animé, sur l’écran de l’autre.</p>
+    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous jouez <strong>exactement au même jeu</strong>&nbsp;: chaque pièce attrapée, déplacée et posée, et chaque zone coloriée, apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct. Le bouton «&nbsp;Coloriage&nbsp;» vous emmène tous les deux sur le coloriage, le bouton «&nbsp;Puzzle&nbsp;» vous ramène tous les deux au puzzle, et le quiz «&nbsp;Tu me connais&nbsp;?&nbsp;» synchronise vos questions, vos réponses secrètes et vos scores. L’onglet «&nbsp;❤️ Réagir&nbsp;» à gauche envoie un cœur ou un emoji qui apparaît en grand, animé, sur l’écran de l’autre.</p>
 
     <div class="row live-name">
       <strong>Je suis&nbsp;:</strong>
@@ -1232,6 +1344,14 @@
       <div class="col-chooser" id="col-chooser" role="group" aria-label="Choisir le dessin à colorier"></div>
       <p class="tip">Que des rosaces et des paysages, adultes et détaillés, affichés en grand comme le puzzle : rosace royale, rosace vitrail, rosace dentelle, rosace étoilée, rosace soleil, rosace mosaïque, vallée alpine, bord de mer au coucher du soleil, village au bord du lac, forêt et rivière au crépuscule, champs de lavande et rizières en terrasses. Choisis une couleur numérotée, puis touche les zones du même numéro. Pour les petites zones, <strong>pince avec deux doigts pour zoomer</strong> (ou molette, ou boutons + / −), glisse le dessin pour te déplacer, et «&nbsp;Tout voir&nbsp;» recadre tout le dessin. Si ton doigt tombe juste à côté d’une petite zone de la couleur choisie, elle se colorie quand même. «&nbsp;Zones&nbsp;» met en lumière toutes les zones de la couleur choisie. Chaque dessin commencé est sauvegardé automatiquement sur cet appareil. Dans le salon en direct, chaque zone coloriée par l’un se remplit tout de suite chez l’autre, avec son curseur coloré sur le dessin, et quand l’un change de dessin ou recommence, l’autre arrive sur le même dessin, dans le même état.</p>
     </div>
+  </section>
+
+  <!-- ============ QUIZ « TU ME CONNAIS ? » ============ -->
+  <section class="panel" id="panel-quiz" aria-label="Quiz Tu me connais, à deux" hidden>
+    <div class="quiz-stage" id="quiz-stage">
+      <div id="quiz-content"></div>
+    </div>
+    <p class="tip quiz-tip">À chaque manche, la question parle de l’un de vous deux : celui ou celle dont on parle donne sa vraie réponse en secret, l’autre devine ce qui va être répondu. Quand les deux réponses sont verrouillées, elles se révèlent en même temps. Si ça correspond, un point tout doux pour celui ou celle qui a deviné. Les questions sont tirées au hasard dans une grande banque, sans répétition pendant la partie, et le jeu se souvient de celles déjà jouées pour éviter de retomber souvent sur les mêmes.</p>
   </section>
 
   <section class="countdown" aria-label="Compte à rebours avant de vous voir">
@@ -1577,6 +1697,7 @@ function liveCleanupPeer(){
   if(liveConn){ try{ liveConn.close(); }catch(err){} liveConn=null; }
   if(livePeer){ try{ livePeer.destroy(); }catch(err){} livePeer=null; }
   liveRole=""; liveCode=""; liveRemoteName=""; liveAwaitingSnapshot=false;
+  if(typeof quizRender==="function") quizRender();
   $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
   $("live-room-code").classList.remove("show");
   $("live-code").textContent="";
@@ -1809,7 +1930,7 @@ function liveHandleData(data){
   if(data.type==="hello"||data.type==="welcome"){
     liveRemoteName=liveCleanName(data.name);
     liveSetPresence("online",liveRemoteName+" est là !");
-    liveSetStatus(liveRemoteName+" est là avec toi. Vous pouvez discuter, faire le même puzzle et le même coloriage ensemble.");
+    liveSetStatus(liveRemoteName+" est là avec toi. Vous pouvez discuter, faire le même puzzle, le même coloriage et le quiz ensemble.");
     if(liveRole==="host"&&data.type==="hello"&&liveConn&&!liveConn._liveWelcomed){
       liveConn._liveWelcomed=true;
       liveSend({type:"welcome",name:liveMyName});
@@ -1818,6 +1939,7 @@ function liveHandleData(data){
       liveSend({type:"game-view",game:currentGame});
       liveAddChat("",liveRemoteName+" vient d’entrer dans la salle.","system");
     }
+    if(typeof quizSyncOnConnect==="function") quizSyncOnConnect(data.type);
     return;
   }
   if(data.type==="reaction"){
@@ -1856,12 +1978,16 @@ function liveHandleData(data){
     return;
   }
   if(data.type==="cursor-hide"){ liveHideRemoteCursor(); return; }
-  if(data.type==="game-view"&&(data.game==="puzzle"||data.game==="coloriage")){
+  if(data.type==="game-view"&&(data.game==="puzzle"||data.game==="coloriage"||data.game==="quiz")){
     if(data.game!==currentGame){
       showGame(data.game,false);
-      liveAddChat("",liveRemoteName+" vous a emmenés sur le "
-        +(data.game==="coloriage"?"coloriage":"puzzle")+".","system");
+      liveAddChat("",liveRemoteName+" vous a emmenés sur "
+        +(data.game==="coloriage"?"le coloriage":data.game==="quiz"?"le quiz « Tu me connais ? »":"le puzzle")+".","system");
     }
+    return;
+  }
+  if(data.type.indexOf("quiz-")===0){
+    if(typeof quizHandleData==="function") quizHandleData(data);
     return;
   }
   if(data.type==="color-snapshot"){ colApplySnapshot(data); return; }
@@ -1890,6 +2016,7 @@ function liveSetupConnection(conn){
     clearTimeout(liveJoinTimer); liveJoinTimer=null;
     liveConnected=true;
     pzStats(); colStats();
+    if(typeof quizRender==="function") quizRender();
     liveLastSeen=Date.now();
     liveStartHeartbeat();
     $("live-chat").classList.add("show");
@@ -1916,6 +2043,7 @@ function liveSetupConnection(conn){
     liveRemoteDragIndex=-1;
     liveHideRemoteCursor();
     colHideRemoteCursor(); colStats();
+    if(typeof quizRender==="function") quizRender();
     liveStopHeartbeat();
     $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
     $("live-go-puzzle").hidden=true;
@@ -2020,6 +2148,7 @@ document.querySelectorAll("[data-live-name]").forEach(function(btn){
     });
     pzStats(); /* en solo, le compteur affiche le prénom choisi */
     colStats();
+    if(typeof quizRender==="function") quizRender();
     if(liveConnected) liveSend({type:"hello",name:liveMyName});
     else if(liveRole==="host") liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
   });
@@ -4927,14 +5056,17 @@ function colHideRemoteCursor(){
 
 /* ---------- navigation puzzle ⇄ coloriage + menu « ⋯ » ---------- */
 function showGame(game,broadcast){
-  if(game!=="puzzle"&&game!=="coloriage") return;
+  if(game!=="puzzle"&&game!=="coloriage"&&game!=="quiz") return;
   var changed=game!==currentGame;
   currentGame=game;
   $("panel-puzzle").hidden=game!=="puzzle";
   $("panel-coloriage").hidden=game!=="coloriage";
+  $("panel-quiz").hidden=game!=="quiz";
   $("pz-resume").style.display=game==="puzzle"?"":"none";
   updateMenu();
-  if(game==="puzzle"){
+  if(game==="quiz"){
+    if(typeof quizRender==="function") quizRender();
+  }else if(game==="puzzle"){
     /* le plateau retrouve sa taille après avoir été caché */
     requestAnimationFrame(function(){
       if(!pzPieces.length) return;
@@ -4948,16 +5080,17 @@ function showGame(game,broadcast){
     });
   }
   if(changed){
-    var target=game==="coloriage"?$("panel-coloriage"):$("pz-scroll");
+    var target=game==="coloriage"?$("panel-coloriage"):game==="quiz"?$("panel-quiz"):$("pz-scroll");
     target.scrollIntoView({behavior:"smooth",block:"start"});
     if(broadcast&&liveConnected) liveSend({type:"game-view",game:game});
   }
 }
 function updateMenu(){
-  var puzzle=$("menu-puzzle"), coloriage=$("menu-coloriage");
-  if(!puzzle||!coloriage) return;
+  var puzzle=$("menu-puzzle"), coloriage=$("menu-coloriage"), quiz=$("menu-quiz");
+  if(!puzzle||!coloriage||!quiz) return;
   puzzle.classList.toggle("on",currentGame==="puzzle");
   coloriage.classList.toggle("on",currentGame==="coloriage");
+  quiz.classList.toggle("on",currentGame==="quiz");
   $("menu-dot").classList.toggle("online",!!liveConnected);
   $("menu-salon-sub").textContent=liveConnected
     ? (liveRemoteName||liveOtherName())+" est là — présence et discussion"
@@ -4997,12 +5130,752 @@ $("menu-coloriage").addEventListener("click",function(){
   menuSetOpen(false);
   showGame("coloriage",true);
 });
+$("menu-quiz").addEventListener("click",function(){
+  menuSetOpen(false);
+  showGame("quiz",true);
+});
 $("menu-salon").addEventListener("click",function(){
   menuSetOpen(false);
   liveSetOpen(true);
   $("live").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("menu-sound").addEventListener("click",function(){ setSound(!soundOn); });
+
+/* ================= QUIZ « TU ME CONNAIS ? » =================
+   À chaque manche, la question parle de l’un des deux, en alternant :
+   celui ou celle dont on parle donne sa vraie réponse en secret,
+   l’autre devine. Les deux réponses ne se révèlent que lorsque les
+   deux sont verrouillées. Un point tout doux si la devinette
+   correspond à la vraie réponse (avec un bouton pour compter le
+   point quand c’est la même idée dite autrement).
+   La banque compte plus de cent questions ; le tirage est aléatoire
+   sans répétition dans une partie, et les questions déjà jouées sont
+   mémorisées sur l’appareil pour éviter de retomber souvent dessus
+   d’une partie à l’autre. Dans le salon, les deux écrans partagent
+   la même partie : questions, réponses secrètes, révélation, scores.
+   En solo, on peut préparer la partie et répondre en attendant
+   l’autre : dès la connexion, l’autre arrive sur la même manche. */
+var QUIZ_SEEN_KEY="jeux-flo-et-sara:quiz-questions-vues:v1";
+var QUIZ_CATEGORIES={
+  gouts:{label:"Goûts",icon:"🍰"},
+  souvenirs:{label:"Souvenirs",icon:"📸"},
+  reves:{label:"Rêves",icon:"✨"},
+  quotidien:{label:"Quotidien",icon:"☀️"},
+  romantique:{label:"Romantique",icon:"❤️"},
+  drole:{label:"Drôle",icon:"😂"}
+};
+/* Ne pas réordonner cette banque : les numéros servent de mémoire
+   des questions déjà jouées. Ajouter les nouvelles à la fin. */
+var QUIZ_QUESTIONS=[
+  ["gouts","Le plat préféré de {name}, c’est quoi ?"],
+  ["gouts","Le dessert préféré de {name}, c’est quoi ?"],
+  ["gouts","La boisson préférée de {name}, c’est quoi ?"],
+  ["gouts","La couleur préférée de {name}, c’est quoi ?"],
+  ["gouts","Le film préféré de {name}, ou son genre de film préféré ?"],
+  ["gouts","La chanson ou l’artiste préféré de {name}, c’est quoi ?"],
+  ["gouts","L’animal préféré de {name}, c’est quoi ?"],
+  ["gouts","La saison préférée de {name}, c’est quoi ?"],
+  ["gouts","Le parfum de glace préféré de {name}, c’est quoi ?"],
+  ["gouts","Le petit-déjeuner idéal de {name}, c’est quoi ?"],
+  ["gouts","Le fruit préféré de {name}, c’est quoi ?"],
+  ["gouts","Le sport préféré de {name}, à regarder ou à pratiquer ?"],
+  ["gouts","Le jeu préféré de {name}, de société ou vidéo ?"],
+  ["gouts","L’odeur préférée de {name}, c’est quoi ?"],
+  ["gouts","La fleur préférée de {name}, c’est quoi ?"],
+  ["gouts","Le style de musique préféré de {name}, c’est quoi ?"],
+  ["gouts","Le plat que {name} déteste le plus, c’est quoi ?"],
+  ["gouts","La boisson chaude préférée de {name}, c’est quoi ?"],
+  ["gouts","La gourmandise préférée de {name}, c’est quoi ?"],
+  ["gouts","L’endroit préféré de {name} pour se détendre, c’est où ?"],
+  ["souvenirs","Le souvenir à deux préféré de {name}, c’est lequel ?"],
+  ["souvenirs","La première chose que {name} a remarquée chez l’autre, c’est quoi ?"],
+  ["souvenirs","Le moment le plus drôle vécu ensemble, selon {name} ?"],
+  ["souvenirs","Le cadeau reçu préféré de {name}, c’est lequel ?"],
+  ["souvenirs","La sortie ou le voyage inoubliable de {name}, c’est lequel ?"],
+  ["souvenirs","La photo de vous deux préférée de {name}, c’est laquelle ?"],
+  ["souvenirs","Le compliment qui a le plus touché {name}, c’est lequel ?"],
+  ["souvenirs","La chanson qui rappelle l’autre à {name}, c’est laquelle ?"],
+  ["souvenirs","L’endroit lié à un beau souvenir pour {name}, c’est où ?"],
+  ["souvenirs","Le repas partagé le plus mémorable pour {name}, c’est lequel ?"],
+  ["souvenirs","Le fou rire inoubliable de {name} avec l’autre, c’était quand ?"],
+  ["souvenirs","Le moment où {name} a senti le plus de complicité avec l’autre ?"],
+  ["souvenirs","La surprise préférée de {name}, c’est laquelle ?"],
+  ["souvenirs","La première discussion mémorable avec l’autre, selon {name} ?"],
+  ["souvenirs","La chose faite ensemble que {name} veut absolument refaire ?"],
+  ["souvenirs","Le souvenir d’enfance préféré de {name}, c’est lequel ?"],
+  ["souvenirs","La plus belle journée passée ensemble, selon {name} ?"],
+  ["souvenirs","Le moment gênant mais drôle vécu ensemble, selon {name} ?"],
+  ["souvenirs","Le souvenir de fête ou d’anniversaire préféré de {name} ?"],
+  ["souvenirs","La chose que {name} a apprise grâce à l’autre, c’est quoi ?"],
+  ["reves","Le voyage de rêve de {name}, c’est où ?"],
+  ["reves","La maison de rêve de {name} : ville, campagne ou bord de mer ?"],
+  ["reves","Le métier de rêve de {name} dans son enfance, c’était quoi ?"],
+  ["reves","Le rêve que {name} veut réaliser à deux, c’est quoi ?"],
+  ["reves","L’animal que {name} aimerait adopter un jour, c’est lequel ?"],
+  ["reves","Le pays que {name} veut visiter en premier à deux, c’est lequel ?"],
+  ["reves","Le super-pouvoir que {name} aimerait avoir, c’est lequel ?"],
+  ["reves","Le moyen de transport de rêve de {name}, c’est quoi ?"],
+  ["reves","Le talent que {name} aimerait avoir, c’est lequel ?"],
+  ["reves","L’endroit où {name} aimerait vivre plus tard, c’est où ?"],
+  ["reves","Le projet de {name} pour les prochaines années, c’est quoi ?"],
+  ["reves","L’expérience que {name} veut essayer au moins une fois ?"],
+  ["reves","Les vacances parfaites pour {name}, c’est où et comment ?"],
+  ["reves","Le cadeau de rêve de {name}, c’est quoi ?"],
+  ["reves","La personne célèbre que {name} aimerait rencontrer, c’est qui ?"],
+  ["reves","La langue que {name} aimerait apprendre, c’est laquelle ?"],
+  ["reves","L’instrument de musique que {name} aimerait apprendre ?"],
+  ["reves","La cuisine du monde que {name} rêve de goûter ?"],
+  ["reves","Le rêve le plus fou de {name}, c’est quoi ?"],
+  ["reves","Le souhait de {name} pour votre avenir à deux, c’est quoi ?"],
+  ["quotidien","L’heure idéale de réveil pour {name}, c’est quand ?"],
+  ["quotidien","La première chose que {name} fait le matin, c’est quoi ?"],
+  ["quotidien","Le rituel du soir préféré de {name}, c’est quoi ?"],
+  ["quotidien","Le dimanche parfait pour {name}, ça ressemble à quoi ?"],
+  ["quotidien","La tâche ménagère que {name} déteste le plus ?"],
+  ["quotidien","La tâche à la maison que {name} préfère, c’est laquelle ?"],
+  ["quotidien","Le moment préféré de la journée pour {name}, c’est quand ?"],
+  ["quotidien","La façon préférée de {name} de se détendre après une journée fatigante ?"],
+  ["quotidien","L’application la plus utilisée par {name}, c’est laquelle ?"],
+  ["quotidien","La chose que {name} a toujours dans son sac ou sa poche ?"],
+  ["quotidien","Le plat que {name} cuisine le mieux, c’est quoi ?"],
+  ["quotidien","La boisson du matin de {name}, c’est quoi ?"],
+  ["quotidien","Le côté du lit préféré de {name}, c’est lequel ?"],
+  ["quotidien","Pour dormir, {name} préfère la fenêtre ouverte ou fermée ?"],
+  ["quotidien","La série que {name} aimerait regarder en ce moment ?"],
+  ["quotidien","Le passe-temps du moment de {name}, c’est quoi ?"],
+  ["quotidien","Le moyen de transport préféré de {name} au quotidien ?"],
+  ["quotidien","La petite chose qui met {name} de bonne humeur, c’est quoi ?"],
+  ["quotidien","Le petit plaisir quotidien de {name}, c’est quoi ?"],
+  ["quotidien","La soirée à la maison parfaite pour {name}, ça ressemble à quoi ?"],
+  ["romantique","Le geste romantique préféré de {name}, c’est lequel ?"],
+  ["romantique","Le mot doux préféré de {name}, c’est lequel ?"],
+  ["romantique","Le rendez-vous parfait pour {name}, ça ressemble à quoi ?"],
+  ["romantique","L’endroit romantique préféré de {name}, c’est où ?"],
+  ["romantique","Le compliment que {name} préfère recevoir, c’est lequel ?"],
+  ["romantique","La chanson d’amour ou la chanson à deux de {name} ?"],
+  ["romantique","Le cadeau romantique idéal pour {name}, c’est quoi ?"],
+  ["romantique","Le moment préféré de {name} avec l’autre au quotidien ?"],
+  ["romantique","Le geste qui dit « je t’aime » sans parler, pour {name} ?"],
+  ["romantique","La qualité préférée de {name} chez l’autre, c’est laquelle ?"],
+  ["romantique","La chose qui fait fondre {name}, c’est quoi ?"],
+  ["romantique","La soirée romantique parfaite pour {name}, ça ressemble à quoi ?"],
+  ["romantique","La fleur que {name} aimerait recevoir ou offrir ?"],
+  ["romantique","Le message qui fait toujours sourire {name}, c’est lequel ?"],
+  ["romantique","Le surnom préféré de {name}, c’est lequel ?"],
+  ["romantique","Le souvenir romantique préféré de {name}, c’est lequel ?"],
+  ["romantique","La promesse la plus importante dans un couple, selon {name} ?"],
+  ["romantique","Le petit rituel à deux que {name} aimerait créer ?"],
+  ["romantique","L’endroit de rêve de {name} pour un moment inoubliable à deux ?"],
+  ["romantique","La qualité la plus importante chez un partenaire, selon {name} ?"],
+  ["drole","Le talent inutile de {name}, c’est lequel ?"],
+  ["drole","La petite peur ridicule de {name}, c’est quoi ?"],
+  ["drole","La nourriture bizarre que {name} aime, c’est quoi ?"],
+  ["drole","La chose que {name} fait quand personne ne regarde ?"],
+  ["drole","Le surnom drôle que {name} donnerait à l’autre ?"],
+  ["drole","L’animal qui ressemble le plus à {name}, c’est lequel ?"],
+  ["drole","Le pire plat ou le plat raté mémorable de {name} ?"],
+  ["drole","L’excuse préférée de {name} pour rester au lit ?"],
+  ["drole","La chanson honteuse que {name} aime en secret ?"],
+  ["drole","L’objet que {name} perd le plus souvent, c’est quoi ?"],
+  ["drole","La chose qui fait rire {name} à tous les coups ?"],
+  ["drole","Le pire cadeau possible pour {name}, ce serait quoi ?"],
+  ["drole","Le métier impossible pour {name}, ce serait lequel ?"],
+  ["drole","La phrase que {name} dit tout le temps, c’est laquelle ?"],
+  ["drole","La manie ou l’habitude drôle de {name}, c’est quoi ?"],
+  ["drole","Le goût bizarre de {name} qui divise tout le monde ?"],
+  ["drole","Le super-pouvoir inutile que {name} aimerait avoir ?"],
+  ["drole","La première folie de {name} avec un très gros gain d’argent ?"],
+  ["drole","Le personnage de dessin animé qui ressemble le plus à {name} ?"],
+  ["drole","La chose que {name} ne partagerait jamais, c’est quoi ?"]
+];
+var quiz=null, quizLength=10, quizDraft="", quizDraftKey="", quizEditing=false;
+var quizError="", quizNewArmed=false, quizNewTimer=null;
+var quizRemoteSeen=[], quizCelebratedId="", quizRevealSoundKey="", quizLocalStartAt=0;
+function quizCleanSeen(list){
+  var out=[], seen={};
+  if(!Array.isArray(list)) return out;
+  list.forEach(function(id){
+    id=Math.floor(id);
+    if(id>=0&&id<QUIZ_QUESTIONS.length&&!seen[id]){ seen[id]=true; out.push(id); }
+  });
+  return out.slice(-240);
+}
+var quizSeen=quizCleanSeen(storageGet(QUIZ_SEEN_KEY));
+function quizMarkSeen(order){
+  order.forEach(function(id){
+    var at=quizSeen.indexOf(id);
+    if(at>=0) quizSeen.splice(at,1);
+    quizSeen.push(id);
+  });
+  quizSeen=quizSeen.slice(-240);
+  storageSet(QUIZ_SEEN_KEY,quizSeen);
+}
+function quizPickQuestions(total){
+  var combined=quizSeen.slice();
+  quizRemoteSeen.forEach(function(id){ if(combined.indexOf(id)<0) combined.push(id); });
+  var seenSet={};
+  combined.forEach(function(id){ seenSet[id]=true; });
+  var unseen=[], i;
+  for(i=0;i<QUIZ_QUESTIONS.length;i++) if(!seenSet[i]) unseen.push(i);
+  var pool=shuffle(unseen,Math.random);
+  if(pool.length<total){
+    /* Banque presque épuisée : on reprend d’abord les questions les
+       plus anciennes, en gardant celles de la dernière partie pour
+       la toute fin. */
+    var older=combined.slice(0,Math.max(0,combined.length-total));
+    var recent=combined.slice(Math.max(0,combined.length-total));
+    pool=pool.concat(shuffle(older,Math.random),shuffle(recent,Math.random));
+  }
+  return pool.slice(0,total);
+}
+function quizEscape(text){
+  return String(text==null?"":text).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function quizSubject(state){
+  var first=(state||quiz).firstSubject;
+  return ((state||quiz).round%2===0)?first:(first==="Flo"?"Sara":"Flo");
+}
+function quizGuesser(state){ return quizSubject(state)==="Flo"?"Sara":"Flo"; }
+function quizQuestionText(id,subject){
+  var q=QUIZ_QUESTIONS[id];
+  return q?q[1].replace("{name}",subject):"";
+}
+function quizNormalize(text){
+  var stop={le:1,la:1,les:1,un:1,une:1,des:1,de:1,du:1,au:1,aux:1,et:1,a:1,en:1,dans:1,sur:1,pour:1,avec:1,mon:1,ma:1,mes:1,ton:1,ta:1,tes:1,son:1,sa:1,ses:1,c:1,est:1,je:1,tu:1,il:1,elle:1,on:1,prefere:1,preferee:1,aime:1,adore:1};
+  var synonyms={bicyclette:"velo",auto:"voiture",minou:"chat",toutou:"chien",cinema:"film",chanson:"musique",vacances:"voyage",gateau:"dessert",sucrerie:"bonbon",bonbons:"bonbon",frites:"frite",pates:"pate",sushis:"sushi",burgers:"burger",pizzas:"pizza"};
+  var clean=String(text||"").toLowerCase()
+    .replace(/œ/g,"oe").replace(/æ/g,"ae")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim();
+  if(!clean) return "";
+  return clean.split(/\s+/).filter(function(word){ return !stop[word]; })
+    .map(function(word){
+      if(synonyms[word]) return synonyms[word];
+      if(word.length>3&&/[sx]$/.test(word)) word=word.slice(0,-1);
+      return synonyms[word]||word;
+    }).join(" ");
+}
+function quizAnswersMatch(truth,guess){
+  var a=quizNormalize(truth), b=quizNormalize(guess);
+  if(!a||!b) return false;
+  if(a===b) return true;
+  var at=a.split(" "), bt=b.split(" ");
+  var short=at.length<=bt.length?at:bt, long=at.length<=bt.length?bt:at;
+  var allIn=short.every(function(word){ return long.indexOf(word)>=0; });
+  if(allIn&&short.join("").length>=3) return true;
+  var common=at.filter(function(word){ return bt.indexOf(word)>=0; }).length;
+  return common>0&&common/Math.max(at.length,bt.length)>=0.6;
+}
+function quizPublicState(){
+  if(!quiz) return null;
+  var revealed=quiz.phase==="reveal"||quiz.phase==="finished";
+  return {
+    id:quiz.id, order:quiz.order.slice(), round:quiz.round,
+    firstSubject:quiz.firstSubject, phase:quiz.phase,
+    scores:{Flo:quiz.scores.Flo,Sara:quiz.scores.Sara},
+    answered:{Flo:!!quiz.answered.Flo,Sara:!!quiz.answered.Sara},
+    answers:revealed?{Flo:quiz.answers.Flo,Sara:quiz.answers.Sara}:{Flo:null,Sara:null},
+    match:revealed?quiz.match:null, awarded:!!quiz.awarded,
+    history:quiz.history.slice(), fromRole:liveRole||"", fromName:liveMyName
+  };
+}
+function quizSanitizeHistory(list){
+  if(!Array.isArray(list)) return [];
+  return list.slice(0,20).map(function(entry){
+    if(!entry||typeof entry!=="object") return null;
+    var qid=Math.floor(entry.qid);
+    if(qid<0||qid>=QUIZ_QUESTIONS.length) return null;
+    return {
+      qid:qid,
+      subject:entry.subject==="Sara"?"Sara":"Flo",
+      truth:String(entry.truth||"").slice(0,80),
+      guess:String(entry.guess||"").slice(0,80),
+      match:!!entry.match, awarded:!!entry.awarded
+    };
+  }).filter(Boolean);
+}
+function quizProgressValue(state){
+  var rank=state.phase==="finished"?2:state.phase==="reveal"?1:0;
+  return state.round*3+rank;
+}
+function quizApplyState(data,explicitStart){
+  if(!data||typeof data.id!=="string"||!Array.isArray(data.order)) return false;
+  var order=[], seen={};
+  data.order.forEach(function(id){
+    id=Math.floor(id);
+    if(id>=0&&id<QUIZ_QUESTIONS.length&&!seen[id]){ seen[id]=true; order.push(id); }
+  });
+  if(order.length<4||order.length>20) return false;
+  var round=Math.max(0,Math.min(order.length-1,Math.floor(data.round||0)));
+  var phase=["answer","reveal","finished"].indexOf(data.phase)>=0?data.phase:"answer";
+  if(phase==="finished") round=order.length-1;
+  var incoming={
+    id:data.id.slice(0,80), order:order, round:round,
+    firstSubject:data.firstSubject==="Sara"?"Sara":"Flo", phase:phase,
+    scores:{
+      Flo:Math.max(0,Math.min(order.length,Math.floor(data.scores&&data.scores.Flo||0))),
+      Sara:Math.max(0,Math.min(order.length,Math.floor(data.scores&&data.scores.Sara||0)))
+    },
+    answered:{Flo:!!(data.answered&&data.answered.Flo),Sara:!!(data.answered&&data.answered.Sara)},
+    answers:{Flo:null,Sara:null},
+    match:typeof data.match==="boolean"?data.match:null,
+    awarded:!!data.awarded,
+    history:quizSanitizeHistory(data.history)
+  };
+  if(phase==="reveal"||phase==="finished"){
+    incoming.answers.Flo=typeof(data.answers&&data.answers.Flo)==="string"?data.answers.Flo.slice(0,80):null;
+    incoming.answers.Sara=typeof(data.answers&&data.answers.Sara)==="string"?data.answers.Sara.slice(0,80):null;
+    incoming.answered.Flo=incoming.answered.Flo||!!incoming.answers.Flo;
+    incoming.answered.Sara=incoming.answered.Sara||!!incoming.answers.Sara;
+  }
+  if(quiz&&quiz.id===incoming.id&&!explicitStart){
+    if(quizProgressValue(incoming)<quizProgressValue(quiz)) return false;
+    if(phase==="answer"&&quiz.round===round){
+      /* Garder les réponses déjà reçues localement : l’état partagé
+         ne contient pas les réponses secrètes avant la révélation. */
+      ["Flo","Sara"].forEach(function(name){
+        if(quiz.answers[name]){ incoming.answers[name]=quiz.answers[name]; incoming.answered[name]=true; }
+      });
+    }
+  }else if(quiz&&quiz.id!==incoming.id&&!explicitStart){
+    /* Une partie différente ne remplace la nôtre que si elle vient
+       de la personne qui a créé la salle, ou si la nôtre est finie. */
+    if(data.fromRole!=="host"&&quiz.phase!=="finished") return false;
+  }
+  if(explicitStart&&quiz&&quiz.id!==incoming.id&&quiz.phase==="answer"&&quiz.round===0
+      &&!quiz.answered.Flo&&!quiz.answered.Sara&&Date.now()-quizLocalStartAt<4000
+      &&incoming.id<quiz.id){
+    /* Les deux ont lancé une partie en même temps : on garde la même
+       des deux côtés pour rester sur la même partie. */
+    return false;
+  }
+  var changed=!quiz||quiz.id!==incoming.id||quiz.round!==incoming.round||quiz.phase!==incoming.phase;
+  quiz=incoming;
+  if(explicitStart) quizLocalStartAt=Date.now();
+  quizLength=order.length;
+  quizMarkSeen(order);
+  if(changed){ quizDraft=""; quizDraftKey=""; quizEditing=false; quizError=""; }
+  if(quiz.phase!=="finished") quizCelebratedId="";
+  quizRender();
+  return true;
+}
+function quizStart(total){
+  total=[6,10,14].indexOf(total)>=0?total:10;
+  quizLength=total;
+  quiz={
+    id:"quiz-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1000000).toString(36),
+    order:quizPickQuestions(total), round:0,
+    firstSubject:liveOtherName(), phase:"answer",
+    scores:{Flo:0,Sara:0}, answered:{Flo:false,Sara:false},
+    answers:{Flo:null,Sara:null}, match:null, awarded:false, history:[]
+  };
+  quizDraft=""; quizDraftKey=""; quizEditing=false; quizError="";
+  quizCelebratedId=""; quizRevealSoundKey=""; quizLocalStartAt=Date.now();
+  quizMarkSeen(quiz.order);
+  showGame("quiz",true);
+  quizRender();
+  if(liveConnected){
+    liveSend({type:"game-view",game:"quiz"});
+    liveSend({type:"quiz-start",state:quizPublicState()});
+  }
+  beep(659,0.14); beep(880,0.18,0.1);
+}
+function quizReveal(broadcast){
+  if(!quiz||quiz.phase!=="answer") return false;
+  if(!quiz.answers.Flo||!quiz.answers.Sara) return false;
+  var subject=quizSubject(), guesser=quizGuesser();
+  quiz.match=quizAnswersMatch(quiz.answers[subject],quiz.answers[guesser]);
+  quiz.awarded=!!quiz.match;
+  if(quiz.match) quiz.scores[guesser]++;
+  quiz.phase="reveal";
+  quiz.history=quiz.history.filter(function(entry){ return entry.qid!==quiz.order[quiz.round]||entry.subject!==subject; });
+  quiz.history.push({
+    qid:quiz.order[quiz.round], subject:subject,
+    truth:quiz.answers[subject], guess:quiz.answers[guesser],
+    match:quiz.match, awarded:quiz.awarded
+  });
+  quizEditing=false; quizDraft=""; quizDraftKey="";
+  if(broadcast&&liveConnected) liveSend({type:"quiz-reveal",state:quizPublicState()});
+  quizRender();
+  var key=quiz.id+":"+quiz.round;
+  if(quizRevealSoundKey!==key){
+    quizRevealSoundKey=key;
+    if(quiz.match){ beep(784,0.16); beep(988,0.18,0.11); beep(1175,0.24,0.22); }
+    else { beep(523,0.16); beep(659,0.2,0.12); }
+  }
+  return true;
+}
+function quizSubmitAnswer(text){
+  if(!quiz||quiz.phase!=="answer") return;
+  text=String(text||"").trim().replace(/\s+/g," ").slice(0,80);
+  if(!text){
+    quizError="Écris une petite réponse, même courte, puis verrouille-la.";
+    quizRender();
+    var input=$("quiz-answer");
+    if(input) input.focus();
+    return;
+  }
+  quizError="";
+  quiz.answers[liveMyName]=text;
+  quiz.answered[liveMyName]=true;
+  quizEditing=false; quizDraft=""; quizDraftKey="";
+  if(liveConnected) liveSend({type:"quiz-answer",id:quiz.id,round:quiz.round,name:liveMyName,text:text});
+  if(!quizReveal(true)) quizRender();
+  beep(740,0.12);
+}
+function quizAdvance(broadcast){
+  if(!quiz||quiz.phase!=="reveal") return;
+  if(quiz.round>=quiz.order.length-1){
+    quiz.phase="finished";
+    quizRender();
+    if(quizCelebratedId!==quiz.id){
+      quizCelebratedId=quiz.id;
+      jingle(); hearts("quiz-stage");
+    }
+  }else{
+    quiz.round++;
+    quiz.phase="answer";
+    quiz.answers={Flo:null,Sara:null};
+    quiz.answered={Flo:false,Sara:false};
+    quiz.match=null; quiz.awarded=false;
+    quizDraft=""; quizDraftKey=""; quizEditing=false; quizError="";
+    quizRender();
+    beep(659,0.12);
+  }
+  if(broadcast&&liveConnected)
+    liveSend({type:"quiz-next",id:quiz.id,round:quiz.round,phase:quiz.phase});
+}
+function quizSyncOnConnect(kind){
+  if(!liveConnected) return;
+  liveSend({type:"quiz-seen",seen:quizSeen.slice()});
+  if(quiz){
+    liveSend({type:"quiz-state",state:quizPublicState()});
+    if(quiz.phase==="answer"&&quiz.answers[liveMyName]){
+      liveSend({type:"quiz-answer",id:quiz.id,round:quiz.round,name:liveMyName,text:quiz.answers[liveMyName]});
+    }
+  }
+  quizRender();
+}
+function quizHandleData(data){
+  if(data.type==="quiz-seen"){
+    quizRemoteSeen=quizCleanSeen(data.seen);
+    return;
+  }
+  if(data.type==="quiz-start"){
+    if(quizApplyState(data.state,true)){
+      showGame("quiz",false);
+      liveAddChat("",(liveRemoteName||liveOtherName())+" a lancé un quiz « Tu me connais ? » en "+quiz.order.length+" manches.","system");
+      beep(659,0.14); beep(880,0.18,0.1);
+    }
+    return;
+  }
+  if(data.type==="quiz-state"){
+    if(quizApplyState(data.state,false)&&currentGame==="quiz") quizRender();
+    return;
+  }
+  if(data.type==="quiz-reset"){
+    if(quiz&&quiz.id===data.id){ quiz=null; quizDraft=""; quizEditing=false; quizRender(); }
+    return;
+  }
+  if(!quiz||data.id!==quiz.id) return;
+  if(data.type==="quiz-answer"){
+    var name=data.name==="Sara"?"Sara":data.name==="Flo"?"Flo":null;
+    if(!name||name===liveMyName||data.round!==quiz.round||quiz.phase!=="answer") return;
+    if(typeof data.text!=="string"||!data.text.trim()) return;
+    quiz.answers[name]=data.text.trim().slice(0,80);
+    quiz.answered[name]=true;
+    if(!quizReveal(true)) quizRender();
+    return;
+  }
+  if(data.type==="quiz-reveal"){
+    if(data.state&&data.state.round===quiz.round&&quiz.phase==="answer"){
+      var before={Flo:quiz.answers.Flo,Sara:quiz.answers.Sara};
+      if(quizApplyState(data.state,false)){
+        if(!quiz.answers.Flo) quiz.answers.Flo=before.Flo;
+        if(!quiz.answers.Sara) quiz.answers.Sara=before.Sara;
+        quizRender();
+        var key=quiz.id+":"+quiz.round;
+        if(quizRevealSoundKey!==key){
+          quizRevealSoundKey=key;
+          if(quiz.match){ beep(784,0.16); beep(988,0.18,0.11); beep(1175,0.24,0.22); }
+          else { beep(523,0.16); beep(659,0.2,0.12); }
+        }
+      }
+    }
+    return;
+  }
+  if(data.type==="quiz-award"){
+    if(quiz.phase==="reveal"&&data.round===quiz.round&&!quiz.awarded){
+      quiz.awarded=true;
+      if(data.scores){
+        quiz.scores.Flo=Math.max(0,Math.min(quiz.order.length,Math.floor(data.scores.Flo||0)));
+        quiz.scores.Sara=Math.max(0,Math.min(quiz.order.length,Math.floor(data.scores.Sara||0)));
+      }
+      quiz.history.forEach(function(entry){
+        if(entry.qid===quiz.order[quiz.round]) entry.awarded=true;
+      });
+      quizRender(); beep(988,0.18);
+    }
+    return;
+  }
+  if(data.type==="quiz-next"){
+    if(quiz.phase==="reveal"){
+      if(data.phase==="finished"&&quiz.round>=quiz.order.length-1) quizAdvance(false);
+      else if(data.round===quiz.round+1) quizAdvance(false);
+    }
+  }
+}
+function quizScoreHtml(){
+  var scores=quiz?quiz.scores:{Flo:0,Sara:0};
+  return '<div class="quiz-scores" aria-label="Scores du quiz">'
+    +'<span class="quiz-score flo">Flo <b>'+scores.Flo+'</b></span>'
+    +'<span class="quiz-score sara">Sara <b>'+scores.Sara+'</b></span></div>';
+}
+function quizHeaderHtml(){
+  var html='<div class="quiz-top"><div><h2 class="quiz-title">Tu me connais <span class="heart">?</span></h2>'
+    +'<p class="quiz-subtitle">Répondez en secret, révélez en même temps, apprenez à vous connaître encore mieux.</p></div>'
+    +quizScoreHtml()+'</div>';
+  if(quiz){
+    var done=quiz.phase==="finished"?quiz.order.length:quiz.round+(quiz.phase==="reveal"?1:0);
+    var q=QUIZ_QUESTIONS[quiz.order[quiz.round]];
+    var cat=QUIZ_CATEGORIES[q[0]];
+    html+='<div class="quiz-progress" aria-hidden="true"><i style="width:'+Math.round(done/quiz.order.length*100)+'%"></i></div>'
+      +'<div class="quiz-meta"><span>Manche '+(quiz.round+1)+' sur '+quiz.order.length+'</span>'
+      +'<span class="quiz-cat">'+cat.icon+' '+cat.label+'</span>'
+      +'<span>'+(liveConnected?("En direct avec "+quizEscape(liveRemoteName||liveOtherName())):"En attente de "+liveOtherName())+'</span></div>';
+  }
+  return html;
+}
+function quizLobbyHtml(){
+  var other=liveOtherName();
+  var html=quizHeaderHtml();
+  html+='<div class="quiz-lobby-points">'
+    +'<div class="quiz-lobby-point"><span class="quiz-point-icon">💭</span><b>1. Une question sur l’un de vous</b>Les manches alternent entre Flo et Sara.</div>'
+    +'<div class="quiz-lobby-point"><span class="quiz-point-icon">🔒</span><b>2. Réponses secrètes</b>L’un donne sa vraie réponse, l’autre devine.</div>'
+    +'<div class="quiz-lobby-point"><span class="quiz-point-icon">❤️</span><b>3. Révélation ensemble</b>Un point tout doux si la devinette correspond.</div></div>';
+  if(liveConnected&&liveRemoteName&&liveRemoteName===liveMyName){
+    html+='<p class="quiz-presence">⚠️ Vous avez tous les deux choisi le prénom <strong>'+liveMyName+'</strong>. L’un de vous doit choisir l’autre prénom dans le salon avant de lancer le quiz.</p>';
+  }else if(liveConnected){
+    html+='<p class="quiz-presence online">🟢 '+quizEscape(liveRemoteName||other)+' est là ! Tu joues en tant que <strong>'+liveMyName+'</strong>. L’un de vous peut lancer la partie, l’autre arrivera dessus tout de suite.</p>';
+  }else{
+    html+='<p class="quiz-presence">⏳ '+other+' n’est pas encore connecté. Tu peux préparer la partie et répondre à la première manche en attendant, ou ouvrir le salon pour créer/rejoindre une salle avec un code.</p>'
+      +'<div class="quiz-choice-row"><strong>Je suis :</strong><div class="seg" role="group" aria-label="Choisir ton prénom pour le quiz">'
+      +'<button type="button" data-quiz-name="Flo" class="'+(liveMyName==="Flo"?"on":"")+'">Flo</button>'
+      +'<button type="button" data-quiz-name="Sara" class="'+(liveMyName==="Sara"?"on":"")+'">Sara</button></div></div>';
+  }
+  html+='<div class="quiz-choice-row"><strong>Nombre de manches :</strong><div class="seg" role="group" aria-label="Choisir le nombre de manches">'
+    +[6,10,14].map(function(n){
+      return '<button type="button" data-quiz-length="'+n+'" class="'+(quizLength===n?"on":"")+'">'+n+' manches</button>';
+    }).join("")+'</div></div>'
+    +'<p class="quiz-instruction">'+QUIZ_QUESTIONS.length+' questions variées — goûts, souvenirs, rêves, quotidien, romantique et drôle — tirées au hasard sans répétition, en évitant celles déjà jouées.</p>'
+    +'<div class="quiz-actions"><button type="button" class="btn" data-quiz-action="start"'
+    +((liveConnected&&liveRemoteName&&liveRemoteName===liveMyName)?" disabled":"")+'>'
+    +(liveConnected?"Commencer à deux ❤️":"Préparer la partie en attendant "+other)+'</button>'
+    +(liveConnected?"":'<button type="button" class="btn alt" data-quiz-action="salon">Ouvrir le salon</button>')
+    +'</div>';
+  return html;
+}
+function quizStatusHtml(){
+  return '<div class="quiz-status-grid">'
+    +["Flo","Sara"].map(function(name){
+      var done=quiz.answered[name];
+      var label=name===liveMyName?"Toi ("+name+")":name;
+      var detail=done?"Réponse verrouillée 🔒":(name===liveMyName?"À toi de répondre":(liveConnected?"Réfléchit…":"Pas encore connecté"));
+      return '<div class="quiz-status'+(done?" done":"")+'">'+(done?"✅":"⏳")+' '+label+'<small>'+detail+'</small></div>';
+    }).join("")+'</div>';
+}
+function quizAnswerHtml(){
+  var subject=quizSubject(), guesser=quizGuesser(), mine=liveMyName===subject;
+  var html=quizHeaderHtml()+'<div class="quiz-card">';
+  html+='<p class="quiz-subject">'+(mine?"💭 C’est à propos de toi, "+subject+" !":"💭 C’est à propos de "+subject+" — à toi de deviner, "+guesser+" !")+'</p>'
+    +'<h3 class="quiz-question">'+quizEscape(quizQuestionText(quiz.order[quiz.round],subject))+'</h3>';
+  var myAnswered=quiz.answered[liveMyName]&&!quizEditing;
+  if(myAnswered){
+    var other=liveOtherName();
+    html+='<div class="quiz-waiting"><span class="quiz-big-icon">'+(liveConnected?"⏳":"💌")+'</span>';
+    if(quiz.answered[other]&&!quiz.answers[other]){
+      html+='<h3>Révélation en cours…</h3><p>Vous avez tous les deux répondu, les réponses arrivent.</p>';
+    }else if(liveConnected){
+      html+='<h3>Ta réponse est verrouillée 🔒</h3><p>En attente de '+other+'… Dès que sa réponse est verrouillée aussi, vos deux réponses se révèlent en même temps.</p>';
+    }else{
+      html+='<h3>En attente de '+other+' 💌</h3><p>Ta réponse est prête et reste secrète. Connectez-vous dans le salon avec un code : '+other+' arrivera directement sur cette manche, répondra en secret, puis vos réponses se révéleront ensemble.</p>'
+        +'<div class="quiz-actions"><button type="button" class="btn alt" data-quiz-action="salon">Ouvrir le salon</button></div>';
+    }
+    html+='<div class="quiz-actions"><button type="button" class="btn ghost" data-quiz-action="edit">Modifier ma réponse</button></div></div>';
+  }else{
+    var key=quiz.id+":"+quiz.round+":"+(quizEditing?"edit":"new");
+    if(quizDraftKey!==key){
+      quizDraftKey=key;
+      quizDraft=quizEditing?(quiz.answers[liveMyName]||""):"";
+    }
+    html+='<p class="quiz-instruction">'
+      +(mine
+        ?"Donne ta vraie réponse, en secret : "+guesser+" ne la verra qu’à la révélation. Quelques mots suffisent."
+        :"Devine ce que "+subject+" va répondre, en secret. Quelques mots suffisent, comme "+subject+" le dirait.")
+      +'</p><form class="quiz-form" id="quiz-form"><label for="quiz-answer">'
+      +(mine?"Ta vraie réponse":"Ta devinette pour "+subject)+'</label>'
+      +'<div class="quiz-answer-row"><input id="quiz-answer" type="text" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="'
+      +(mine?"Écris ta réponse…":"Écris ce que "+subject+" va répondre…")+'" value="'+quizEscape(quizDraft)+'" />'
+      +'<button type="submit" class="btn">Verrouiller 🔒</button></div>'
+      +'<p class="quiz-error" role="alert"'+(quizError?"":" hidden")+'>'+quizEscape(quizError)+'</p>'
+      +(mine?"":'<div><button type="button" class="btn ghost" data-quiz-action="dontknow">Je ne sais pas 🤷</button></div>')
+      +'</form>';
+  }
+  html+=quizStatusHtml()+'</div>'+quizSmallActionsHtml();
+  return html;
+}
+function quizRevealHtml(){
+  var subject=quizSubject(), guesser=quizGuesser();
+  var last=quiz.round>=quiz.order.length-1;
+  var html=quizHeaderHtml()+'<div class="quiz-card">'
+    +'<p class="quiz-subject">✨ Révélation de la manche '+(quiz.round+1)+'</p>'
+    +'<h3 class="quiz-question">'+quizEscape(quizQuestionText(quiz.order[quiz.round],subject))+'</h3>'
+    +'<div class="quiz-reveal-grid">'
+    +'<div class="quiz-reveal-card truth"><small>💭 La vraie réponse de '+subject+'</small><strong>'+quizEscape(quiz.answers[subject]||"")+'</strong></div>'
+    +'<div class="quiz-reveal-card guess"><small>🔮 La devinette de '+guesser+'</small><strong>'+quizEscape(quiz.answers[guesser]||"")+'</strong></div></div>';
+  if(quiz.match){
+    html+='<p class="quiz-verdict match" role="status">🎉 Ça correspond ! +1 point pour '+guesser+', qui connaît bien '+subject+'.</p>';
+  }else if(quiz.awarded){
+    html+='<p class="quiz-verdict match" role="status">❤️ Même idée, dite autrement : +1 point pour '+guesser+'.</p>';
+  }else{
+    html+='<p class="quiz-verdict" role="status">Pas tout à fait cette fois — mais vous venez d’apprendre quelque chose l’un sur l’autre. Aucun point sur cette manche.</p>'
+      +'<div class="quiz-actions"><button type="button" class="btn ghost" data-quiz-action="award">C’est la même idée : compter le point ❤️</button></div>';
+  }
+  html+='<div class="quiz-actions"><button type="button" class="btn" data-quiz-action="next">'
+    +(last?"Voir le résultat final ❤️":"Manche suivante →")+'</button></div></div>'
+    +quizSmallActionsHtml();
+  return html;
+}
+function quizFinalHtml(){
+  var total=quiz.order.length;
+  var points=quiz.scores.Flo+quiz.scores.Sara;
+  var title,message;
+  if(quiz.scores.Flo===quiz.scores.Sara){
+    title="Égalité parfaite ❤️";
+    message="Autant de bonnes devinettes chacun : vous vous connaissez aussi bien l’un que l’autre.";
+  }else{
+    var winner=quiz.scores.Flo>quiz.scores.Sara?"Flo":"Sara";
+    var loser=winner==="Flo"?"Sara":"Flo";
+    title=winner+" connaît un peu mieux "+loser+" ❤️";
+    message="En douceur, sans perdant : chaque manche vous a appris quelque chose l’un sur l’autre.";
+  }
+  if(points>=Math.ceil(total*0.7)) message+=" Et avec "+points+" bonnes devinettes sur "+total+", vous vous connaissez déjà très bien !";
+  else if(points===0) message+=" Aucune devinette exacte cette fois, mais plein de belles découvertes pour la prochaine partie.";
+  var html=quizHeaderHtml()+'<div class="quiz-card quiz-final">'
+    +'<span class="quiz-big-icon">💞</span><h3>'+title+'</h3><p>'+message+'</p>'
+    +'<div class="quiz-final-scores">'
+    +'<div class="quiz-final-score flo"><b>'+quiz.scores.Flo+'</b><span>points pour Flo</span></div>'
+    +'<div class="quiz-final-score sara"><b>'+quiz.scores.Sara+'</b><span>points pour Sara</span></div></div>'
+    +'<div class="quiz-actions"><button type="button" class="btn" data-quiz-action="replay">Rejouer avec de nouvelles questions</button>'
+    +'<button type="button" class="btn ghost" data-quiz-action="lobby">Choisir une autre longueur</button></div>'
+    +'<div class="quiz-actions"><button type="button" class="btn alt" data-quiz-action="puzzle">Aller au puzzle</button>'
+    +'<button type="button" class="btn ghost" data-quiz-action="coloriage">Aller au coloriage</button></div>';
+  if(quiz.history.length){
+    html+='<details class="quiz-recap"><summary>Revoir vos réponses de la partie</summary><ol>'
+      +quiz.history.map(function(entry){
+        return '<li><b>'+quizEscape(quizQuestionText(entry.qid,entry.subject))+'</b><br>'
+          +'Vraie réponse : '+quizEscape(entry.truth)+' · Devinette : '+quizEscape(entry.guess)
+          +' '+(entry.match||entry.awarded?"✅":"💭")+'</li>';
+      }).join("")+'</ol></details>';
+  }
+  html+='</div>';
+  return html;
+}
+function quizSmallActionsHtml(){
+  return '<div class="quiz-small-actions">'
+    +'<button type="button" class="btn ghost" data-quiz-action="sound">Son : '+(soundOn?"oui":"non")+'</button>'
+    +'<button type="button" class="btn ghost" data-quiz-action="new">'
+    +(quizNewArmed?"Sûr ? Recommencer le quiz":"Nouvelle partie")+'</button></div>';
+}
+function quizRender(){
+  var box=$("quiz-content");
+  if(!box) return;
+  var active=document.activeElement;
+  var restoreFocus=active&&active.id==="quiz-answer";
+  var selection=restoreFocus?active.selectionStart:null;
+  if(!quiz) box.innerHTML=quizLobbyHtml();
+  else if(quiz.phase==="finished") box.innerHTML=quizFinalHtml();
+  else if(quiz.phase==="reveal") box.innerHTML=quizRevealHtml();
+  else box.innerHTML=quizAnswerHtml();
+  if(restoreFocus){
+    var input=$("quiz-answer");
+    if(input){
+      try{ input.focus({preventScroll:true}); }catch(err){ input.focus(); }
+      if(selection!=null){ try{ input.setSelectionRange(selection,selection); }catch(err){} }
+    }
+  }
+}
+$("hero-quiz").addEventListener("click",function(){ showGame("quiz",true); });
+$("quiz-content").addEventListener("input",function(ev){
+  if(ev.target&&ev.target.id==="quiz-answer"){
+    quizDraft=ev.target.value;
+    if(quizError){ quizError=""; var err=ev.target.closest("form").querySelector(".quiz-error"); if(err) err.hidden=true; }
+  }
+});
+$("quiz-content").addEventListener("submit",function(ev){
+  if(ev.target&&ev.target.id==="quiz-form"){
+    ev.preventDefault();
+    var input=$("quiz-answer");
+    quizSubmitAnswer(input?input.value:"");
+  }
+});
+$("quiz-content").addEventListener("click",function(ev){
+  var nameBtn=ev.target.closest("[data-quiz-name]");
+  if(nameBtn&&!liveConnected&&!quiz){
+    liveMyName=nameBtn.getAttribute("data-quiz-name");
+    document.querySelectorAll("[data-live-name]").forEach(function(btn){
+      btn.classList.toggle("on",btn.getAttribute("data-live-name")===liveMyName);
+    });
+    pzStats(); colStats(); quizRender();
+    return;
+  }
+  var lengthBtn=ev.target.closest("[data-quiz-length]");
+  if(lengthBtn&&!quiz){
+    quizLength=parseInt(lengthBtn.getAttribute("data-quiz-length"),10)||10;
+    quizRender();
+    return;
+  }
+  var btn=ev.target.closest("[data-quiz-action]");
+  if(!btn) return;
+  var action=btn.getAttribute("data-quiz-action");
+  if(action==="start"||action==="replay") quizStart(quizLength);
+  else if(action==="salon"){
+    liveSetOpen(true);
+    $("live").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  else if(action==="dontknow") quizSubmitAnswer("Je ne sais pas 🤷");
+  else if(action==="edit"){ quizEditing=true; quizDraftKey=""; quizRender(); var input=$("quiz-answer"); if(input) input.focus(); }
+  else if(action==="award"&&quiz&&quiz.phase==="reveal"&&!quiz.awarded){
+    quiz.awarded=true;
+    quiz.scores[quizGuesser()]++;
+    quiz.history.forEach(function(entry){
+      if(entry.qid===quiz.order[quiz.round]) entry.awarded=true;
+    });
+    if(liveConnected) liveSend({type:"quiz-award",id:quiz.id,round:quiz.round,scores:{Flo:quiz.scores.Flo,Sara:quiz.scores.Sara}});
+    quizRender(); beep(988,0.18);
+  }
+  else if(action==="next") quizAdvance(true);
+  else if(action==="lobby"){
+    if(quiz&&liveConnected) liveSend({type:"quiz-reset",id:quiz.id});
+    quiz=null; quizDraft=""; quizEditing=false; quizRender();
+  }
+  else if(action==="puzzle") showGame("puzzle",true);
+  else if(action==="coloriage") showGame("coloriage",true);
+  else if(action==="sound"){ setSound(!soundOn); quizRender(); }
+  else if(action==="new"){
+    if(!quizNewArmed){
+      quizNewArmed=true; quizRender();
+      clearTimeout(quizNewTimer);
+      quizNewTimer=setTimeout(function(){ quizNewArmed=false; quizRender(); },3500);
+    }else{
+      clearTimeout(quizNewTimer); quizNewArmed=false;
+      quizStart(quiz?quiz.order.length:quizLength);
+    }
+  }
+});
+quizRender();
 
 /* ---------- coloriage : interactions ---------- */
 $("col-puzzle").addEventListener("click",function(){ showGame("puzzle",true); });
