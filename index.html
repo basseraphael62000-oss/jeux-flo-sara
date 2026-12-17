@@ -666,14 +666,34 @@
   .mk-subtitle{color:var(--muted); font-weight:900; margin:4px 0 12px}
   .mk-presence{padding:11px 15px; border-radius:16px; background:var(--pastel4); font-weight:900; margin:0 0 14px}
   .mk-presence.online{background:var(--pastel2)}
-  .mk-chooser{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px}
+  .mk-new-info{
+    background:rgba(23,16,28,.48); border:1px solid rgba(255,255,255,.1);
+    border-radius:16px; padding:12px 16px; margin:0 0 14px; font-weight:800;
+  }
+  .mk-new-info .when{color:var(--teal)}
+  .mk-chooser{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 16px}
+  .mk-level-group{
+    background:rgba(23,16,28,.38); border:1px solid rgba(255,255,255,.08);
+    border-radius:18px; padding:11px 12px 12px;
+  }
+  .mk-level-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.08rem; margin:0 0 9px;
+  }
+  .mk-level-head span{color:var(--muted); font-family:inherit; font-size:.82rem; font-weight:900; white-space:nowrap}
+  .mk-level-chips{display:flex; gap:7px; flex-wrap:wrap}
   .mk-chip{
+    display:inline-flex; align-items:center; gap:7px;
     border:1px solid var(--line); background:rgba(23,16,28,.5); color:var(--muted);
-    border-radius:999px; padding:8px 14px; font-weight:900; font-size:.94rem; min-height:44px;
+    border-radius:999px; padding:8px 13px; font-weight:900; font-size:.94rem; min-height:44px;
   }
   .mk-chip.on{background:var(--sun); color:#3a2a05; border-color:var(--sun)}
   .mk-chip .mk-done{color:var(--teal); font-weight:900}
   .mk-chip.on .mk-done{color:#0b6e64}
+  .mk-new-badge{
+    background:var(--coral); color:#fff; font-size:.7rem; font-weight:900;
+    padding:3px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,.35);
+  }
   .mk-story{
     background:rgba(23,16,28,.48); border:1px solid rgba(255,255,255,.1);
     border-radius:20px; padding:16px 18px; margin:0 0 18px;
@@ -799,6 +819,7 @@
   @media (max-width:640px){
     .murdoku-stage{margin:0 27px; padding:17px 15px 22px; border-radius:24px}
     .murdoku-tip{margin-left:27px; margin-right:27px}
+    .mk-chooser{grid-template-columns:1fr; gap:9px}
     .mk-person{padding:5px 11px 5px 6px; font-size:.94rem}
     .mk-avatar{width:34px; height:34px}
     .mk-actions .btn{flex:1 1 100%}
@@ -1551,7 +1572,7 @@
     <div class="murdoku-stage" id="murdoku-stage">
       <div id="murdoku-content"></div>
     </div>
-    <p class="tip murdoku-tip">Le Murdoku se joue comme une enquête de logique&nbsp;: placez chaque personnage sur la grille, un seul par ligne et par colonne, en suivant les indices. Le coupable était seul avec la victime dans une pièce, tous les innocents avaient un témoin. Touchez un personnage puis une case pour le placer, touchez un personnage sur la grille pour le reprendre, et utilisez le mode «&nbsp;✕ Éliminer&nbsp;» pour marquer les cases impossibles pendant que vous réfléchissez. «&nbsp;Vérifier en douceur&nbsp;» dit combien d’indices sont respectés sans révéler la solution, et le «&nbsp;Coup de pouce&nbsp;» place un personnage au bon endroit quand vous bloquez. Dans le salon en direct, vous enquêtez sur exactement la même grille&nbsp;: placements, ✕, vérification et accusation apparaissent tout de suite sur l’autre écran, avec un petit point turquoise pour Flo et rose pour Sara sur les personnages placés.</p>
+    <p class="tip murdoku-tip">Le Murdoku se joue comme une enquête de logique&nbsp;: placez chaque personnage sur la grille, un seul par ligne et par colonne, en suivant les indices. Le coupable était seul avec la victime dans une pièce, tous les innocents avaient un témoin. Touchez un personnage puis une case pour le placer, touchez un personnage sur la grille pour le reprendre, et utilisez le mode «&nbsp;✕ Éliminer&nbsp;» pour marquer les cases impossibles pendant que vous réfléchissez. «&nbsp;Vérifier en douceur&nbsp;» dit combien d’indices sont respectés sans révéler la solution, et le «&nbsp;Coup de pouce&nbsp;» place un personnage au bon endroit quand vous bloquez. Dans le salon en direct, vous enquêtez sur exactement la même grille&nbsp;: placements, ✕, vérification et accusation apparaissent tout de suite sur l’autre écran, avec un petit point turquoise pour Flo et rose pour Sara sur les personnages placés. Et comme les puzzles, de nouvelles enquêtes arrivent chaque lundi avec un badge «&nbsp;Nouveau&nbsp;».</p>
   </section>
 
   <section class="countdown" aria-label="Compte à rebours avant de vous voir">
@@ -6573,8 +6594,19 @@ updateMenu();
    enquête a une solution unique, vérifiée par énumération complète
    des placements possibles. Dans le salon, la grille, les ✕ de
    réflexion, la vérification et l'accusation sont synchronisés :
-   chaque changement envoie l'état complet (petit) à l'autre. */
-var MURDOKU_DATA = [{"level":"Facile","n":4,"title":"Le manoir des Lilas","story":"On a retrouvé Mamie Rose sans vie dans le manoir des Lilas, juste après le thé.","ending":"C’était {m}, qui voulait garder le collier de perles de Mamie Rose. La justice s’en occupe maintenant !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Jardin","le jardin"],["Chambre","la chambre"]],"people":["Mamie Rose","Léa","Hugo","Nina"],"victim":0,"objects":[[5,"🪴","la plante"],[14,"🫖","la théière"],[11,"🐱","le chat"]],"grid":[0,0,0,2,1,0,2,2,1,1,3,3,1,3,3,3],"solution":[9,3,6,12],"murderer":3,"clues":[["sameRoom",1,2],["objAdj",2,0],["room",2,2],["room",1,2],["objAdj",0,0],["room",3,1]]},{"level":"Facile","n":4,"title":"Le café du port","story":"Le capitaine Paul a été retrouvé sans vie au café du port, sa tasse encore chaude à la main.","ending":"C’était {m}, qui rêvait de mettre la main sur la carte au trésor du capitaine !","rooms":[["Terrasse","la terrasse"],["Comptoir","le comptoir"],["Réserve","la réserve"],["Salon","le salon"]],"people":["Capitaine Paul","Inès","Marco","Zoé"],"victim":0,"objects":[[5,"⚓","l’ancre"],[1,"💡","la lampe"],[9,"🎹","le piano"]],"grid":[2,0,0,0,2,2,2,0,1,1,1,3,1,3,3,3],"solution":[13,6,0,11],"murderer":3,"clues":[["room",1,2],["objAdj",1,0],["objAdj",0,2],["sameRoom",1,2],["room",2,2],["room",3,3]]},{"level":"Moyen","n":5,"title":"La villa aux oliviers","story":"Oncle Albert a été retrouvé sans vie dans la villa aux oliviers, le soir de son anniversaire.","ending":"C’était {m}, qui voulait hériter de la villa avant tout le monde !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Bureau","le bureau"],["Terrasse","la terrasse"],["Chambre","la chambre"]],"people":["Oncle Albert","Camille","Rayan","Sofia","Théo"],"victim":0,"objects":[[6,"🛋️","le fauteuil"],[18,"🖼️","le tableau"],[7,"🕯️","la bougie"],[23,"🐱","le chat"]],"grid":[3,3,3,2,2,4,4,4,2,2,4,0,1,1,2,0,0,0,1,1,0,0,0,1,1],"solution":[8,20,11,17,4],"murderer":4,"clues":[["objAdj",2,0],["sameRoom",1,2],["objAdj",0,2],["room",3,0],["objAdj",3,1],["sameRoom",1,3],["room",4,2]]},{"level":"Moyen","n":5,"title":"Le train de nuit","story":"Madame Voisin a été retrouvée sans vie dans le train de nuit, entre deux gares.","ending":"C’était {m}, qui voulait voler le rubis cousu dans le manteau de Madame Voisin !","rooms":[["Cabine","la cabine"],["Wagon","le wagon-restaurant"],["Couloir","le couloir"],["Salon","le salon"],["Quai","le quai"]],"people":["Madame Voisin","Élise","Karim","Louise","Noah"],"victim":0,"objects":[[11,"🧳","la valise"],[22,"💡","la lampe"],[2,"📚","le livre"],[13,"🫖","la théière"]],"grid":[4,4,4,1,1,2,2,1,1,1,3,2,1,0,0,3,3,0,0,0,3,3,0,0,0],"solution":[16,20,9,12,3],"murderer":1,"clues":[["objAdj",4,2],["room",3,1],["sameRoom",3,4],["room",1,3],["objAdj",0,0],["sameRoom",2,3],["objAdj",3,0]]},{"level":"Difficile","n":6,"title":"Le château de brume","story":"Le comte Henri a été retrouvé sans vie dans le château de brume, un soir d’orage.","ending":"C’était {m}, qui voulait s’emparer de la clé du coffre du comte !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Biblio.","la bibliothèque"],["Bureau","le bureau"],["Cave","la cave"],["Grenier","le grenier"]],"people":["Comte Henri","Alice","Basile","Chloé","David","Emma"],"victim":0,"objects":[[2,"🕰️","l’horloge"],[19,"🎹","le piano"],[16,"🕯️","la bougie"],[30,"🖼️","le tableau"]],"grid":[2,0,0,5,4,4,2,0,0,5,4,4,2,0,5,5,4,4,2,2,5,1,1,1,3,2,5,1,1,1,3,3,3,3,3,1],"solution":[22,14,3,6,35,25],"murderer":4,"clues":[["objAdj",2,0],["room",4,1],["room",3,2],["objRoom",3,1],["sameRoom",3,5],["objAdj",0,2],["objAdj",5,1],["sameRoom",1,2]]},{"level":"Difficile","n":6,"title":"La croisière du soir","story":"L’armateur Léon a été retrouvé sans vie pendant la croisière du soir, sous les étoiles.","ending":"C’était {m}, qui voulait prendre le contrôle du navire et de sa cargaison !","rooms":[["Pont","le pont"],["Cabine","la cabine"],["Salon","le salon"],["Cuisine","la cuisine"],["Piscine","la piscine"],["Biblio.","la bibliothèque"]],"people":["Armateur Léon","Fanny","Gabriel","Hana","Igor","Jade"],"victim":0,"objects":[[33,"⚓","l’ancre"],[4,"🪴","la plante"],[8,"🛋️","le fauteuil"],[29,"🧳","la valise"]],"grid":[5,5,5,5,3,3,2,2,5,5,3,3,2,2,2,3,3,3,2,1,4,4,4,4,1,1,0,4,4,0,1,1,0,0,0,0],"solution":[7,5,15,34,18,26],"murderer":4,"clues":[["room",2,3],["objAdj",0,2],["objRoom",1,1],["objAdj",3,0],["room",4,2],["objAdj",1,1],["sameRoom",3,5],["sameRoom",1,2]]}];
+   chaque changement envoie l'état complet (petit) à l'autre.
+   Réserve hebdomadaire, comme les puzzles : les 6 premières enquêtes
+   sont toujours ouvertes ; les suivantes portent une date de sortie
+   « release » (un lundi, AAAA-MM-JJ), 3 par semaine — une facile, une
+   moyenne, une difficile. Avant cette date, l'enquête est cachée ;
+   le jour venu, elle apparaît avec un badge « Nouveau » pendant sa
+   première semaine. La date est lue à l'heure de Paris (mêmes
+   fonctions que les puzzles : pzIsUnlocked / pzIsNew), donc Flo et
+   Sara voient exactement les mêmes nouveautés au même moment, sans
+   serveur. Pour ajouter une semaine : ajouter 3 enquêtes à la fin
+   de MURDOKU_DATA avec le lundi voulu (ne jamais réordonner les
+   anciennes : les sauvegardes et les ✓ utilisent leur numéro). */
+var MURDOKU_DATA = [{"level":"Facile","n":4,"title":"Le manoir des Lilas","story":"On a retrouvé Mamie Rose sans vie dans le manoir des Lilas, juste après le thé.","ending":"C’était {m}, qui voulait garder le collier de perles de Mamie Rose. La justice s’en occupe maintenant !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Jardin","le jardin"],["Chambre","la chambre"]],"people":["Mamie Rose","Léa","Hugo","Nina"],"victim":0,"objects":[[5,"🪴","la plante"],[14,"🫖","la théière"],[11,"🐱","le chat"]],"grid":[0,0,0,2,1,0,2,2,1,1,3,3,1,3,3,3],"solution":[9,3,6,12],"murderer":3,"clues":[["sameRoom",1,2],["objAdj",2,0],["room",2,2],["room",1,2],["objAdj",0,0],["room",3,1]]},{"level":"Facile","n":4,"title":"Le café du port","story":"Le capitaine Paul a été retrouvé sans vie au café du port, sa tasse encore chaude à la main.","ending":"C’était {m}, qui rêvait de mettre la main sur la carte au trésor du capitaine !","rooms":[["Terrasse","la terrasse"],["Comptoir","le comptoir"],["Réserve","la réserve"],["Salon","le salon"]],"people":["Capitaine Paul","Inès","Marco","Zoé"],"victim":0,"objects":[[5,"⚓","l’ancre"],[1,"💡","la lampe"],[9,"🎹","le piano"]],"grid":[2,0,0,0,2,2,2,0,1,1,1,3,1,3,3,3],"solution":[13,6,0,11],"murderer":3,"clues":[["room",1,2],["objAdj",1,0],["objAdj",0,2],["sameRoom",1,2],["room",2,2],["room",3,3]]},{"level":"Moyen","n":5,"title":"La villa aux oliviers","story":"Oncle Albert a été retrouvé sans vie dans la villa aux oliviers, le soir de son anniversaire.","ending":"C’était {m}, qui voulait hériter de la villa avant tout le monde !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Bureau","le bureau"],["Terrasse","la terrasse"],["Chambre","la chambre"]],"people":["Oncle Albert","Camille","Rayan","Sofia","Théo"],"victim":0,"objects":[[6,"🛋️","le fauteuil"],[18,"🖼️","le tableau"],[7,"🕯️","la bougie"],[23,"🐱","le chat"]],"grid":[3,3,3,2,2,4,4,4,2,2,4,0,1,1,2,0,0,0,1,1,0,0,0,1,1],"solution":[8,20,11,17,4],"murderer":4,"clues":[["objAdj",2,0],["sameRoom",1,2],["objAdj",0,2],["room",3,0],["objAdj",3,1],["sameRoom",1,3],["room",4,2]]},{"level":"Moyen","n":5,"title":"Le train de nuit","story":"Madame Voisin a été retrouvée sans vie dans le train de nuit, entre deux gares.","ending":"C’était {m}, qui voulait voler le rubis cousu dans le manteau de Madame Voisin !","rooms":[["Cabine","la cabine"],["Wagon","le wagon-restaurant"],["Couloir","le couloir"],["Salon","le salon"],["Quai","le quai"]],"people":["Madame Voisin","Élise","Karim","Louise","Noah"],"victim":0,"objects":[[11,"🧳","la valise"],[22,"💡","la lampe"],[2,"📚","le livre"],[13,"🫖","la théière"]],"grid":[4,4,4,1,1,2,2,1,1,1,3,2,1,0,0,3,3,0,0,0,3,3,0,0,0],"solution":[16,20,9,12,3],"murderer":1,"clues":[["objAdj",4,2],["room",3,1],["sameRoom",3,4],["room",1,3],["objAdj",0,0],["sameRoom",2,3],["objAdj",3,0]]},{"level":"Difficile","n":6,"title":"Le château de brume","story":"Le comte Henri a été retrouvé sans vie dans le château de brume, un soir d’orage.","ending":"C’était {m}, qui voulait s’emparer de la clé du coffre du comte !","rooms":[["Cuisine","la cuisine"],["Salon","le salon"],["Biblio.","la bibliothèque"],["Bureau","le bureau"],["Cave","la cave"],["Grenier","le grenier"]],"people":["Comte Henri","Alice","Basile","Chloé","David","Emma"],"victim":0,"objects":[[2,"🕰️","l’horloge"],[19,"🎹","le piano"],[16,"🕯️","la bougie"],[30,"🖼️","le tableau"]],"grid":[2,0,0,5,4,4,2,0,0,5,4,4,2,0,5,5,4,4,2,2,5,1,1,1,3,2,5,1,1,1,3,3,3,3,3,1],"solution":[22,14,3,6,35,25],"murderer":4,"clues":[["objAdj",2,0],["room",4,1],["room",3,2],["objRoom",3,1],["sameRoom",3,5],["objAdj",0,2],["objAdj",5,1],["sameRoom",1,2]]},{"level":"Difficile","n":6,"title":"La croisière du soir","story":"L’armateur Léon a été retrouvé sans vie pendant la croisière du soir, sous les étoiles.","ending":"C’était {m}, qui voulait prendre le contrôle du navire et de sa cargaison !","rooms":[["Pont","le pont"],["Cabine","la cabine"],["Salon","le salon"],["Cuisine","la cuisine"],["Piscine","la piscine"],["Biblio.","la bibliothèque"]],"people":["Armateur Léon","Fanny","Gabriel","Hana","Igor","Jade"],"victim":0,"objects":[[33,"⚓","l’ancre"],[4,"🪴","la plante"],[8,"🛋️","le fauteuil"],[29,"🧳","la valise"]],"grid":[5,5,5,5,3,3,2,2,5,5,3,3,2,2,2,3,3,3,2,1,4,4,4,4,1,1,0,4,4,0,1,1,0,0,0,0],"solution":[7,5,15,34,18,26],"murderer":4,"clues":[["room",2,3],["objAdj",0,2],["objRoom",1,1],["objAdj",3,0],["room",4,2],["objAdj",1,1],["sameRoom",3,5],["sameRoom",1,2]]},{"level":"Facile","n":4,"title":"Le phare de minuit","story":"On a retrouvé le Père Lumière sans vie dans le phare, juste avant minuit.","ending":"C’était {m}, qui voulait voler la clé de la salle de la lampe pour éteindre le phare !","rooms":[["Lampe","la salle de la lampe"],["Escalier","l’escalier"],["Cuisine","la cuisine"],["Terrasse","la terrasse"]],"people":["Père Lumière","Ana","Jules","Mina"],"victim":0,"objects":[[1,"🔭","le télescope"],[7,"🕯️","la bougie"],[9,"🐱","le chat"]],"grid":[2,2,1,1,2,2,3,1,2,3,3,0,3,3,0,0],"solution":[0,14,5,11],"murderer":2,"clues":[["objAdj",2,2],["room",3,0],["objAdj",0,0],["room",1,0],["sameRoom",1,3],["objAdj",3,1]],"release":"2026-12-14"},{"level":"Moyen","n":5,"title":"Le marché de Noël","story":"On a retrouvé Monsieur Cannelle sans vie au marché de Noël, les guirlandes encore allumées.","ending":"C’était {m}, qui voulait garder pour lui tout seul la recette secrète des biscuits !","rooms":[["Chalets","les chalets"],["Sapin","le grand sapin"],["Patinoire","la patinoire"],["Atelier","l’atelier"],["Goûter","le coin goûter"]],"people":["Monsieur Cannelle","Lina","Oscar","Rose","Tim"],"victim":0,"objects":[[21,"🎁","le cadeau"],[0,"🛷","le traîneau"],[13,"⭐","l’étoile"],[6,"🍪","le biscuit"]],"grid":[3,3,3,0,0,3,3,0,0,1,2,2,4,4,1,2,2,4,4,1,2,2,2,4,1],"solution":[8,15,11,4,22],"murderer":3,"clues":[["objAdj",2,3],["objRoom",4,0],["objAdj",4,0],["room",3,0],["objAdj",0,2],["sameRoom",2,4],["sameRoom",1,4]],"release":"2026-12-14"},{"level":"Difficile","n":6,"title":"L’opéra de velours","story":"On a retrouvé la Diva Céleste sans vie à l’opéra, juste après le dernier rappel.","ending":"C’était {m}, qui voulait prendre sa place de vedette dès le prochain spectacle !","rooms":[["Scène","la scène"],["Loges","les loges"],["Foyer","le foyer"],["Orchestre","la fosse d’orchestre"],["Balcon","le balcon"],["Coulisses","les coulisses"]],"people":["Diva Céleste","Alban","Béa","Cyrus","Daphné","Émile"],"victim":0,"objects":[[13,"🎭","le masque"],[29,"🎻","le violon"],[5,"🕯️","la bougie"],[28,"🌹","la rose"]],"grid":[4,4,4,0,0,0,4,4,0,0,0,0,3,3,1,5,5,2,3,3,1,5,5,2,3,1,1,1,5,2,3,3,1,1,2,2],"solution":[23,7,34,27,14,0],"murderer":2,"clues":[["sameRoom",3,4],["room",4,1],["sameRoom",1,5],["objAdj",3,3],["objAdj",0,1],["room",1,4],["room",2,2],["objAdj",1,0]],"release":"2026-12-14"},{"level":"Facile","n":4,"title":"La cabane du lac","story":"On a retrouvé Papi Fernand sans vie dans sa cabane du lac, à l’aube.","ending":"C’était {m}, qui voulait vendre la cabane sans rien dire à la famille !","rooms":[["Terrasse","la terrasse"],["Cuisine","la cuisine"],["Chambre","la chambre"],["Ponton","le ponton"]],"people":["Papi Fernand","Awa","Léo","Sarah"],"victim":0,"objects":[[3,"🎣","la canne à pêche"],[6,"🛶","le canot"],[13,"🪵","le tas de bois"]],"grid":[0,2,2,2,0,0,2,2,0,3,1,1,3,3,1,1],"solution":[5,10,15,0],"murderer":3,"clues":[["objAdj",1,1],["room",2,1],["objAdj",0,1],["room",1,1],["room",3,0],["sameRoom",1,2]],"release":"2026-12-21"},{"level":"Moyen","n":5,"title":"Le musée des étoiles","story":"On a retrouvé la Professeure Nova sans vie au musée des étoiles, sous la grande coupole.","ending":"C’était {m}, qui voulait voler la météorite exposée dans la galerie !","rooms":[["Planétarium","le planétarium"],["Galerie","la galerie"],["Observatoire","l’observatoire"],["Atelier","l’atelier"],["Jardin","le jardin"]],"people":["Professeure Nova","Idris","Jade","Kenji","Louna"],"victim":0,"objects":[[8,"🔭","le télescope"],[10,"🌙","la lune"],[5,"🚀","la fusée"],[22,"💎","le cristal"]],"grid":[4,4,1,1,1,4,4,4,4,1,2,4,0,0,0,2,2,0,3,3,2,2,0,3,3],"solution":[23,11,19,0,7],"murderer":2,"clues":[["objAdj",0,3],["sameRoom",1,4],["sameRoom",1,3],["objAdj",3,2],["objRoom",3,2],["room",2,3],["objAdj",4,0]],"release":"2026-12-21"},{"level":"Difficile","n":6,"title":"Le palais de glace","story":"On a retrouvé la Reine Alba sans vie dans son palais de glace, un soir de grand froid.","ending":"C’était {m}, qui voulait s’emparer du sceptre de cristal de la reine !","rooms":[["Trône","la salle du trône"],["Patinoire","la patinoire"],["Galerie","la galerie"],["Chapelle","la chapelle"],["Terrasse","la terrasse"],["Cave","la cave"]],"people":["Reine Alba","Boris","Célia","Dante","Farid","Gina"],"victim":0,"objects":[[24,"👑","la couronne"],[14,"❄️","le flocon géant"],[20,"🕯️","la bougie"],[22,"🖼️","le tableau"]],"grid":[0,2,2,2,2,2,0,2,2,2,1,1,0,0,3,3,1,1,0,4,3,5,1,1,4,4,3,5,1,5,4,4,3,5,5,5],"solution":[8,28,30,19,3,17],"murderer":4,"clues":[["objAdj",0,1],["sameRoom",2,3],["sameRoom",1,5],["room",4,2],["objRoom",3,0],["objRoom",5,3],["objAdj",1,3],["objAdj",3,2]],"release":"2026-12-21"},{"level":"Facile","n":4,"title":"La boulangerie d’or","story":"On a retrouvé Madame Brioche sans vie dans sa boulangerie, avant l’ouverture.","ending":"C’était {m}, qui voulait voler la recette du fameux pain d’or !","rooms":[["Fournil","le fournil"],["Boutique","la boutique"],["Réserve","la réserve"],["Cour","la cour"]],"people":["Madame Brioche","Nora","Pablo","Rina"],"victim":0,"objects":[[11,"🥐","le croissant doré"],[1,"🥖","la baguette"],[10,"🐱","le chat"]],"grid":[0,0,0,2,3,0,2,2,3,3,1,1,3,1,1,1],"solution":[6,12,9,3],"murderer":3,"clues":[["room",3,2],["objAdj",0,2],["sameRoom",1,2],["objAdj",2,2],["room",2,3],["room",1,3]],"release":"2026-12-28"},{"level":"Moyen","n":5,"title":"Le cirque des lucioles","story":"On a retrouvé Monsieur Loyal sans vie sous le chapiteau, après le spectacle des lucioles.","ending":"C’était {m}, qui voulait cacher les lucioles pour un cirque rival !","rooms":[["Piste","la piste"],["Loges","les loges"],["Billetterie","la billetterie"],["Écurie","l’écurie"],["Buvette","la buvette"]],"people":["Monsieur Loyal","Sana","Uma","Victor","Wafa"],"victim":0,"objects":[[9,"🤹","les massues"],[11,"🎈","le ballon"],[17,"🐴","le cheval"],[10,"⭐","l’étoile"]],"grid":[1,1,4,4,4,1,1,4,4,4,0,1,1,2,2,0,3,3,2,2,0,3,3,3,2],"solution":[18,5,24,1,12],"murderer":2,"clues":[["sameRoom",1,4],["sameRoom",3,4],["room",2,2],["objAdj",1,3],["objAdj",0,2],["objAdj",4,1],["room",3,1]],"release":"2026-12-28"},{"level":"Difficile","n":6,"title":"L’hôtel des cimes","story":"On a retrouvé le Baron Alpin sans vie à l’hôtel des cimes, pendant la tempête de neige.","ending":"C’était {m}, qui voulait racheter l’hôtel pour presque rien !","rooms":[["Réception","la réception"],["Spa","le spa"],["Restaurant","le restaurant"],["Terrasse","la terrasse"],["Cave","la cave"],["Suite","la suite"]],"people":["Baron Alpin","Cora","Denis","Elif","Fabio","Greta"],"victim":0,"objects":[[34,"🛎️","la cloche"],[19,"🎿","les skis"],[17,"🔥","la cheminée"],[13,"🧳","la valise"]],"grid":[3,4,4,4,2,2,3,4,4,4,2,2,3,3,1,1,1,2,0,3,5,1,1,1,0,0,5,5,5,1,0,0,5,5,5,1],"solution":[4,25,30,14,11,21],"murderer":4,"clues":[["objAdj",4,2],["room",2,0],["objRoom",0,2],["sameRoom",3,5],["objAdj",1,1],["objAdj",3,3],["sameRoom",1,2],["room",3,1]],"release":"2026-12-28"},{"level":"Facile","n":4,"title":"Le jardin des roses","story":"On a retrouvé Tante Rosalie sans vie dans son jardin, parmi les roses.","ending":"C’était {m}, qui voulait voler la rose noire, la plus rare du jardin !","rooms":[["Serre","la serre"],["Roseraie","la roseraie"],["Fontaine","la fontaine"],["Allée","l’allée des tilleuls"]],"people":["Tante Rosalie","Karl","Lila","Milo"],"victim":0,"objects":[[1,"🌹","la rose rouge"],[3,"🐝","l’abeille"],[4,"🪴","la plante"]],"grid":[3,3,1,1,2,3,3,1,2,2,3,0,2,2,0,0],"solution":[7,13,8,2],"murderer":3,"clues":[["objRoom",3,1],["objAdj",3,0],["room",1,2],["sameRoom",1,2],["objAdj",2,2],["objAdj",0,1]],"release":"2027-01-04"},{"level":"Moyen","n":5,"title":"La librairie du quai","story":"On a retrouvé Monsieur Plume sans vie dans sa librairie du quai, un livre encore ouvert.","ending":"C’était {m}, qui voulait mettre la main sur le manuscrit rare caché dans la réserve !","rooms":[["Rayons","les rayons"],["Caisse","la caisse"],["Réserve","la réserve"],["Salon","le salon"],["Terrasse","la terrasse"]],"people":["Monsieur Plume","Nadia","Owen","Pia","Quentin"],"victim":0,"objects":[[15,"📚","le livre"],[8,"💡","la lampe"],[12,"☕","le café"],[14,"🐱","le chat"]],"grid":[0,0,2,2,2,0,0,0,2,2,4,0,4,2,1,4,4,4,1,1,3,3,3,1,1],"solution":[23,19,7,0,11],"murderer":1,"clues":[["room",3,0],["objAdj",4,2],["objAdj",2,1],["sameRoom",2,3],["sameRoom",2,4],["objRoom",0,3],["objAdj",1,3]],"release":"2027-01-04"},{"level":"Difficile","n":6,"title":"Le manoir de l’horloge","story":"On a retrouvé la Comtesse Mira sans vie dans son manoir, quand l’horloge a sonné minuit.","ending":"C’était {m}, qui voulait cacher le testament de la comtesse dans l’horloge !","rooms":[["Horloge","la tour de l’horloge"],["Salon","le salon"],["Cuisine","la cuisine"],["Bureau","le bureau"],["Grenier","le grenier"],["Jardin","le jardin"]],"people":["Comtesse Mira","Rémy","Sacha","Tara","Ulysse","Vera"],"victim":0,"objects":[[14,"🕰️","l’horloge"],[22,"🔑","la clé"],[20,"🕯️","la bougie"],[0,"🖼️","le tableau"]],"grid":[0,1,1,1,1,1,0,0,1,1,2,1,0,0,0,0,2,2,3,0,5,5,5,2,3,3,3,5,2,2,4,4,4,5,5,2],"solution":[26,18,35,16,1,9],"murderer":1,"clues":[["objAdj",3,1],["room",1,3],["room",2,2],["objAdj",0,2],["room",3,2],["sameRoom",2,3],["objAdj",4,3],["sameRoom",4,5]],"release":"2027-01-04"},{"level":"Facile","n":4,"title":"La ferme aux pommes","story":"On a retrouvé le Père Pommier sans vie à la ferme, au milieu des pommiers.","ending":"C’était {m}, qui voulait vendre le verger à un promoteur !","rooms":[["Verger","le verger"],["Grange","la grange"],["Cuisine","la cuisine"],["Cour","la cour"]],"people":["Père Pommier","Anaïs","Basile","Céleste"],"victim":0,"objects":[[10,"🧺","le panier"],[14,"🐔","la poule"],[0,"🍎","le pommier"]],"grid":[0,0,0,1,0,0,1,1,2,2,2,3,2,2,3,3],"solution":[9,12,6,3],"murderer":1,"clues":[["objAdj",0,0],["objRoom",1,0],["objAdj",2,0],["room",1,2],["room",2,1],["sameRoom",2,3]],"release":"2027-01-11"},{"level":"Moyen","n":5,"title":"Le théâtre des ombres","story":"On a retrouvé Madame Ombre sans vie au théâtre, juste avant la première.","ending":"C’était {m}, qui voulait jouer le rôle principal à sa place !","rooms":[["Scène","la scène"],["Coulisses","les coulisses"],["Loges","les loges"],["Foyer","le foyer"],["Régie","la régie"]],"people":["Madame Ombre","Dario","Élina","Félix","Gaia"],"victim":0,"objects":[[3,"🎭","le masque"],[18,"💡","la lampe"],[11,"🎻","le violon"],[14,"🌹","la rose"]],"grid":[3,3,1,1,2,3,3,1,2,2,3,4,4,0,0,4,4,0,0,0,4,4,4,0,0],"solution":[6,24,13,17,0],"murderer":4,"clues":[["sameRoom",2,3],["sameRoom",1,3],["objAdj",3,1],["objAdj",2,3],["room",3,0],["room",4,3],["objAdj",0,2]],"release":"2027-01-11"},{"level":"Difficile","n":6,"title":"La tour de l’astronome","story":"On a retrouvé le Sage Orion sans vie dans sa tour, sous les étoiles.","ending":"C’était {m}, qui voulait voler sa carte secrète des étoiles !","rooms":[["Observatoire","l’observatoire"],["Biblio.","la bibliothèque"],["Labo","le laboratoire"],["Terrasse","la terrasse"],["Chambre","la chambre"],["Cave","la cave"]],"people":["Sage Orion","Hana","Ivo","Jana","Kian","Maël"],"victim":0,"objects":[[8,"🔭","le télescope"],[20,"🌙","la lune"],[5,"📚","le livre"],[16,"💎","le cristal"]],"grid":[5,5,5,5,4,4,1,5,5,4,4,4,1,2,0,0,3,4,1,2,2,0,3,3,1,2,0,0,3,3,1,2,2,0,3,3],"solution":[22,0,7,26,15,35],"murderer":5,"clues":[["sameRoom",1,2],["objAdj",0,3],["objRoom",5,3],["sameRoom",3,4],["objAdj",2,0],["room",3,0],["room",5,3],["objAdj",4,3]],"release":"2027-01-11"},{"level":"Facile","n":4,"title":"Le moulin du ruisseau","story":"On a retrouvé le Meunier Louis sans vie dans son moulin, près du ruisseau.","ending":"C’était {m}, qui voulait détourner le ruisseau pour son propre moulin !","rooms":[["Meule","la salle de la meule"],["Cuisine","la cuisine"],["Grenier","le grenier"],["Berge","la berge"]],"people":["Meunier Louis","Mara","Nino","Olympe"],"victim":0,"objects":[[2,"🌾","le sac de blé"],[6,"🦆","le canard"],[8,"🪵","le tas de bois"]],"grid":[2,2,1,1,0,2,1,3,0,0,3,3,0,0,3,3],"solution":[5,15,10,0],"murderer":3,"clues":[["objAdj",0,1],["objAdj",2,1],["room",1,3],["room",3,2],["sameRoom",1,2],["room",2,3]],"release":"2027-01-18"},{"level":"Moyen","n":5,"title":"La serre tropicale","story":"On a retrouvé la Docteure Fleur sans vie dans la serre tropicale, parmi les orchidées.","ending":"C’était {m}, qui voulait voler l’orchidée d’or, unique au monde !","rooms":[["Palmiers","les palmiers"],["Orchidées","les orchidées"],["Bassin","le bassin"],["Atelier","l’atelier"],["Entrée","l’entrée"]],"people":["Docteure Fleur","Pablo","Quinn","Rosa","Samir"],"victim":0,"objects":[[20,"🦜","le perroquet"],[10,"🌺","la fleur rare"],[9,"🪴","la plante"],[22,"💧","la fontaine"]],"grid":[4,4,4,2,2,4,0,0,2,2,1,0,2,2,3,1,1,1,3,3,1,3,3,3,3],"solution":[5,21,14,18,2],"murderer":4,"clues":[["sameRoom",1,3],["sameRoom",2,3],["room",4,4],["objRoom",2,3],["objAdj",0,1],["objAdj",2,2],["objAdj",1,0]],"release":"2027-01-18"},{"level":"Difficile","n":6,"title":"Le casino des brumes","story":"On a retrouvé Monsieur Hasard sans vie au casino, dans la brume du matin.","ending":"C’était {m}, qui voulait truquer la roulette pour gagner à tous les coups !","rooms":[["Roulette","la salle de roulette"],["Bar","le bar"],["Terrasse","la terrasse"],["Bureau","le bureau"],["Cave","la cave"],["Salon","le salon"]],"people":["Monsieur Hasard","Tina","Ugo","Violette","Walid","Xenia"],"victim":0,"objects":[[27,"🎲","les dés"],[11,"🍸","le cocktail"],[2,"💎","le diamant"],[5,"🃏","la carte géante"]],"grid":[2,2,3,3,3,3,2,2,2,3,3,3,2,2,2,2,2,4,0,4,4,4,4,4,0,5,1,1,1,1,0,5,5,5,5,1],"solution":[17,8,33,22,0,25],"murderer":3,"clues":[["objAdj",2,0],["room",1,2],["objAdj",0,1],["sameRoom",2,5],["room",4,2],["sameRoom",1,4],["room",3,4],["objAdj",1,2]],"release":"2027-01-18"},{"level":"Facile","n":4,"title":"La maison du pêcheur","story":"On a retrouvé Papi Marin sans vie dans sa maison de pêcheur, face à la mer.","ending":"C’était {m}, qui voulait vendre son bateau sans lui demander !","rooms":[["Cuisine","la cuisine"],["Chambre","la chambre"],["Terrasse","la terrasse"],["Hangar","le hangar"]],"people":["Papi Marin","Yasmine","Zach","Anna"],"victim":0,"objects":[[10,"⚓","l’ancre"],[1,"🎣","la canne à pêche"],[4,"🐱","le chat"]],"grid":[1,1,2,2,1,1,2,2,0,0,3,3,0,0,3,3],"solution":[9,7,2,12],"murderer":3,"clues":[["sameRoom",1,2],["room",2,2],["objAdj",0,0],["room",1,2],["objAdj",2,1],["room",3,0]],"release":"2027-01-25"},{"level":"Moyen","n":5,"title":"La chocolaterie","story":"On a retrouvé Madame Cacao sans vie dans sa chocolaterie, l’air encore parfumé au praliné.","ending":"C’était {m}, qui voulait voler la recette secrète de son praliné !","rooms":[["Atelier","l’atelier"],["Boutique","la boutique"],["Réserve","la réserve"],["Salon","le salon"],["Cour","la cour"]],"people":["Madame Cacao","Ben","Clara","Diego","Eva"],"victim":0,"objects":[[18,"🍫","le chocolat géant"],[17,"☕","le chocolat chaud"],[10,"🎁","le cadeau"],[3,"🐱","le chat"]],"grid":[2,2,4,4,4,2,2,2,4,4,2,1,3,4,4,1,1,3,3,0,1,1,3,0,0],"solution":[16,9,20,2,13],"murderer":2,"clues":[["room",2,1],["objAdj",4,0],["objAdj",0,1],["objRoom",3,3],["objAdj",3,3],["sameRoom",1,4],["sameRoom",1,3]],"release":"2027-01-25"},{"level":"Difficile","n":6,"title":"Le château des vignes","story":"On a retrouvé le Duc Aurélien sans vie dans son château, au milieu des vignes.","ending":"C’était {m}, qui voulait s’emparer de tout le vignoble !","rooms":[["Chai","le chai"],["Salon","le salon"],["Cuisine","la cuisine"],["Terrasse","la terrasse"],["Tour","la tour"],["Jardin","le jardin"]],"people":["Duc Aurélien","Fleur","Gaël","Hilda","Ivan","Joy"],"victim":0,"objects":[[28,"🍇","la grappe de raisin"],[21,"🛢️","le tonneau"],[8,"🕯️","la bougie"],[34,"🖼️","le tableau"]],"grid":[4,4,4,4,5,5,3,4,4,4,5,5,3,3,3,5,5,5,1,3,5,5,2,2,1,3,2,2,2,0,1,1,1,0,0,0],"solution":[0,7,33,20,16,29],"murderer":1,"clues":[["objRoom",2,3],["sameRoom",2,5],["objAdj",1,2],["objAdj",2,3],["objAdj",3,1],["sameRoom",3,4],["room",4,5],["objRoom",0,2]],"release":"2027-01-25"},{"level":"Facile","n":4,"title":"Le refuge des pins","story":"On a retrouvé Monsieur Sapin sans vie dans son refuge, au milieu des pins.","ending":"C’était {m}, qui voulait vendre le refuge à des promoteurs !","rooms":[["Dortoir","le dortoir"],["Cuisine","la cuisine"],["Terrasse","la terrasse"],["Remise","la remise"]],"people":["Monsieur Sapin","Kira","Liam","Maud"],"victim":0,"objects":[[13,"🔥","la cheminée"],[1,"🪵","le tas de bois"],[11,"🎒","le sac à dos"]],"grid":[2,2,3,3,2,3,3,3,1,0,0,0,1,1,1,0],"solution":[14,3,5,8],"murderer":3,"clues":[["objAdj",0,0],["room",1,3],["objRoom",0,0],["objRoom",3,0],["sameRoom",1,2],["objAdj",2,1]],"release":"2027-02-01"},{"level":"Moyen","n":5,"title":"La galerie des glaces","story":"On a retrouvé Madame Miroir sans vie dans la galerie des glaces, entre mille reflets.","ending":"C’était {m}, qui voulait voler le diamant caché derrière les miroirs !","rooms":[["Galerie","la galerie"],["Salon","le salon"],["Jardin","le jardin"],["Atelier","l’atelier"],["Entrée","l’entrée"]],"people":["Madame Miroir","Nils","Olga","Paul","Rita"],"victim":0,"objects":[[8,"🪞","le miroir"],[22,"💎","le diamant"],[15,"🌹","la rose"],[19,"🕯️","la bougie"]],"grid":[0,0,1,1,1,0,0,4,4,1,0,3,4,4,4,3,3,3,3,2,3,2,2,2,2],"solution":[9,11,2,18,20],"murderer":2,"clues":[["room",4,3],["objAdj",4,2],["objAdj",0,0],["objAdj",3,3],["sameRoom",1,4],["sameRoom",3,4],["room",2,1]],"release":"2027-02-01"},{"level":"Difficile","n":6,"title":"Le phare des tempêtes","story":"On a retrouvé l’Amiral Vent sans vie dans le phare des tempêtes, après la grande marée.","ending":"C’était {m}, qui voulait garder pour lui le trésor du navire naufragé !","rooms":[["Lampe","la salle de la lampe"],["Escalier","l’escalier"],["Cuisine","la cuisine"],["Bureau","le bureau"],["Terrasse","la terrasse"],["Cave","la cave"]],"people":["Amiral Vent","Soren","Tilda","Ulrich","Vanda","Yanis"],"victim":0,"objects":[[19,"🔭","le télescope"],[31,"⚓","l’ancre"],[10,"🕯️","la bougie"],[8,"🧭","la boussole"]],"grid":[1,1,0,0,0,0,2,1,0,0,4,0,2,5,0,0,4,4,2,5,5,5,4,4,2,3,3,3,3,4,2,3,3,3,4,4],"solution":[23,32,27,7,0,16],"murderer":5,"clues":[["objRoom",0,2],["sameRoom",1,2],["objRoom",2,1],["objAdj",1,1],["sameRoom",3,4],["objAdj",5,2],["objAdj",3,3],["room",1,3]],"release":"2027-02-01"}];
 var MURDOKU_SAVE_KEY="jeux-flo-et-sara:murdoku-en-cours:v1";
 var MURDOKU_DONE_KEY="jeux-flo-et-sara:murdoku-resolues:v1";
 var MURDOKU_COLORS=["#ff5c7a","#0d9488","#d97706","#7c5cd6","#2563eb","#db2777"];
@@ -6584,6 +6616,52 @@ var murdokuCelebratedKey="", murdokuRestartArmed=false, murdokuRestartTimer=null
 var murdokuSwitchArmed=-1, murdokuAdmire=false;
 
 function murdokuPuzzle(){ return MURDOKU_DATA[murdoku?murdoku.puzzle:0]; }
+/* ---------- sortie hebdomadaire (comme les puzzles) ---------- */
+function murdokuUnlocked(i){ return pzIsUnlocked(MURDOKU_DATA[i]); }
+function murdokuIsNew(i){ return pzIsNew(MURDOKU_DATA[i]); }
+function murdokuNextUnlocked(from){
+  for(var step=1;step<=MURDOKU_DATA.length;step++){
+    var idx=(from+step)%MURDOKU_DATA.length;
+    if(murdokuUnlocked(idx)) return idx;
+  }
+  return from;
+}
+/* La phrase qui annonce les nouveautés de la semaine et la suite,
+   comme celle des puzzles. */
+function murdokuRotationText(){
+  var today=pzTodayMs(), fresh=[], nextMs=0, nextCount=0;
+  MURDOKU_DATA.forEach(function(entry){
+    if(!entry.release) return;
+    var ms=pzReleaseMs(entry);
+    if(pzIsNew(entry)) fresh.push(murdokuEsc(entry.title));
+    if(ms>today&&(!nextMs||ms<nextMs)){ nextMs=ms; nextCount=1; }
+    else if(ms===nextMs) nextCount++;
+  });
+  var text="";
+  if(fresh.length){
+    text="✨ Nouvelles enquêtes chaque lundi ! Cette semaine : <strong>"
+      +pzJoinNames(fresh)+"</strong> (badge «&nbsp;Nouveau&nbsp;»).";
+  }
+  if(nextMs){
+    text+=(text?" ":"✨ ")
+      +(nextCount>1?nextCount+" nouvelles enquêtes arrivent":"Une nouvelle enquête arrive")
+      +" <span class=\"when\">"+pzReleaseLabel(nextMs)+"</span>.";
+  }else if(fresh.length){
+    text+=" Ce sont les dernières de la réserve pour le moment.";
+  }
+  if(!text) text="✨ Les nouvelles enquêtes du lundi sont en pause pour le moment"
+    +" — toutes les enquêtes déjà sorties restent ouvertes !";
+  return text;
+}
+/* Empreinte de la rotation : si elle change (lundi minuit, heure de
+   Paris) pendant que la page reste ouverte, on réaffiche pour faire
+   apparaître les nouveautés toutes seules, comme les puzzles. */
+function murdokuRotationSignature(){
+  return MURDOKU_DATA.map(function(entry){
+    return (pzIsUnlocked(entry)?"1":"0")+(pzIsNew(entry)?"n":"");
+  }).join("");
+}
+var murdokuRotationSig="";
 function murdokuEsc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;");
@@ -6606,6 +6684,7 @@ function murdokuSanitize(data){
   if(!data||typeof data!=="object") return null;
   var idx=Math.floor(data.puzzle);
   if(!(idx>=0&&idx<MURDOKU_DATA.length)) return null;
+  if(!murdokuUnlocked(idx)) return null; /* pas encore sortie (lundi à venir) */
   var pz=MURDOKU_DATA[idx];
   var state=murdokuNewState(idx);
   if(typeof data.id==="string"&&data.id) state.id=data.id.slice(0,80);
@@ -6677,6 +6756,12 @@ function murdokuTouch(lastText){
   murdokuBroadcast(false);
 }
 function murdokuStartPuzzle(idx,explicit,lastText){
+  if(!murdokuUnlocked(idx)){
+    murdokuMsg="Cette enquête n’est pas encore sortie : elle arrive "
+      +pzReleaseLabel(pzReleaseMs(MURDOKU_DATA[idx]))+".";
+    murdokuRender();
+    return;
+  }
   murdoku=murdokuNewState(idx);
   murdoku.lastBy=liveMyName;
   murdoku.lastText=lastText||"";
@@ -6745,8 +6830,10 @@ function murdokuHandleData(data){
 }
 /* ---------- indices ---------- */
 function murdokuObjDe(phrase){
-  /* « à côté de le piano » devient « à côté du piano » */
-  return phrase.indexOf("le ")===0?"du "+phrase.slice(3):"de "+phrase;
+  /* « à côté de le piano » devient « à côté du piano », idem au pluriel */
+  if(phrase.indexOf("le ")===0) return "du "+phrase.slice(3);
+  if(phrase.indexOf("les ")===0) return "des "+phrase.slice(4);
+  return "de "+phrase;
 }
 function murdokuClueText(clue){
   var pz=murdokuPuzzle(), P=pz.people;
@@ -6997,15 +7084,32 @@ function murdokuRender(){
   var focusKey=active&&active.getAttribute?active.getAttribute("data-mk-focus"):null;
   var placed=murdokuPlacedCount();
   var conflicts=murdokuConflicts();
-  var levelCount={};
-  var chips=MURDOKU_DATA.map(function(p,i){
+  /* Enquêtes déjà sorties seulement, groupées par niveau : les
+     prochaines restent cachées jusqu'à leur lundi, celles de la
+     semaine portent le badge « Nouveau ». */
+  var levelCount={}, levelDone={}, levelChips={};
+  MURDOKU_DATA.forEach(function(p,i){
+    if(!murdokuUnlocked(i)) return;
     levelCount[p.level]=(levelCount[p.level]||0)+1;
-    var label=p.level+" "+levelCount[p.level];
-    return '<button type="button" class="mk-chip'+(i===murdoku.puzzle?" on":"")
+    if(murdokuDone.indexOf(i)>=0) levelDone[p.level]=(levelDone[p.level]||0)+1;
+    var isNew=murdokuIsNew(i);
+    var chip='<button type="button" class="mk-chip'+(i===murdoku.puzzle?" on":"")
       +'" data-mk-puzzle="'+i+'" data-mk-focus="puzzle-'+i+'" aria-pressed="'
-      +(i===murdoku.puzzle)+'" aria-label="Enquête '+label+' : '+murdokuEsc(p.title)
+      +(i===murdoku.puzzle)+'" title="'+murdokuEsc(p.title)
+      +'" aria-label="Enquête '+p.level+" "+levelCount[p.level]+" : "+murdokuEsc(p.title)
+      +(isNew?", nouvelle enquête de la semaine":"")
       +(murdokuDone.indexOf(i)>=0?", déjà résolue":"")+'">'
-      +(murdokuDone.indexOf(i)>=0?'<span class="mk-done">✓</span> ':"")+label+"</button>";
+      +(murdokuDone.indexOf(i)>=0?'<span class="mk-done">✓</span>':"")
+      +levelCount[p.level]
+      +(isNew?'<span class="mk-new-badge">Nouveau</span>':"")+"</button>";
+    levelChips[p.level]=(levelChips[p.level]||"")+chip;
+  });
+  var chips=["Facile","Moyen","Difficile"].map(function(level){
+    if(!levelChips[level]) return "";
+    return '<div class="mk-level-group"><p class="mk-level-head">'+level
+      +"<span>"+(levelDone[level]||0)+"/"+levelCount[level]+" résolue"
+      +((levelDone[level]||0)>1?"s":"")+"</span></p>"
+      +'<div class="mk-level-chips">'+levelChips[level]+"</div></div>";
   }).join("");
   var tray=pz.people.map(function(name,p){
     var isPlaced=murdoku.placements[p]!=null;
@@ -7118,13 +7222,14 @@ function murdokuRender(){
     +pzTimeFmt(murdokuElapsed())+'</b></span>'
     +'<span class="mk-stat">Placés <b>'+placed+"/"+n+"</b></span></div></div>"
     +'<p class="mk-subtitle">'+pz.level+" · "+murdokuEsc(pz.title)
-    +" · grille "+n+"×"+n+"</p>"
+    +" · grille "+n+"×"+n+(murdokuIsNew(murdoku.puzzle)?" · Nouveau":"")+"</p>"
     +'<p class="mk-presence'+(liveConnected?" online":"")+'">'
     +(liveConnected
       ?"En direct avec "+murdokuEsc(liveRemoteName||liveOtherName())
         +" : chaque placement, chaque ✕ et l’accusation apparaissent tout de suite sur son écran. Le petit point turquoise = placé par Flo, rose = par Sara."
       :"En solo pour l’instant. Connectez-vous dans le salon (menu ⋯ → Salon) pour enquêter à deux sur la même grille, en direct.")
     +"</p>"
+    +'<p class="mk-new-info" aria-live="polite">'+murdokuRotationText()+"</p>"
     +'<div class="mk-chooser" role="group" aria-label="Choisir une enquête">'+chips+"</div>"
     +'<div class="mk-story"><p>'+murdokuEsc(pz.story)+"</p>"
     +'<ul class="mk-rules">'
@@ -7238,7 +7343,7 @@ $("murdoku-content").addEventListener("click",function(ev){
     return;
   }
   if(t.hasAttribute("data-mk-next")){
-    var next=(murdoku.puzzle+1)%MURDOKU_DATA.length;
+    var next=murdokuNextUnlocked(murdoku.puzzle);
     murdokuStartPuzzle(next,true,
       liveMyName+" a lancé le Murdoku « "+MURDOKU_DATA[next].title+" ».");
     return;
@@ -7258,6 +7363,11 @@ $("murdoku-content").addEventListener("click",function(ev){
 $("hero-murdoku").addEventListener("click",function(){ showGame("murdoku",true); });
 murdokuLoad();
 murdokuRender();
+murdokuRotationSig=murdokuRotationSignature();
+setInterval(function(){
+  var sig=murdokuRotationSignature();
+  if(sig!==murdokuRotationSig){ murdokuRotationSig=sig; murdokuRender(); }
+},60*1000);
 setInterval(function(){
   if(currentGame!=="murdoku"||!murdoku||murdoku.phase==="solved") return;
   var el=$("mk-time");
