@@ -1271,6 +1271,90 @@
     .pz-slot-marker{animation:none}
     .pz-celebrate-card{animation:none}
   }
+
+  /* ---------- Accueil simple : on s'y retrouve tout de suite ----------
+     Un gros bouton « Jouer ensemble », les 4 jeux en gros boutons,
+     et le salon ouvert dès l'arrivée avec des étapes courtes en
+     français et en espagnol (pour Sara). Le menu du haut dit
+     « Jeux » en toutes lettres au lieu d'un petit « ⋯ ». */
+  .hero{display:block}
+  .hero-top{display:grid; grid-template-columns:1fr 190px}
+  .hero-top img{width:100%; height:100%; object-fit:cover; object-position:center 16%; display:block; min-height:170px}
+  .home-actions{padding:4px 18px 18px}
+  .together-btn{
+    display:flex; flex-direction:column; align-items:center; gap:2px; width:100%;
+    border:none; border-radius:22px; padding:16px 18px 14px; min-height:76px;
+    background:linear-gradient(135deg,#ff5c7a,#c93a58); color:#fff;
+    font-family:"Baloo 2","Nunito",sans-serif; font-size:clamp(1.45rem,5.5vw,1.9rem); font-weight:800; line-height:1.1;
+    box-shadow:0 6px 0 #8f2740, 0 16px 34px rgba(255,92,122,.30);
+  }
+  .together-btn small{font-family:"Nunito",sans-serif; font-size:.95rem; font-weight:900; color:#ffe3ea}
+  .together-btn:active{transform:translateY(4px); box-shadow:0 2px 0 #8f2740}
+  .hero-presence{margin-top:12px; font-size:1rem; padding:9px 16px}
+  .hero-presence .presence-dot{width:16px; height:16px}
+  .game-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+  .game-btn{
+    display:flex; align-items:center; gap:13px; text-align:left; min-height:82px;
+    border:2px solid var(--line); border-radius:20px; padding:14px 16px;
+    background:var(--card2); color:var(--ink); box-shadow:0 4px 0 rgba(0,0,0,.35);
+  }
+  .game-btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.35)}
+  .game-btn .game-ico{font-size:2.1rem; line-height:1; flex:none}
+  .game-btn strong{display:block; font-family:"Baloo 2","Nunito",sans-serif; font-size:1.35rem; font-weight:800; line-height:1.1}
+  .game-btn small{display:block; color:var(--muted); font-weight:850; font-size:.9rem; margin-top:2px}
+  .game-btn.g-puzzle{background:var(--pastel1); border-color:#7a3a52}
+  .game-btn.g-coloriage{background:var(--pastel2); border-color:#1f5a52}
+  .game-btn.g-quiz{background:var(--pastel4); border-color:#55407e}
+  .game-btn.g-murdoku{background:var(--pastel3); border-color:#6e5518}
+  .home-secondary{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+  .home-secondary .btn{flex:1 1 200px; min-height:52px; font-size:1rem}
+  .menu-btn{width:auto; height:52px; border-radius:999px; padding:0 18px; font-size:1.05rem; gap:9px}
+  .menu-btn-dot{width:12px; height:12px; border-radius:50%; background:#9aa7ba; flex:none}
+  .menu-btn-dot.online{background:#2fbf71; box-shadow:0 0 0 4px rgba(47,191,113,.20)}
+  .menu-pop{top:62px; width:min(290px,calc(100vw - 20px))}
+  .pz-toolbar{right:142px}
+  /* Salon : ouvert et évident dès l'arrivée */
+  .live{border:2px solid #7a3a52; padding:18px 20px}
+  .live.open{padding:20px 22px}
+  .live h2{font-size:clamp(1.45rem,5vw,1.9rem)}
+  .live h2 small{display:block; font-size:.95rem; color:var(--pink); font-family:"Nunito",sans-serif; font-weight:900}
+  .live .presence{font-size:1.05rem; padding:10px 18px}
+  .live .presence-dot{width:17px; height:17px}
+  .presence.online{border-color:#2fbf71}
+  .live-steps{margin:14px 0 16px; padding:0; list-style:none; display:grid; gap:8px}
+  .live-steps li{display:flex; gap:11px; align-items:flex-start; background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:11px 14px; font-weight:850}
+  .live-steps .step-n{flex:none; width:30px; height:30px; border-radius:50%; background:var(--coral); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900}
+  .live-steps small{display:block; color:var(--muted); font-weight:800}
+  .live-box h3{font-size:1.45rem}
+  .live-big{width:100%; min-height:64px; font-size:1.18rem; border-radius:18px; padding:14px 16px}
+  .live-join-row input{min-height:64px; font-size:1.35rem}
+  .room-code{flex-direction:column; align-items:stretch; text-align:center; padding:16px}
+  .room-code output{font-size:2.6rem}
+  .room-code .btn{min-height:56px; font-size:1.05rem}
+  .live-status{font-size:1.05rem; background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:12px 16px}
+  .live-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .live-box{min-width:0}
+  .live-big{white-space:normal}
+  .live-join-row{flex-direction:column}
+  .live-join-row input{width:100%; min-width:0; flex:none; height:64px}
+  .game-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .game-btn{min-width:0}
+  @media (max-width:640px){
+    .hero-top{grid-template-columns:1fr 104px}
+    .hero-top img{min-height:150px}
+    .home-actions{padding:2px 12px 14px}
+    .game-grid{gap:10px}
+    .game-btn{min-height:78px; padding:12px 10px; gap:8px}
+    .game-btn .game-ico{font-size:1.55rem}
+    .game-btn strong{font-size:1.08rem}
+    .game-btn small{font-size:.83rem}
+    .live{padding:14px}
+    .live.open{padding:16px 14px}
+    .live .presence{width:100%; justify-content:center}
+    .live-toggle{width:100%; margin-left:0}
+    .pz-toolbar{right:12px}
+    .live-grid{grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -1278,12 +1362,12 @@
   <div class="who-card">
     <button type="button" class="who-close" id="who-close" aria-label="Fermer" hidden>✕</button>
     <h2 id="who-title">Tu es Flo ou Sara&nbsp;? <span class="heart">♥</span></h2>
-    <p>Choisis ton prénom, comme ça le jeu t’appellera par le bon nom partout&nbsp;: curseur, compteurs, chat, quiz et Murdoku.</p>
+    <p>Choisis ton prénom, comme ça le jeu t’appellera par le bon nom partout.<br /><span lang="es">Elige tu nombre, así el juego te llamará bien en todas partes.</span></p>
     <div class="who-grid">
       <button type="button" class="who-btn" data-who="Flo"><span class="face flo" aria-hidden="true"></span>Flo<small>Arras</small></button>
       <button type="button" class="who-btn" data-who="Sara"><span class="face sara" aria-hidden="true"></span>Sara<small>Salou</small></button>
     </div>
-    <p class="who-note">On s’en souviendra sur cet appareil. Tu pourras changer quand tu veux dans le menu ⋯.</p>
+    <p class="who-note">On s’en souviendra sur cet appareil. Tu pourras changer quand tu veux dans le bouton « Jeux » en haut. <span lang="es">Podrás cambiarlo en el botón « Juegos » de arriba.</span></p>
   </div>
 </div>
 <div class="rpg-overlay" id="rpg-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rpg-title">
@@ -1352,8 +1436,17 @@
   </div>
 </div>
 <div class="menu-wrap">
-  <button type="button" class="menu-btn" id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-pop" aria-label="Menu des jeux">⋯</button>
+  <button type="button" class="menu-btn" id="menu-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-pop" aria-label="Menu des jeux">☰ Jeux <span class="menu-btn-dot" id="menu-btn-dot" aria-hidden="true"></span></button>
   <nav class="menu-pop" id="menu-pop" role="menu" aria-label="Menu des jeux">
+    <button type="button" role="menuitem" id="menu-home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      <span>Accueil<small>Tous les jeux · <span lang="es">Inicio</span></small></span>
+    </button>
+    <button type="button" role="menuitem" id="menu-salon-top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.8 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.9-8 10.6-8 10.6Z"/></svg>
+      <span>Jouer ensemble<small id="menu-salon-sub">Créer ou rejoindre le salon</small></span>
+      <span class="menu-dot" id="menu-dot" aria-hidden="true"></span>
+    </button>
     <button type="button" role="menuitem" id="menu-puzzle">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a2 2 0 1 1 4 0h4a1 1 0 0 1 1 1v4a2 2 0 1 0 0 4v4a1 1 0 0 1-1 1h-4a2 2 0 1 0-4 0H5a1 1 0 0 1-1-1v-4a2 2 0 1 0 0-4V5a1 1 0 0 1 1-1h4Z"/></svg>
       <span>Puzzle<small>Pièces qui s’emboîtent</small></span>
@@ -1369,11 +1462,6 @@
     <button type="button" role="menuitem" id="menu-murdoku">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m21 21-5.6-5.6"/></svg>
       <span>Murdoku<small>Enquête logique, démasquez le coupable</small></span>
-    </button>
-    <button type="button" role="menuitem" id="menu-salon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
-      <span>Salon<small id="menu-salon-sub">Présence et discussion</small></span>
-      <span class="menu-dot" id="menu-dot" aria-hidden="true"></span>
     </button>
     <button type="button" role="menuitem" id="menu-who">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
@@ -1436,39 +1524,53 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="hero-text">
-      <h1>Flo <span class="heart">♥</span> Sara</h1>
-      <div class="route">Arras ⇄ Salou · vos jeux à deux</div>
-      <p>Un vrai puzzle à pièces qui s’emboîtent, en 100 ou 500 pièces, un coloriage adulte par numéros — que des rosaces et des paysages — un quiz «&nbsp;Tu me connais&nbsp;?&nbsp;» et un Murdoku — une enquête logique où l’on place les suspects pour démasquer le coupable — à faire ensemble, même de loin.</p>
-      <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée, chaque zone coloriée, chaque réponse du quiz et chaque suspect placé au Murdoku apparaissent au bon moment sur l’autre écran&nbsp;!</div>
-      <div class="row">
-        <button type="button" class="btn hero-cta" id="hero-puzzle">Jouer au puzzle ↓</button>
-        <button type="button" class="btn alt hero-cta" id="hero-coloriage">Coloriage</button>
-        <button type="button" class="btn ghost hero-cta" id="hero-quiz">❤️ Quiz « Tu me connais ? »</button>
-        <button type="button" class="btn ghost hero-cta" id="hero-murdoku">🔎 Murdoku</button>
-        <button type="button" class="btn ghost hero-cta" id="hero-photo">Puzzle avec ma photo</button>
-        <button type="button" class="btn ghost hero-cta" id="hero-daily">⭐ Puzzle du jour</button>
+    <div class="hero-top">
+      <div class="hero-text">
+        <h1>Flo <span class="heart">♥</span> Sara</h1>
+        <div class="route">Arras ⇄ Salou · vos jeux à deux</div>
+        <p>Choisis un jeu ci-dessous, ou jouez ensemble en direct&nbsp;💞<br /><span lang="es">Elige un juego, o jugad juntos en directo.</span></p>
+        <div class="presence hero-presence" id="hero-presence" aria-live="polite">
+          <span class="presence-dot" aria-hidden="true"></span>
+          <span id="hero-presence-text">Pas encore ensemble · <span lang="es">Aún no juntos</span></span>
+        </div>
+      </div>
+      <span class="secret-spark" id="secret-spark" aria-hidden="true">✦</span>
+      <img id="hero-img" alt="Flo, cheveux blonds bouclés, et Sara, longs cheveux noirs, lunettes et bonnet blanc, main dans la main" />
+    </div>
+    <div class="home-actions">
+      <button type="button" class="together-btn" id="hero-together">💞 Jouer ensemble<small>Créer ou rejoindre le salon · <span lang="es">Crear o entrar en la sala</span></small></button>
+      <div class="game-grid" role="group" aria-label="Choisir un jeu">
+        <button type="button" class="game-btn g-puzzle" id="hero-puzzle"><span class="game-ico" aria-hidden="true">🧩</span><span><strong>Puzzle</strong><small>100 ou 500 pièces · <span lang="es">Puzle</span></small></span></button>
+        <button type="button" class="game-btn g-coloriage" id="hero-coloriage"><span class="game-ico" aria-hidden="true">🎨</span><span><strong>Coloriage</strong><small>Rosaces et paysages · <span lang="es">Colorear</span></small></span></button>
+        <button type="button" class="game-btn g-quiz" id="hero-quiz"><span class="game-ico" aria-hidden="true">❤️</span><span><strong>Quiz</strong><small>« Tu me connais ? » · <span lang="es">¿Me conoces?</span></small></span></button>
+        <button type="button" class="game-btn g-murdoku" id="hero-murdoku"><span class="game-ico" aria-hidden="true">🔎</span><span><strong>Murdoku</strong><small>Enquête à deux · <span lang="es">Misterio</span></small></span></button>
+      </div>
+      <div class="home-secondary">
+        <button type="button" class="btn ghost" id="hero-photo">📷 Puzzle avec ma photo</button>
+        <button type="button" class="btn ghost" id="hero-daily">⭐ Puzzle du jour</button>
       </div>
     </div>
-    <span class="secret-spark" id="secret-spark" aria-hidden="true">✦</span>
-    <img id="hero-img" alt="Flo, cheveux blonds bouclés, et Sara, longs cheveux noirs, lunettes et bonnet blanc, main dans la main" />
   </header>
 
-  <section class="live" id="live" aria-label="Jouer ensemble en direct">
+  <section class="live open" id="live" aria-label="Jouer ensemble en direct">
     <div class="live-head">
-      <h2>Jouer ensemble en direct</h2>
+      <h2>💞 Jouer ensemble<small lang="es">Jugar juntos en directo</small></h2>
       <div class="presence" id="live-presence" aria-live="polite">
         <span class="presence-dot" aria-hidden="true"></span>
-        <span id="live-presence-text">Pas encore connectés</span>
+        <span id="live-presence-text">Pas encore ensemble · Aún no juntos</span>
       </div>
-      <button type="button" class="btn alt live-toggle" id="live-toggle" aria-expanded="false" aria-controls="live-body">Ouvrir</button>
+      <button type="button" class="btn alt live-toggle" id="live-toggle" aria-expanded="true" aria-controls="live-body">Fermer</button>
     </div>
-    <p class="live-teaser">Crée une salle, envoie le code à l’autre, et jouez au même puzzle, au même coloriage, au quiz « Tu me connais ? » ou au Murdoku en direct, avec discussion.</p>
+    <p class="live-teaser">Crée le salon, envoie le code à l’autre, et jouez au même jeu en direct. <span lang="es">Crea la sala, envía el código y jugad juntos.</span></p>
     <div class="live-body" id="live-body">
-    <p class="live-intro">Vos deux navigateurs se connectent directement l’un à l’autre. L’un crée une salle et envoie le code à l’autre par message. Quand vous êtes connectés, vous voyez le voyant vert, vous pouvez discuter ici, et vous jouez <strong>exactement au même jeu</strong>&nbsp;: chaque pièce attrapée, déplacée et posée, et chaque zone coloriée, apparaît tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct. Le bouton «&nbsp;Coloriage&nbsp;» vous emmène tous les deux sur le coloriage, le bouton «&nbsp;Puzzle&nbsp;» vous ramène tous les deux au puzzle, le quiz «&nbsp;Tu me connais&nbsp;?&nbsp;» synchronise vos questions, vos réponses secrètes et vos scores, et le Murdoku synchronise la grille d’enquête, les suspects placés, les ✕ de réflexion et l’accusation du coupable. L’onglet «&nbsp;❤️ Réagir&nbsp;» à gauche envoie un cœur ou un emoji qui apparaît en grand, animé, sur l’écran de l’autre.</p>
+    <ol class="live-steps">
+      <li><span class="step-n">1</span><span><strong>L’un de vous crée le salon</strong> avec le gros bouton rose ci-dessous.<small lang="es">Uno de los dos crea la sala con el botón rosa.</small></span></li>
+      <li><span class="step-n">2</span><span><strong>Il envoie le code</strong> à l’autre, par message.<small lang="es">Envía el código al otro, por mensaje.</small></span></li>
+      <li><span class="step-n">3</span><span><strong>L’autre tape le code</strong> et touche « Entrer ». Voyant vert = vous êtes ensemble&nbsp;! 💚<small lang="es">El otro escribe el código y toca « Entrar ». Luz verde = ¡estáis juntos!</small></span></li>
+    </ol>
 
     <div class="row live-name">
-      <strong>Je suis&nbsp;:</strong>
+      <strong>Je suis / <span lang="es">Soy</span>&nbsp;:</strong>
       <div class="seg" role="group" aria-label="Choisir ton prénom">
         <button type="button" class="on" data-live-name="Flo">Flo</button>
         <button type="button" data-live-name="Sara">Sara</button>
@@ -1479,33 +1581,34 @@
 
     <div class="live-grid">
       <div class="live-box">
-        <h3>1. Créer la salle</h3>
-        <p>Choisis d’abord ton image et ton nombre de pièces ci-dessous, puis crée la salle et envoie le code à l’autre&nbsp;: en rejoignant, il arrivera directement sur ton puzzle, dans l’état où tu l’as laissé. Garde cette page ouverte en attendant.</p>
-        <button type="button" class="btn" id="live-create">Créer ma salle</button>
+        <h3>✨ Créer le salon</h3>
+        <p>Un seul de vous deux crée le salon, puis envoie le code à l’autre. Garde cette page ouverte en attendant.<br /><span lang="es">Solo uno crea la sala y envía el código. Deja esta página abierta.</span></p>
+        <button type="button" class="btn live-big" id="live-create">✨ Créer ma salle / <span lang="es">Crear la sala</span></button>
         <div class="room-code" id="live-room-code">
-          <span>Ton code&nbsp;:</span>
+          <span><strong>Ton code à envoyer / <span lang="es">Tu código para enviar</span>&nbsp;:</strong></span>
           <output id="live-code" aria-label="Code de la salle"></output>
-          <button type="button" class="btn alt" id="live-copy-code">Copier le code</button>
+          <button type="button" class="btn alt" id="live-copy-code">📋 Copier le code / <span lang="es">Copiar</span></button>
+          <button type="button" class="btn" id="live-share-code">💌 Partager le code / <span lang="es">Compartir</span></button>
         </div>
       </div>
       <div class="live-box join">
-        <h3>2. Rejoindre avec un code</h3>
-        <p>Choisis ton prénom ci-dessus, tape le code reçu et rejoins la salle&nbsp;: tu arriveras directement sur le puzzle de l’autre.</p>
+        <h3>💌 Rejoindre le salon</h3>
+        <p>Tu as reçu un code&nbsp;? Tape-le ici et touche « Entrer ».<br /><span lang="es">¿Has recibido un código? Escríbelo aquí y toca « Entrar ».</span></p>
         <form class="live-join-row" id="live-join-form">
-          <input id="live-join-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="CODE" aria-label="Code de la salle à rejoindre" />
-          <button type="submit" class="btn alt" id="live-join">Rejoindre</button>
+          <input id="live-join-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="CODE / CÓDIGO" aria-label="Code de la salle à rejoindre" />
+          <button type="submit" class="btn alt live-big" id="live-join">Entrer / <span lang="es">Entrar</span> 💞</button>
         </form>
       </div>
     </div>
 
-    <p class="live-status" id="live-status" aria-live="polite">Personne n’est connecté pour le moment.</p>
+    <p class="live-status" id="live-status" aria-live="polite">Pour jouer à deux&nbsp;: l’un crée le salon, l’autre entre avec le code. <span lang="es">Para jugar juntos: uno crea la sala, el otro entra con el código.</span></p>
     <div class="row" style="margin-top:10px">
       <button type="button" class="btn" id="live-go-puzzle" hidden>Aller au puzzle ↓</button>
     </div>
-    <p class="live-note">Le code est la clé de votre salle&nbsp;: envoie-le seulement à Flo ou Sara. Si vous choisissez une photo personnelle pour le puzzle pendant que vous êtes connectés, elle sera envoyée directement à l’autre pour faire le même puzzle.</p>
+    <p class="live-note">Envoie le code seulement à Flo ou Sara. Quand le voyant est vert, tout est synchronisé&nbsp;: puzzle, coloriage, quiz, Murdoku et discussion. <span lang="es">Envía el código solo a Flo o Sara. Con la luz verde, todo se sincroniza.</span></p>
 
     <div class="chat" id="live-chat">
-      <h3>Discussion en direct</h3>
+      <h3>💬 Discussion / <span lang="es">Chat</span></h3>
       <div class="chat-messages" id="live-messages" aria-live="polite"></div>
       <form class="chat-form" id="live-chat-form">
         <input id="live-chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Écris un message…" aria-label="Message à envoyer" />
@@ -1996,15 +2099,25 @@ function liveSetStatus(msg){ $("live-status").textContent=msg; }
 function liveSetOpen(open){
   $("live").classList.toggle("open",open);
   $("live-toggle").setAttribute("aria-expanded",open?"true":"false");
-  $("live-toggle").textContent=open?"Replier":(liveConnected?"Discussion":"Ouvrir");
+  $("live-toggle").textContent=open?"Fermer":(liveConnected?"💬 Discussion":"💞 Ouvrir le salon");
+}
+function goTogether(){
+  liveSetOpen(true);
+  $("live").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("live-toggle").addEventListener("click",function(){
   liveSetOpen(!$("live").classList.contains("open"));
 });
+$("hero-together").addEventListener("click",goTogether);
 function liveSetPresence(state,text){
   var box=$("live-presence");
   box.className="presence"+(state?" "+state:"");
   $("live-presence-text").textContent=text;
+  var heroBox=$("hero-presence");
+  if(heroBox){
+    heroBox.className="presence hero-presence"+(state?" "+state:"");
+    $("hero-presence-text").textContent=text;
+  }
   updateMenu();
   chatSideSync();
 }
@@ -2039,7 +2152,7 @@ function setMyName(name){
   storageSet(NAME_KEY,name);
   syncNameUI();
   if(liveConnected) liveSend({type:"hello",name:liveMyName});
-  else if(liveRole==="host") liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
+  else if(liveRole==="host") liveSetPresence("waiting","En attente de "+liveOtherName()+"… · Esperando a "+liveOtherName()+"…");
 }
 function liveAddChat(name,text,kind){
   var box=$("live-messages"), msg=document.createElement("div");
@@ -2174,7 +2287,7 @@ function liveCleanupPeer(){
   $("live-code").textContent="";
   $("live-disconnect").hidden=true;
   $("live-go-puzzle").hidden=true;
-  if(!$("live").classList.contains("open")) $("live-toggle").textContent="Ouvrir";
+  if(!$("live").classList.contains("open")) $("live-toggle").textContent="💞 Ouvrir le salon";
   chatSideSync();
   setTimeout(function(){ liveIntentionalClose=false; },0);
 }
@@ -2394,13 +2507,13 @@ function liveHandleData(data){
   if(!data||typeof data!=="object"||typeof data.type!=="string") return;
   liveLastSeen=Date.now();
   if(liveConnected&&liveRemoteName&&data.type!=="ping"){
-    liveSetPresence("online",liveRemoteName+" est là !");
+    liveSetPresence("online","💚 "+liveRemoteName+" est là ! · ¡Está aquí!");
   }
   if(data.type==="ping"){ liveSend({type:"pong",at:data.at}); return; }
   if(data.type==="pong") return;
   if(data.type==="hello"||data.type==="welcome"){
     liveRemoteName=liveCleanName(data.name);
-    liveSetPresence("online",liveRemoteName+" est là !");
+    liveSetPresence("online","💚 "+liveRemoteName+" est là ! · ¡Está aquí!");
     liveSetStatus(liveRemoteName+" est là avec toi. Vous pouvez discuter, faire le même puzzle, le même coloriage, le quiz et le Murdoku ensemble.");
     if(liveRole==="host"&&data.type==="hello"&&liveConn&&!liveConn._liveWelcomed){
       liveConn._liveWelcomed=true;
@@ -2411,7 +2524,7 @@ function liveHandleData(data){
       liveAddChat("",liveRemoteName+" vient d’entrer dans la salle.","system");
     }
     if(liveRemoteName===liveMyName){
-      liveSetStatus("⚠️ Vous avez tous les deux choisi le prénom "+liveMyName+". L’un de vous doit toucher l’autre prénom ci-dessus (ou dans le menu ⋯) pour que chacun ait le sien.");
+      liveSetStatus("⚠️ Vous avez tous les deux choisi le prénom "+liveMyName+". L’un de vous doit toucher l’autre prénom ci-dessus (ou dans le bouton « Jeux » en haut) pour que chacun ait le sien.");
     }
     if(typeof quizSyncOnConnect==="function") quizSyncOnConnect(data.type);
     if(typeof murdokuSyncOnConnect==="function") murdokuSyncOnConnect();
@@ -2424,7 +2537,7 @@ function liveHandleData(data){
   }
   if(data.type==="chat"&&typeof data.text==="string"){
     liveAddChat(liveRemoteName||liveCleanName(data.name),data.text.slice(0,500),"");
-    if(!$("live").classList.contains("open")) $("live-toggle").textContent="Nouveau message";
+    if(!$("live").classList.contains("open")) $("live-toggle").textContent="💬 Nouveau message";
     beep(740,0.1);
     return;
   }
@@ -2485,7 +2598,7 @@ function liveHandleData(data){
   if(data.type==="room-full"){
     liveSetStatus("Cette salle est déjà occupée, ou l’ancienne connexion n’est pas encore fermée. Attends quelques secondes, puis réessaie avec le même code.");
     liveCleanupPeer();
-    liveSetPresence("","Pas encore connectés");
+    liveSetPresence("","Pas encore ensemble · Aún no juntos");
     return;
   }
   if(data.type==="bye"){
@@ -2505,7 +2618,7 @@ function liveSetupConnection(conn){
     liveLastSeen=Date.now();
     liveStartHeartbeat();
     $("live-chat").classList.add("show");
-    if(!$("live").classList.contains("open")) $("live-toggle").textContent="Discussion";
+    if(!$("live").classList.contains("open")) $("live-toggle").textContent="💬 Discussion";
     $("live-disconnect").hidden=false;
     $("live-go-puzzle").hidden=false;
     liveSetPresence("waiting","Connexion établie…");
@@ -2534,11 +2647,11 @@ function liveSetupConnection(conn){
     $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
     $("live-go-puzzle").hidden=true;
     if(liveRole==="host"){
-      liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
+      liveSetPresence("waiting","En attente de "+liveOtherName()+"… · Esperando a "+liveOtherName()+"…");
       liveSetStatus(who+" n’est plus là. Ta salle reste ouverte avec le code "+liveCode+" : "+who+" peut revenir avec le même code.");
       liveAddChat("",who+" a quitté la salle.","system");
     }else{
-      liveSetPresence("","Pas encore connectés");
+      liveSetPresence("","Pas encore ensemble · Aún no juntos");
       liveSetStatus("La connexion avec "+who+" est fermée. Vérifie le code, puis touche « Rejoindre » pour réessayer.");
       liveAddChat("",who+" n’est plus connecté.","system");
     }
@@ -2555,8 +2668,8 @@ function liveSetupPeer(peer){
       $("live-code").textContent=liveCode;
       $("live-room-code").classList.add("show");
       $("live-disconnect").hidden=false;
-      liveSetPresence("waiting","En attente de "+liveOtherName()+"…");
-      liveSetStatus("Ta salle est ouverte. Envoie le code "+liveCode+" à "+liveOtherName()+", puis gardez tous les deux cette page ouverte.");
+      liveSetPresence("waiting","En attente de "+liveOtherName()+"… · Esperando a "+liveOtherName()+"…");
+      liveSetStatus("✅ Ton salon est ouvert ! Envoie le code "+liveCode+" à "+liveOtherName()+" (boutons Copier / Partager ci-dessus), puis gardez tous les deux cette page ouverte. · ¡Tu sala está abierta! Envía el código "+liveCode+".");
     }else if(liveRole==="guest"){
       liveSetPresence("waiting","Je rejoins la salle…");
       liveSetStatus("Je cherche la salle "+liveCode+"…");
@@ -2604,13 +2717,13 @@ function liveSetupPeer(peer){
     }
     if(type==="peer-unavailable"&&liveRole==="guest"){
       liveCleanupPeer();
-      liveSetPresence("","Pas encore connectés");
+      liveSetPresence("","Pas encore ensemble · Aún no juntos");
       liveSetStatus("Je ne trouve pas cette salle. Vérifie le code et demande à l’autre de garder la page ouverte avec sa salle créée.");
       return;
     }
     if(type==="browser-incompatible"){
       liveCleanupPeer();
-      liveSetPresence("","Pas encore connectés");
+      liveSetPresence("","Pas encore ensemble · Aún no juntos");
       liveSetStatus("Ce navigateur ne permet pas la connexion directe. Essaie avec Chrome, Edge, Firefox ou Safari à jour.");
       return;
     }
@@ -2622,7 +2735,7 @@ function liveSetupPeer(peer){
 }
 function livePeerAvailable(){
   if(window.Peer) return true;
-  liveSetPresence("","Pas encore connectés");
+  liveSetPresence("","Pas encore ensemble · Aún no juntos");
   liveSetStatus("Le service de connexion directe n’a pas pu se charger. Vérifie ta connexion internet, recharge la page, puis réessaie. Le puzzle en solo fonctionne toujours.");
   return false;
 }
@@ -2645,7 +2758,7 @@ $("live-create").addEventListener("click",function(){
     liveSetupPeer(livePeer);
   }catch(err){
     liveCleanupPeer();
-    liveSetPresence("","Pas encore connectés");
+    liveSetPresence("","Pas encore ensemble · Aún no juntos");
     liveSetStatus("La salle n’a pas pu être créée sur ce navigateur. Réessaie ou change de navigateur.");
   }
 });
@@ -2670,7 +2783,7 @@ $("live-join-form").addEventListener("submit",function(ev){
   liveJoinTimer=setTimeout(function(){
     if(liveRole==="guest"&&!liveConnected){
       liveCleanupPeer();
-      liveSetPresence("","Pas encore connectés");
+      liveSetPresence("","Pas encore ensemble · Aún no juntos");
       liveSetStatus("La connexion n’a pas abouti. Vérifie que l’autre a bien créé la salle et gardé la page ouverte, puis réessaie. Certains réseaux bloquent aussi les connexions directes.");
     }
   },25000);
@@ -2679,7 +2792,7 @@ $("live-join-form").addEventListener("submit",function(ev){
     liveSetupPeer(livePeer);
   }catch(err){
     liveCleanupPeer();
-    liveSetPresence("","Pas encore connectés");
+    liveSetPresence("","Pas encore ensemble · Aún no juntos");
     liveSetStatus("La connexion directe n’a pas pu démarrer sur ce navigateur. Réessaie ou change de navigateur.");
   }
 });
@@ -2687,14 +2800,14 @@ $("live-go-puzzle").addEventListener("click",openGame);
 $("live-disconnect").addEventListener("click",function(){
   liveSend({type:"bye",name:liveMyName});
   liveCleanupPeer();
-  liveSetPresence("","Pas encore connectés");
+  liveSetPresence("","Pas encore ensemble · Aún no juntos");
   liveSetStatus("Tu as quitté la salle. Tu peux en créer une nouvelle ou rejoindre l’autre avec un code.");
 });
 $("live-copy-code").addEventListener("click",function(){
   var btn=this, code=liveCode;
   function done(){
-    btn.textContent="Code copié !";
-    setTimeout(function(){ btn.textContent="Copier le code"; },2200);
+    btn.textContent="✅ Code copié ! / ¡Copiado!";
+    setTimeout(function(){ btn.textContent="📋 Copier le code / Copiar"; },2200);
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(code).then(done,function(){
@@ -2709,6 +2822,21 @@ $("live-copy-code").addEventListener("click",function(){
     try{ document.execCommand("copy"); done(); }
     catch(err){ liveSetStatus("Ton code est "+code+" : recopie-le et envoie-le à "+liveOtherName()+"."); }
     input.remove();
+  }
+});
+$("live-share-code").addEventListener("click",function(){
+  if(!liveCode) return;
+  var text="💞 Rejoins notre salon Flo ♥ Sara ! Ouvre le jeu, touche « Jouer ensemble », tape ce code : "+liveCode+" puis « Entrer ». · Entra en nuestra sala con este código: "+liveCode;
+  if(navigator.share){
+    navigator.share({title:"Salon Flo ♥ Sara",text:text}).catch(function(){});
+  }else if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      liveSetStatus("✅ Message avec le code copié ! Colle-le dans ta discussion avec "+liveOtherName()+".");
+    },function(){
+      liveSetStatus("Ton code est "+liveCode+" : envoie-le à "+liveOtherName()+".");
+    });
+  }else{
+    liveSetStatus("Ton code est "+liveCode+" : envoie-le à "+liveOtherName()+".");
   }
 });
 /* Envoi d’un message, depuis le salon ou depuis le petit chat sur
@@ -2792,10 +2920,10 @@ function chatSideSync(){
     $("chat-side-send").disabled=true;
   }else{
     presence.className="chat-side-presence";
-    $("chat-side-presence-text").textContent="Pas encore connectés";
+    $("chat-side-presence-text").textContent="Pas encore ensemble · Aún no juntos";
     hint.hidden=false;
-    hint.textContent="Crée une salle ou rejoins celle de l’autre dans le salon"
-      +" (menu ⋯ → Salon), puis discutez ici sans quitter le jeu.";
+    hint.textContent="Crée le salon ou rejoins celui de l’autre"
+      +" avec le gros bouton « Jouer ensemble » en haut de la page, puis discutez ici sans quitter le jeu.";
     input.disabled=true;
     input.placeholder="D’abord le salon…";
     $("chat-side-send").disabled=true;
@@ -5941,9 +6069,11 @@ function updateMenu(){
   quiz.classList.toggle("on",currentGame==="quiz");
   murdokuBtn.classList.toggle("on",currentGame==="murdoku");
   $("menu-dot").classList.toggle("online",!!liveConnected);
+  var btnDot=$("menu-btn-dot");
+  if(btnDot) btnDot.classList.toggle("online",!!liveConnected);
   $("menu-salon-sub").textContent=liveConnected
-    ? (liveRemoteName||liveOtherName())+" est là — présence et discussion"
-    : "Présence et discussion";
+    ? "💚 "+(liveRemoteName||liveOtherName())+" est là — ouvrir le salon"
+    : "Créer ou rejoindre le salon";
   $("menu-sound-label").textContent=soundOn?"Son : oui":"Son : non";
 }
 function setSound(on){
@@ -5987,10 +6117,13 @@ $("menu-murdoku").addEventListener("click",function(){
   menuSetOpen(false);
   showGame("murdoku",true);
 });
-$("menu-salon").addEventListener("click",function(){
+$("menu-salon-top").addEventListener("click",function(){
   menuSetOpen(false);
-  liveSetOpen(true);
-  $("live").scrollIntoView({behavior:"smooth",block:"start"});
+  goTogether();
+});
+$("menu-home").addEventListener("click",function(){
+  menuSetOpen(false);
+  window.scrollTo({top:0,behavior:"smooth"});
 });
 $("menu-sound").addEventListener("click",function(){ setSound(!soundOn); });
 
@@ -6513,7 +6646,7 @@ function quizLobbyHtml(){
   }else if(liveConnected){
     html+='<p class="quiz-presence online">🟢 '+quizEscape(liveRemoteName||other)+' est là ! Tu joues en tant que <strong>'+liveMyName+'</strong>. L’un de vous peut lancer la partie, l’autre arrivera dessus tout de suite.</p>';
   }else{
-    html+='<p class="quiz-presence">⏳ '+other+' n’est pas encore connecté. Tu peux préparer la partie et répondre à la première manche en attendant, ou ouvrir le salon pour créer/rejoindre une salle avec un code.</p>'
+    html+='<p class="quiz-presence">⏳ '+other+' n’est pas encore connecté. Tu peux préparer la partie et répondre à la première manche en attendant, ou toucher le gros bouton « Jouer ensemble » en haut de la page pour créer/rejoindre le salon avec un code.</p>'
       +'<div class="quiz-choice-row"><strong>Je suis :</strong><div class="seg" role="group" aria-label="Choisir ton prénom pour le quiz">'
       +'<button type="button" data-quiz-name="Flo" class="'+(liveMyName==="Flo"?"on":"")+'">Flo</button>'
       +'<button type="button" data-quiz-name="Sara" class="'+(liveMyName==="Sara"?"on":"")+'">Sara</button></div></div>';
@@ -6553,7 +6686,7 @@ function quizAnswerHtml(){
     }else if(liveConnected){
       html+='<h3>Ta réponse est verrouillée 🔒</h3><p>En attente de '+other+'… Dès que sa réponse est verrouillée aussi, vos deux réponses se révèlent en même temps.</p>';
     }else{
-      html+='<h3>En attente de '+other+' 💌</h3><p>Ta réponse est prête et reste secrète. Connectez-vous dans le salon avec un code : '+other+' arrivera directement sur cette manche, répondra en secret, puis vos réponses se révéleront ensemble.</p>'
+      html+='<h3>En attente de '+other+' 💌</h3><p>Ta réponse est prête et reste secrète. Connectez-vous avec le gros bouton « Jouer ensemble » en haut de la page, avec un code : '+other+' arrivera directement sur cette manche, répondra en secret, puis vos réponses se révéleront ensemble.</p>'
         +'<div class="quiz-actions"><button type="button" class="btn alt" data-quiz-action="salon">Ouvrir le salon</button></div>';
     }
     html+='<div class="quiz-actions"><button type="button" class="btn ghost" data-quiz-action="edit">Modifier ma réponse</button></div></div>';
@@ -7577,7 +7710,7 @@ function murdokuRender(){
     +(liveConnected
       ?"En direct avec "+murdokuEsc(liveRemoteName||liveOtherName())
         +" : chaque placement, chaque ✕ et l’accusation apparaissent tout de suite sur son écran. Le petit point turquoise = placé par Flo, rose = par Sara."
-      :"En solo pour l’instant. Connectez-vous dans le salon (menu ⋯ → Salon) pour enquêter à deux sur la même grille, en direct.")
+      :"En solo pour l’instant. Touchez le gros bouton « Jouer ensemble » en haut de la page pour enquêter à deux sur la même grille, en direct.")
     +"</p>"
     +'<p class="mk-new-info" aria-live="polite">'+murdokuRotationText()+"</p>"
     +'<div class="mk-chooser" role="group" aria-label="Choisir une enquête">'+chips+"</div>"
