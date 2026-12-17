@@ -1027,7 +1027,7 @@
     <div class="hero-text">
       <h1>Flo <span class="heart">♥</span> Sara</h1>
       <div class="route">Arras ⇄ Salou · vos jeux à deux</div>
-      <p>Un vrai puzzle à pièces qui s’emboîtent, de 100 à 3&nbsp;000 pièces, un coloriage adulte par numéros — que des rosaces et des paysages — et un quiz «&nbsp;Tu me connais&nbsp;?&nbsp;», à faire ensemble, même de loin.</p>
+      <p>Un vrai puzzle à pièces qui s’emboîtent, en 100 ou 500 pièces, un coloriage adulte par numéros — que des rosaces et des paysages — et un quiz «&nbsp;Tu me connais&nbsp;?&nbsp;», à faire ensemble, même de loin.</p>
       <div class="how">Ouvre le salon juste en dessous, crée une salle avec un code, et jouez <strong>en direct sur le même jeu</strong>&nbsp;: chaque pièce posée, chaque zone coloriée et chaque réponse du quiz apparaissent au bon moment sur l’autre écran&nbsp;!</div>
       <div class="row">
         <button type="button" class="btn hero-cta" id="hero-puzzle">Jouer au puzzle ↓</button>
@@ -1266,10 +1266,6 @@
       <div class="seg" role="group" aria-label="Nombre de pièces" style="flex-wrap:wrap; border-radius:22px">
         <button type="button" data-cols="10" data-rows="10" class="on">100 pièces</button>
         <button type="button" data-cols="25" data-rows="20">500 pièces</button>
-        <button type="button" data-cols="40" data-rows="25">1 000 pièces</button>
-        <button type="button" data-cols="50" data-rows="30">1 500 pièces</button>
-        <button type="button" data-cols="50" data-rows="40">2 000 pièces</button>
-        <button type="button" data-cols="60" data-rows="50">3 000 pièces</button>
       </div>
       <div class="spacer"></div>
       <button type="button" class="btn ghost" id="daily-puzzle">Puzzle du jour</button>
@@ -4103,7 +4099,7 @@ function pzHandleFiles(files){
       pzSelect(added[added.length-1]);
       beep(660,0.14); beep(880,0.18,0.07);
       parts.push(added.length===1
-        ? "C'est fait ! Ta photo est devenue un puzzle de "+(pzCols*pzRows)+" pièces. Pour plus difficile, choisis 1 000, 2 000 ou 3 000 pièces ci-dessous."
+        ? "C'est fait ! Ta photo est devenue un puzzle de "+(pzCols*pzRows)+" pièces."
         : added.length+" photos ajoutées ! La dernière est en puzzle, les autres t'attendent dans la liste ci-dessous.");
     }
     if(failed){
