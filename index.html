@@ -117,8 +117,11 @@
   /* Aide dans le cadre : désactivée au départ (opacity 0), activable
      par son bouton. Elle ne doit jamais intercepter le toucher. */
   .pz-ghost{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .25s ease; pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-user-drag:none}
+  /* Canevas à la taille de l'écran (pas du plateau entier) : les
+     pièces sont dessinées à la résolution réelle de l'écran, au
+     zoom courant, donc nettes même en 1 000 pièces et plus. */
   .pz-canvas{
-    position:absolute; left:0; top:0; z-index:5; display:block;
+    position:absolute; inset:0; width:100%; height:100%; z-index:6; display:block;
     touch-action:none; cursor:grab; -webkit-touch-callout:none;
     user-select:none; -webkit-user-select:none; outline:none;
   }
@@ -1114,12 +1117,12 @@
         <div class="pz-board-bg" id="pz-board-bg">
           <img class="pz-ghost" id="pz-ghost" alt="" draggable="false" />
         </div>
-        <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
-        <div class="pz-slot-marker" id="pz-slot-marker"></div>
-        <div class="remote-cursor" id="live-remote-cursor" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="currentColor" stroke="#fff" stroke-width="1.6"/></svg>
-          <span id="live-remote-cursor-name">Sara</span>
-        </div>
+      </div>
+      <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
+      <div class="pz-slot-marker" id="pz-slot-marker"></div>
+      <div class="remote-cursor" id="live-remote-cursor" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="currentColor" stroke="#fff" stroke-width="1.6"/></svg>
+        <span id="live-remote-cursor-name">Sara</span>
       </div>
       <div class="pz-progressline" aria-hidden="true"><i id="pz-bar"></i></div>
       <div class="pz-pill pz-progress-pill">
@@ -1640,13 +1643,12 @@ function livePositionRemoteCursor(){
     el.classList.remove("show");
     return;
   }
-  /* Position en coordonnées du plateau : le curseur reste au bon
-     endroit des pièces, quel que soit le zoom ou le déplacement de
-     vue de chacun. La contre-échelle garde la flèche et le prénom
-     à la même taille à l'écran à tous les zooms. */
-  el.style.left=(liveRemoteCursorPos.x*pzM.B)+"px";
-  el.style.top=(liveRemoteCursorPos.y*pzM.B)+"px";
-  el.style.transform="translate(-2px,-2px) scale("+(1/Math.max(pzZoom,0.05))+")";
+  /* Position convertie en coordonnées d'écran : le curseur reste au
+     bon endroit des pièces, quel que soit le zoom ou le déplacement
+     de vue de chacun, et garde la même taille à l'écran. */
+  el.style.left=(pzCam.tx+liveRemoteCursorPos.x*pzM.B*pzZoom)+"px";
+  el.style.top=(pzCam.ty+liveRemoteCursorPos.y*pzM.B*pzZoom)+"px";
+  el.style.transform="translate(-2px,-2px)";
   el.style.setProperty("--rc",liveRemoteColor());
   $("live-remote-cursor-name").textContent=liveRemoteName||liveOtherName();
   el.classList.add("show");
@@ -2499,7 +2501,8 @@ var pzPreviewOn=false, pzGhost=false;
 var pzStage=$("pz-stage"), pzScroll=$("pz-scroll"), pzCanvas=$("pz-canvas");
 var pzCtx=pzCanvas.getContext("2d");
 var pzStatic=document.createElement("canvas"), pzStaticCtx=pzStatic.getContext("2d");
-var pzScaleF=1, pzZoom=0.5, pzZoomBase=0.5, pzDrag=null, pzPan=null;
+var pzZoom=0.5, pzZoomBase=0.5, pzDrag=null, pzPan=null;
+var pzDpr=1, pzStaticRect=null, pzStaticZoom=0, pzMarkerPiece=null;
 var pzCam={tx:0,ty:0}, pzCamTouched=false, pzSharpenTimer=null;
 var pzPointers={}, pzPinch=null, pzAutoScrollId=null;
 var pzHintPiece=null, pzKeyPiece=null, pzEdgesOnly=false;
@@ -2718,6 +2721,16 @@ function pzInitSavedGame(){
    statique en cache pendant qu'on glisse une pièce) : en 1 000, 2 000
    ou 3 000 pièces, un élément par pièce planterait l'affichage,
    comme un plateau vide vu en 100 pièces. */
+/* En 1 000 pièces et plus, chaque pièce ne montre qu'un petit bout
+   de l'image : on charge alors la version haute résolution
+   (2 000 px) pour que ce bout reste net quand on zoome. Les
+   vignettes et l'aperçu gardent la version légère. */
+function pzPieceSrc(){
+  var entry=PUZZLES[pzImg];
+  if(entry&&!entry.custom&&pzCols*pzRows>=1000)
+    return entry.src.replace(/\.webp$/,"-hi.webp");
+  return entry?entry.src:"";
+}
 function pzEnsureImage(src){
   if(pzImageSrc!==src){
     pzImageSrc=src;
@@ -2773,11 +2786,10 @@ function pzCenter(piece){
   var pos=m.scatter[piece.slot%m.scatter.length]||{x:m.ox+m.B/2,y:m.oy+m.B/2};
   return {x:pos.x, y:pos.y, scale:1};
 }
-/* La pièce tenue garde exactement la taille de sa place dans le cadre
-   (on voit le tenon entrer dans la mortaise) ; seules les toutes
-   petites pièces grossissent un peu sous le doigt, et elles reviennent
-   à leur vraie taille dès qu'elles approchent de leur place. */
-function pzDragScale(){ return Math.max(1,Math.min(1.9,46/(pzM.pw*pzZoom))); }
+/* La pièce tenue garde exactement la taille de sa place dans le
+   cadre, sans grossissement artificiel : pour voir le détail d'une
+   petite pièce, on zoome sur le plateau, et l'image reste nette. */
+function pzDragScale(){ return 1; }
 function pzInTray(x,y){
   var m=pzM;
   return x<m.ox||x>m.ox+m.B||y<m.oy||y>m.oy+m.B;
@@ -2858,15 +2870,15 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   if(piece.dragging||piece.remoteDragging||(piece.mode!=="placed"&&pzPieces.length<=1000)){
     ctx.save();
     ctx.shadowColor=piece.dragging?"rgba(0,0,0,.5)":"rgba(0,0,0,.34)";
-    ctx.shadowBlur=piece.dragging?24:10;
-    ctx.shadowOffsetY=piece.dragging?15:5;
+    ctx.shadowBlur=(piece.dragging?18:8)*pzDpr;
+    ctx.shadowOffsetY=(piece.dragging?10:4)*pzDpr;
     ctx.fillStyle="#fff"; ctx.fill();
     ctx.restore();
   }
   ctx.save();
   if(dim) ctx.globalAlpha=0.25;
   ctx.clip();
-  var img=pzEnsureImage(PUZZLES[pzImg].src);
+  var img=pzEnsureImage(pzPieceSrc());
   var dx=box.x-m.tabX*s, dy=box.y-m.tabY*s;
   var dw=box.w+2*m.tabX*s, dh=box.h+2*m.tabY*s;
   if(img){
@@ -2888,18 +2900,18 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   var hot=piece===pzHintPiece||piece.remoteDragging||(pzEdgesOnly&&piece.edge&&piece.mode!=="placed");
   if(hot){
     ctx.strokeStyle="rgba(255,183,3,.40)";
-    ctx.lineWidth=8; ctx.stroke();
+    ctx.lineWidth=7/pzZoom; ctx.stroke();
   }
   /* Pièce placée : contour presque invisible, l'image se reforme
      d'un bloc. Pièce libre : contour net et léger reflet sur le
      dessus, on voit bien sa forme et son relief. */
   ctx.strokeStyle=piece.remoteDragging?liveRemoteColor():(hot?"#ffb703":
     (piece.mode==="placed"?"rgba(10,5,20,.10)":"rgba(15,8,28,.65)"));
-  ctx.lineWidth=hot?3.5:(piece.mode==="placed"?1:Math.max(1.2,Math.min(2.4,m.pw*s*0.05)));
+  ctx.lineWidth=hot?3.2/pzZoom:(piece.mode==="placed"?Math.min(1/pzZoom,m.pw*0.04):Math.min(1.5/pzZoom,m.pw*s*0.09));
   ctx.stroke();
   if(piece.mode!=="placed"&&pzPieces.length<=1000){
-    ctx.save(); ctx.translate(0,-1);
-    ctx.strokeStyle="rgba(255,255,255,.20)"; ctx.lineWidth=1; ctx.stroke();
+    ctx.save(); ctx.translate(0,-1/pzZoom);
+    ctx.strokeStyle="rgba(255,255,255,.20)"; ctx.lineWidth=1/pzZoom; ctx.stroke();
     ctx.restore();
   }
   ctx.restore();
@@ -2907,7 +2919,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
 function pzDrawGrid(ctx){
   var m=pzM, i;
   ctx.save();
-  ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.lineWidth=1;
+  ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.lineWidth=1/pzZoom;
   ctx.beginPath();
   for(i=1;i<pzCols;i++){ ctx.moveTo(m.ox+i*m.pw,m.oy); ctx.lineTo(m.ox+i*m.pw,m.oy+m.B); }
   for(i=1;i<pzRows;i++){ ctx.moveTo(m.ox,m.oy+i*m.ph); ctx.lineTo(m.ox+m.B,m.oy+i*m.ph); }
@@ -2920,27 +2932,91 @@ function pzSortedPieces(){
     return (pa-pb)||(a.z-b.z);
   });
 }
-/* Redessine la copie statique, en entier ou juste une zone (après avoir
-   pris ou posé une pièce) : en 3 000 pièces, tout redessiner à chaque
-   pièce posée rendrait le jeu lent. */
+/* Rendu net à tous les zooms : le canevas fait la taille de
+   l'écran (en pixels réels de l'appareil, devicePixelRatio compris)
+   et les pièces visibles sont dessinées au zoom courant. Avant, tout
+   le plateau tenait dans un seul grand canevas plafonné, puis le
+   zoom l'agrandissait : en 1 000 pièces et plus, tout devenait flou.
+   La copie statique couvre l'écran plus une marge tout autour, pour
+   glisser la vue sans tout redessiner ; dès qu'on sort de la marge
+   ou qu'un zoom se termine, elle est redessinée nette. */
+function pzSizeCanvas(){
+  var vw=pzScroll.clientWidth, vh=pzScroll.clientHeight;
+  if(vw<10||vh<10) return false;
+  var d=Math.min(3,window.devicePixelRatio||1);
+  var cap=Math.sqrt(12000000/(vw*vh));
+  if(d>cap) d=Math.max(1,cap);
+  pzDpr=d;
+  var w=Math.round(vw*d), h=Math.round(vh*d);
+  if(pzCanvas.width!==w||pzCanvas.height!==h){
+    pzCanvas.width=w; pzCanvas.height=h;
+    pzStaticRect=null;
+    return true;
+  }
+  return false;
+}
+function pzVisibleRect(factor){
+  var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
+  var w=vw/pzZoom*factor, h=vh/pzZoom*factor;
+  var cx=(vw/2-pzCam.tx)/pzZoom, cy=(vh/2-pzCam.ty)/pzZoom;
+  return {x:cx-w/2, y:cy-h/2, w:w, h:h};
+}
+function pzStaticCoversView(){
+  if(!pzStaticRect) return false;
+  var v=pzVisibleRect(1), r=pzStaticRect;
+  return v.x>=r.x-0.5&&v.y>=r.y-0.5&&v.x+v.w<=r.x+r.w+0.5&&v.y+v.h<=r.y+r.h+0.5;
+}
+function pzStaticTransform(ctx){
+  ctx.setTransform(pzZoom*pzDpr,0,0,pzZoom*pzDpr,
+    -pzStaticRect.x*pzZoom*pzDpr,-pzStaticRect.y*pzZoom*pzDpr);
+  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingQuality="high";
+}
+/* Redessine la copie statique, en entier ou juste une zone (après
+   avoir pris ou posé une pièce) : en 3 000 pièces, tout redessiner
+   à chaque pièce posée rendrait le jeu lent. Seules les pièces dans
+   la zone couverte sont dessinées. */
 function pzRenderStatic(region){
   if(!pzM) return;
+  pzSizeCanvas();
   var ctx=pzStaticCtx;
-  ctx.setTransform(pzScaleF,0,0,pzScaleF,0,0);
-  if(region){
-    ctx.save();
-    ctx.beginPath(); ctx.rect(region.x,region.y,region.w,region.h); ctx.clip();
-    ctx.clearRect(region.x,region.y,region.w,region.h);
-  }else{
-    ctx.clearRect(0,0,pzM.stageW,pzM.stageH);
+  var zoomOk=pzStaticRect&&Math.abs(pzStaticZoom-pzZoom)<0.000001;
+  if(region&&zoomOk){
+    var pad=Math.max(pzM.pw,pzM.ph)*0.7+36/pzZoom;
+    var r=pzExpand(region,pad), sr=pzStaticRect;
+    if(r.x>=sr.x&&r.y>=sr.y&&r.x+r.w<=sr.x+sr.w&&r.y+r.h<=sr.y+sr.h){
+      pzStaticTransform(ctx);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(r.x,r.y,r.w,r.h); ctx.clip();
+      ctx.clearRect(r.x,r.y,r.w,r.h);
+      pzDrawGrid(ctx);
+      pzSortedPieces().forEach(function(piece){
+        if(piece.dragging) return;
+        if(!pzIntersects(pzBox(piece),r)) return;
+        pzDrawPiece(ctx,piece,false);
+      });
+      ctx.restore();
+      pzDraw();
+      return;
+    }
   }
+  var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
+  var factor=2.2;
+  var est=(vw*factor*pzDpr)*(vh*factor*pzDpr);
+  if(est>16000000) factor*=Math.sqrt(16000000/est);
+  factor=Math.max(1.2,factor);
+  pzStaticRect=pzVisibleRect(factor);
+  pzStaticZoom=pzZoom;
+  pzStatic.width=Math.max(2,Math.round(pzStaticRect.w*pzZoom*pzDpr));
+  pzStatic.height=Math.max(2,Math.round(pzStaticRect.h*pzZoom*pzDpr));
+  pzStaticTransform(ctx);
+  ctx.clearRect(pzStaticRect.x,pzStaticRect.y,pzStaticRect.w,pzStaticRect.h);
   pzDrawGrid(ctx);
   pzSortedPieces().forEach(function(piece){
     if(piece.dragging) return;
-    if(region&&!pzIntersects(pzBox(piece),region)) return;
+    if(!pzIntersects(pzBox(piece),pzStaticRect)) return;
     pzDrawPiece(ctx,piece,false);
   });
-  if(region) ctx.restore();
   pzDraw();
 }
 var pzSnapFx=null, pzSettle=null;
@@ -2962,10 +3038,22 @@ function pzSnapEffect(x,y,group){
 }
 function pzDraw(){
   if(!pzM) return;
+  if(pzSizeCanvas()){ pzRenderStatic(); return; }
   pzCtx.setTransform(1,0,0,1,0,0);
   pzCtx.clearRect(0,0,pzCanvas.width,pzCanvas.height);
-  pzCtx.drawImage(pzStatic,0,0);
-  pzCtx.setTransform(pzScaleF,0,0,pzScaleF,0,0);
+  if(pzStaticRect&&pzStatic.width>1){
+    /* Au zoom où la copie a été dessinée, cette copie se pose pixel
+       pour pixel : image parfaitement nette. Pendant un pincement,
+       elle est juste étirée le temps du geste, puis redessinée. */
+    pzCtx.drawImage(pzStatic,
+      (pzStaticRect.x*pzZoom+pzCam.tx)*pzDpr,
+      (pzStaticRect.y*pzZoom+pzCam.ty)*pzDpr,
+      pzStaticRect.w*pzZoom*pzDpr,
+      pzStaticRect.h*pzZoom*pzDpr);
+  }
+  pzCtx.setTransform(pzZoom*pzDpr,0,0,pzZoom*pzDpr,pzCam.tx*pzDpr,pzCam.ty*pzDpr);
+  pzCtx.imageSmoothingEnabled=true;
+  pzCtx.imageSmoothingQuality="high";
   if(pzSettle){
     var st=(Date.now()-pzSettle.start)/260;
     if(st<1){
@@ -2977,22 +3065,17 @@ function pzDraw(){
   }
   if(pzDrag){
     /* Aimant : plus la pièce approche de son emboîtement, plus elle
-       est attirée vers lui et reprend sa vraie taille — on voit le
-       tenon entrer dans la mortaise avant de lâcher, sans halo. */
+       est attirée vers lui — on voit le tenon entrer dans la
+       mortaise avant de lâcher, sans halo et sans grossissement. */
     var pull=0;
     if(pzDrag.snapDelta){
       var closeness=1-Math.min(1,pzDrag.snapDelta.dist/(pzDrag.snapDelta.max||1));
       pull=0.30+0.66*closeness*closeness;
     }
-    var ds=pzDragScale(), s=ds+(1-ds)*pull;
     pzDrag.group.forEach(function(piece){
       var ctr=pzCenter(piece);
-      /* Quand une toute petite pièce grossit sous le doigt, elle
-         grossit autour du point attrapé, pas autour de son centre :
-         le point pris reste exactement sous le curseur. */
-      ctr={x:ctr.x-(s-1)*pzDrag.dx, y:ctr.y-(s-1)*pzDrag.dy, scale:1};
       if(pull) ctr={x:ctr.x+pzDrag.snapDelta.x*pull, y:ctr.y+pzDrag.snapDelta.y*pull, scale:1};
-      pzDrawPiece(pzCtx,piece,false,ctr,s);
+      pzDrawPiece(pzCtx,piece,false,ctr,1);
     });
   }
   if(pzSnapFx){
@@ -3000,18 +3083,13 @@ function pzDraw(){
     if(t<1){
       pzCtx.save();
       pzCtx.strokeStyle="rgba(255,183,3,"+(0.9*(1-t)).toFixed(3)+")";
-      pzCtx.lineWidth=5;
+      pzCtx.lineWidth=4/pzZoom;
       pzCtx.beginPath();
       pzCtx.arc(pzSnapFx.x,pzSnapFx.y,Math.max(pzM.pw,pzM.ph)*(0.45+t*0.75),0,Math.PI*2);
       pzCtx.stroke();
       pzCtx.restore();
     }
   }
-}
-function pzCanvasScale(){
-  var dpr=Math.min(2,window.devicePixelRatio||1);
-  var cap=Math.sqrt(12000000/(pzM.stageW*pzM.stageH));
-  return Math.max(0.45,Math.min(pzZoom*dpr,cap,2.2));
 }
 function pzLayout(){
   pzM=pzMetrics();
@@ -3022,13 +3100,8 @@ function pzLayout(){
   boardBg.style.top=pzM.oy+"px";
   boardBg.style.width=pzM.B+"px";
   boardBg.style.height=pzM.B+"px";
-  pzCanvas.style.width=pzM.stageW+"px";
-  pzCanvas.style.height=pzM.stageH+"px";
-  pzScaleF=pzCanvasScale();
-  pzCanvas.width=Math.round(pzM.stageW*pzScaleF);
-  pzCanvas.height=Math.round(pzM.stageH*pzScaleF);
-  pzStatic.width=pzCanvas.width;
-  pzStatic.height=pzCanvas.height;
+  pzStaticRect=null;
+  pzSizeCanvas();
   pzRenderStatic();
   pzApplyCam();
   livePositionRemoteCursor();
@@ -3047,6 +3120,11 @@ function pzApplyCam(){
   pzStage.style.transform="translate("+pzCam.tx+"px,"+pzCam.ty+"px) scale("+pzZoom+")";
   pzZoomUI();
   if(liveRemoteCursorPos) livePositionRemoteCursor();
+  pzPositionMarker();
+  if(pzM&&pzPieces.length){
+    if(!pzStaticRect||!pzStaticCoversView()) pzRenderStatic();
+    else pzDraw();
+  }
 }
 function pzFitK(factorW,factorH){
   var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
@@ -3080,22 +3158,18 @@ function pzZoomMin(){
 }
 function pzZoomMax(){
   if(!pzM) return 4;
-  return Math.max(pzZoomBase*1.6,Math.min(150/pzM.pw,pzZoomBase*8));
+  return Math.max(pzZoomBase*2,Math.min(170/pzM.pw,pzZoomBase*16));
 }
-/* Après un zoom, on redessine le plateau à la netteté de l'écran */
+/* Après un zoom, on redessine les pièces visibles à la netteté
+   exacte de l'écran et du nouveau zoom. */
 function pzSharpenSoon(){
   clearTimeout(pzSharpenTimer);
   pzSharpenTimer=setTimeout(function(){
     if(!pzM||!pzPieces.length) return;
-    var target=pzCanvasScale();
-    if(Math.abs(target-pzScaleF)/pzScaleF<0.08) return;
-    pzScaleF=target;
-    pzCanvas.width=Math.round(pzM.stageW*pzScaleF);
-    pzCanvas.height=Math.round(pzM.stageH*pzScaleF);
-    pzStatic.width=pzCanvas.width;
-    pzStatic.height=pzCanvas.height;
-    pzRenderStatic();
-  },170);
+    if(pzSizeCanvas()||!pzStaticRect||
+       Math.abs(pzStaticZoom-pzZoom)>0.000001||!pzStaticCoversView())
+      pzRenderStatic();
+  },140);
 }
 /* Compteurs reçus (salon ou sauvegarde) : on ne garde que des nombres
    entiers plausibles. Sans compteurs (ancienne version), les pièces
@@ -3169,7 +3243,7 @@ function pzApplyGhost(){
 function pzBuild(rand,restore){
   pzM=pzMetrics();
   var src=PUZZLES[pzImg].src;
-  $("pz-ghost").src=src; $("pz-preview").src=src;
+  $("pz-ghost").src=pzPieceSrc(); $("pz-preview").src=src;
   document.querySelectorAll("#pz-chooser button[data-pz]").forEach(function(b){
     b.classList.toggle("on",parseInt(b.getAttribute("data-pz"),10)===pzImg);
   });
@@ -3179,7 +3253,7 @@ function pzBuild(rand,restore){
   pzUpdateCropRow();
   /* l'aperçu et l'aide gardent l'état choisi par le joueur */
   $("pz-win").className="win"; $("pz-win").textContent="";
-  $("pz-slot-marker").style.display="none";
+  pzMarkerPiece=null; pzPositionMarker();
   pzPlaced=restore?restore.placed:0;
   pzMoves=restore?restore.moves:0;
   pzSeconds=restore?restore.seconds:0;
@@ -3237,7 +3311,7 @@ function pzBuild(rand,restore){
       });
     }
   }
-  pzEnsureImage(src);
+  pzEnsureImage(pzPieceSrc());
   pzEdgesLabel();
   pzLayout(); pzStats();
   pzFitBoard();
@@ -3409,7 +3483,8 @@ function pzDropPiece(piece,group){
 }
 function pzPos(ev){
   var rect=pzCanvas.getBoundingClientRect();
-  return {x:(ev.clientX-rect.left)/pzZoom, y:(ev.clientY-rect.top)/pzZoom};
+  return {x:(ev.clientX-rect.left-pzCam.tx)/pzZoom,
+          y:(ev.clientY-rect.top-pzCam.ty)/pzZoom};
 }
 /* Pièce sous le doigt : la plus haute si on touche vraiment une pièce,
    sinon la plus proche (en 3 000 pièces, elles sont toutes petites). */
@@ -3429,12 +3504,18 @@ function pzHit(x,y){
   }
   return best;
 }
-function pzShowMarker(piece,show){
+function pzPositionMarker(){
   var marker=$("pz-slot-marker");
-  if(!show){ marker.style.display="none"; return; }
+  if(!pzMarkerPiece||!pzM){ marker.style.display="none"; return; }
   marker.style.display="block";
-  marker.style.left=(pzM.ox+piece.c*pzM.pw)+"px"; marker.style.top=(pzM.oy+piece.r*pzM.ph)+"px";
-  marker.style.width=pzM.pw+"px"; marker.style.height=pzM.ph+"px";
+  marker.style.left=(pzCam.tx+(pzM.ox+pzMarkerPiece.c*pzM.pw)*pzZoom)+"px";
+  marker.style.top=(pzCam.ty+(pzM.oy+pzMarkerPiece.r*pzM.ph)*pzZoom)+"px";
+  marker.style.width=(pzM.pw*pzZoom)+"px";
+  marker.style.height=(pzM.ph*pzZoom)+"px";
+}
+function pzShowMarker(piece,show){
+  pzMarkerPiece=show?piece:null;
+  pzPositionMarker();
 }
 function pzStopAutoScroll(){
   if(pzAutoScrollId){ cancelAnimationFrame(pzAutoScrollId); pzAutoScrollId=null; }
@@ -3466,8 +3547,8 @@ function pzDragMove(clientX,clientY){
      les coordonnées du plateau : la pièce reste donc sous le curseur
      ou le doigt, à cet endroit précis, à tous les zooms. */
   var rect=pzCanvas.getBoundingClientRect();
-  var x=(clientX-rect.left)/pzZoom-pzDrag.dx;
-  var y=(clientY-rect.top)/pzZoom-pzDrag.dy;
+  var x=(clientX-rect.left-pzCam.tx)/pzZoom-pzDrag.dx;
+  var y=(clientY-rect.top-pzCam.ty)/pzZoom-pzDrag.dy;
   function place(px,py){
     px=Math.max(pzM.pw*0.2,Math.min(pzM.stageW-pzM.pw*0.2,px));
     py=Math.max(pzM.ph*0.2,Math.min(pzM.stageH-pzM.ph*0.2,py));
@@ -3868,11 +3949,13 @@ function pzRenderCrop(entry){
   entry.crop.x=(sx+side/2)/entry.w;
   entry.crop.y=(sy+side/2)/entry.h;
   var canvas=document.createElement("canvas");
-  canvas.width=1200; canvas.height=1200;
+  canvas.width=1600; canvas.height=1600;
   var ctx=canvas.getContext("2d");
-  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,1200,1200);
-  ctx.drawImage(entry.source,sx,sy,side,side,0,0,1200,1200);
-  entry.src=canvas.toDataURL("image/jpeg",0.87);
+  ctx.imageSmoothingEnabled=true;
+  ctx.imageSmoothingQuality="high";
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,1600,1600);
+  ctx.drawImage(entry.source,sx,sy,side,side,0,0,1600,1600);
+  entry.src=canvas.toDataURL("image/jpeg",0.86);
 }
 function pzLoadPhoto(file){
   return new Promise(function(resolve,reject){
