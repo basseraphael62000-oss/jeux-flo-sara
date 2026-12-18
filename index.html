@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#17101c" />
+<meta name="theme-color" content="#0c1f18" />
 <link rel="icon" href="data:," />
 <title>Jeux Flo et Sara — puzzle, dessin, quiz, Murdoku, Morpion et Puissance 4 à deux</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1447,9 +1447,222 @@
     .pz-chooser button img{transition:none}
     .pz-chooser button:hover img{transform:none}
   }
+
+  /* ---------- Thème Noël 🎄 ----------
+     Sapin profond, rouge, doré et neige douce sur tout le site.
+     La neige est un petit canevas léger (voir plus bas) qui se met
+     en pause pendant le puzzle pour ne jamais ralentir le téléphone. */
+  :root{
+    --bg:#0c1f18; --bg2:#10291e; --card:#173527; --card2:#1e4231;
+    --ink:#fff7e8; --muted:#c4ddca; --coral:#e8485f; --coral-dark:#a8263c;
+    --teal:#35d99a; --sun:#f5c04e; --violet:#c9a86a; --pink:#ff9db0;
+    --line:#3a6a4e; --shadow:0 14px 36px rgba(0,0,0,.5);
+    --pastel1:#4a2430; --pastel2:#174233; --pastel3:#4a3d16; --pastel4:#274435;
+    --pill:rgba(16,38,28,.92);
+  }
+  body{
+    background:
+      radial-gradient(circle at 10% 0%, rgba(232,72,95,.18), transparent 36%),
+      radial-gradient(circle at 96% 8%, rgba(245,192,78,.16), transparent 38%),
+      radial-gradient(circle at 50% 110%, rgba(53,217,154,.12), transparent 45%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+  }
+  .wrap{position:relative; z-index:1}
+  #snow{position:fixed; inset:0; z-index:0; pointer-events:none}
+  .garland{
+    position:fixed; z-index:150; top:0; left:0; right:0; height:22px; pointer-events:none;
+    background:
+      radial-gradient(circle at 14px 13px, #ff5c7a 0 4px, rgba(255,92,122,.35) 5px, transparent 8px),
+      radial-gradient(circle at 46px 17px, #f5c04e 0 4px, rgba(245,192,78,.35) 5px, transparent 8px),
+      radial-gradient(circle at 78px 13px, #35d99a 0 4px, rgba(53,217,154,.35) 5px, transparent 8px),
+      radial-gradient(circle at 110px 17px, #7cc7ff 0 4px, rgba(124,199,255,.35) 5px, transparent 8px);
+    background-size:128px 22px; background-repeat:repeat-x;
+    animation:garland-twinkle 2.6s ease-in-out infinite alternate;
+  }
+  .garland::before{content:""; position:absolute; left:0; right:0; top:2px; height:14px;
+    background:radial-gradient(ellipse 64px 13px at 64px -4px, transparent 58%, rgba(46,110,74,.9) 60%, transparent 66%);
+    background-size:128px 14px; background-repeat:repeat-x;}
+  @keyframes garland-twinkle{from{opacity:.78} to{opacity:1}}
+  .hero{border:2px solid rgba(245,192,78,.45)}
+  .hero h1 .heart{color:var(--coral)}
+  .route{color:var(--sun)}
+  .together-btn{background:linear-gradient(135deg,#d92b45,#a8263c); box-shadow:0 6px 0 #6e1626, 0 16px 34px rgba(217,43,69,.32); border:2px solid rgba(245,192,78,.65)}
+  .together-btn:active{box-shadow:0 2px 0 #6e1626}
+  .live{border-color:rgba(245,192,78,.5)}
+  .live h2 small{color:var(--sun)}
+  .btn.alt{background:#12805c; box-shadow:0 4px 0 #0b5c41}
+  .btn.alt:active{box-shadow:0 1px 0 #0b5c41}
+  .countdown{border:2px solid rgba(245,192,78,.45)}
+  .countdown .days{color:var(--sun)}
+  footer .heart{color:var(--coral)}
+  .pz-viewport{background:#0e241b; border-color:#2c5540}
+  .pz-stage{background:radial-gradient(ellipse at 50% 46%, #1d4030 0%, #143024 55%, #0e241b 100%)}
+  .pz-board-bg{background:#122c20; border-color:#c9a86a}
+  .pz-pill{background:rgba(13,34,24,.93)}
+  .pz-banner{background:rgba(13,34,24,.9)}
+  .pz-chooser button{background:#143024}
+  .draw-stage,.quiz-stage,.murdoku-stage,.duel-stage{
+    background:
+      radial-gradient(circle at 8% 0%, rgba(245,192,78,.16), transparent 38%),
+      radial-gradient(circle at 96% 12%, rgba(232,72,95,.18), transparent 36%),
+      linear-gradient(165deg,var(--card2),var(--card) 58%,#122c20);
+    border:2px solid rgba(245,192,78,.35);
+  }
+
+  /* ---------- Flo et Sara animés, en bonnets de Noël ---------- */
+  .xmas-scene{
+    position:relative; overflow:hidden; margin:0 18px; border-radius:22px;
+    background:
+      radial-gradient(circle at 50% 118%, rgba(245,192,78,.28), transparent 52%),
+      radial-gradient(circle at 12% 0%, rgba(232,72,95,.20), transparent 42%),
+      radial-gradient(circle at 88% 0%, rgba(53,217,154,.18), transparent 42%),
+      linear-gradient(180deg,#123527,#0d2a1e);
+    border:1px solid rgba(245,192,78,.4);
+    display:flex; align-items:flex-end; justify-content:center; gap:2px;
+    padding:26px 10px 8px; min-height:178px;
+  }
+  .xmas-scene::before{content:""; position:absolute; left:0; right:0; top:0; height:20px;
+    background:
+      radial-gradient(circle at 12px 12px,#ff5c7a 0 3.5px,transparent 6px),
+      radial-gradient(circle at 42px 16px,#f5c04e 0 3.5px,transparent 6px),
+      radial-gradient(circle at 72px 12px,#35d99a 0 3.5px,transparent 6px),
+      radial-gradient(circle at 102px 16px,#7cc7ff 0 3.5px,transparent 6px);
+    background-size:120px 20px; background-repeat:repeat-x; opacity:.95}
+  .xmas-scene::after{content:""; position:absolute; left:-4%; right:-4%; bottom:-26px; height:52px;
+    background:radial-gradient(ellipse at 50% 0%, #eef7f0 0 58%, rgba(238,247,240,0) 72%); opacity:.92}
+  .char-btn{
+    position:relative; z-index:2; border:none; background:transparent; padding:0 2px;
+    display:flex; flex-direction:column; align-items:center; gap:0; min-height:44px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .char-btn svg{width:clamp(96px,26vw,128px); height:auto; display:block; overflow:visible}
+  .char-name{
+    font-family:"Baloo 2","Nunito",sans-serif; font-weight:800; font-size:1rem; line-height:1;
+    background:rgba(10,30,20,.72); border:1px solid rgba(245,192,78,.55); color:#fff7e8;
+    border-radius:999px; padding:3px 13px; margin-top:-6px;
+  }
+  .char-flo .char-name{border-color:rgba(53,217,154,.7)}
+  .char-sara .char-name{border-color:rgba(255,157,176,.75)}
+  .char-bob{animation:char-bob 2.8s ease-in-out infinite}
+  .char-sara .char-bob{animation-delay:-1.4s}
+  @keyframes char-bob{0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)}}
+  .char-btn .eye{transform-box:fill-box; transform-origin:center; animation:char-blink 4.6s infinite}
+  .char-sara .eye{animation-delay:-2.3s}
+  @keyframes char-blink{0%,92%,100%{transform:scaleY(1)} 95%{transform:scaleY(.08)}}
+  .arm-wave{transform-box:view-box; transform-origin:92px 96px; animation:arm-wave 2.8s ease-in-out infinite}
+  .char-sara .arm-wave{transform-origin:28px 96px; animation-delay:-1.4s}
+  @keyframes arm-wave{0%,100%{transform:rotate(0deg)} 50%{transform:rotate(-16deg)}}
+  .char-sara .arm-wave{animation-name:arm-wave-sara}
+  @keyframes arm-wave-sara{0%,100%{transform:rotate(0deg)} 50%{transform:rotate(16deg)}}
+  .hat-pom{transform-box:fill-box; transform-origin:center; animation:hat-pom 2.8s ease-in-out infinite}
+  @keyframes hat-pom{0%,100%{transform:translateY(0)} 50%{transform:translateY(2.5px)}}
+  .xmas-tree{position:relative; z-index:1; flex:none; margin:0 -6px}
+  .xmas-tree svg{width:clamp(84px,22vw,112px); height:auto; display:block; overflow:visible}
+  .tree-star{transform-box:fill-box; transform-origin:center; animation:tree-star 1.8s ease-in-out infinite alternate}
+  @keyframes tree-star{from{transform:scale(.88) rotate(-6deg); opacity:.8} to{transform:scale(1.12) rotate(6deg); opacity:1}}
+  .bauble{animation:bauble 2.2s ease-in-out infinite alternate}
+  .bauble.b2{animation-delay:-.7s} .bauble.b3{animation-delay:-1.4s}
+  @keyframes bauble{from{opacity:.45} to{opacity:1}}
+  .scene-hearts{position:absolute; inset:0; z-index:3; pointer-events:none}
+  .scene-hearts span{position:absolute; bottom:44%; color:#ff8fab; font-size:19px; opacity:0;
+    animation:scene-heart 4.2s ease-in infinite; text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .scene-hearts span:nth-child(1){left:44%}
+  .scene-hearts span:nth-child(2){left:52%; animation-delay:-1.4s; font-size:15px; color:#f5c04e}
+  .scene-hearts span:nth-child(3){left:48%; animation-delay:-2.8s; font-size:23px}
+  @keyframes scene-heart{0%{transform:translateY(16px) scale(.6); opacity:0}
+    25%{opacity:1} 100%{transform:translateY(-64px) scale(1.1) rotate(10deg); opacity:0}}
+  .char-bubble{
+    position:absolute; z-index:5; top:24px; max-width:min(230px,52vw);
+    background:#fff7e8; color:#274435; font-weight:900; font-size:.92rem; line-height:1.25;
+    border-radius:16px; padding:8px 13px; box-shadow:0 10px 24px rgba(0,0,0,.35);
+    opacity:0; transform:translateY(6px) scale(.92); pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .char-bubble.show{opacity:1; transform:none}
+  .char-bubble.flo{left:12px} .char-bubble.sara{right:12px}
+  .char-bubble::after{content:""; position:absolute; bottom:-7px; width:14px; height:14px;
+    background:#fff7e8; transform:rotate(45deg); border-radius:3px}
+  .char-bubble.flo::after{left:34px} .char-bubble.sara::after{right:34px}
+  .char-btn.react svg{animation:char-jump .65s cubic-bezier(.2,1.6,.4,1)}
+  .xmas-scene.celebrate .char-btn svg{animation:char-jump .65s cubic-bezier(.2,1.6,.4,1) 3}
+  .xmas-scene.celebrate .char-sara svg{animation-delay:.14s}
+  @keyframes char-jump{0%{transform:translateY(0) scale(1)} 35%{transform:translateY(-17px) scale(1.05) rotate(-2deg)}
+    65%{transform:translateY(0) scale(.97)} 100%{transform:translateY(0) scale(1)}}
+  .burst-heart{position:absolute; z-index:6; pointer-events:none; font-size:20px; line-height:1;
+    animation:burst-heart 1.15s ease-out forwards; text-shadow:0 3px 9px rgba(0,0,0,.45)}
+  @keyframes burst-heart{0%{transform:translate(0,0) scale(.5); opacity:0}
+    18%{opacity:1} 100%{transform:translate(var(--bx,0px),-92px) scale(1.2) rotate(var(--br,14deg)); opacity:0}}
+  .xmas-caption{position:relative; z-index:2; text-align:center; margin:10px 18px 0;
+    color:var(--muted); font-weight:850; font-size:.93rem}
+  @media (max-width:640px){
+    .xmas-scene{margin:0 12px; min-height:158px; padding-top:24px}
+    .xmas-caption{margin-left:12px; margin-right:12px}
+    .char-bubble{font-size:.86rem; top:22px}
+  }
+
+  /* ---------- Progression et badges ---------- */
+  .progress-box{
+    margin:14px 18px 0; padding:16px 18px 15px; border-radius:22px;
+    background:linear-gradient(165deg,rgba(245,192,78,.13),rgba(232,72,95,.10)),var(--card2);
+    border:1px solid rgba(245,192,78,.45);
+  }
+  .progress-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .progress-head h2{font-size:1.28rem; font-weight:800}
+  .progress-level{margin-left:auto; font-weight:900; color:var(--sun); text-align:right}
+  .progress-level small{display:block; color:var(--muted); font-weight:850; font-size:.82rem}
+  .progress-bar{height:16px; border-radius:999px; background:rgba(6,22,15,.75);
+    border:1px solid rgba(255,255,255,.14); overflow:hidden; margin:12px 0 6px}
+  .progress-bar i{display:block; height:100%; width:0; border-radius:999px;
+    background:repeating-linear-gradient(45deg,#d92b45 0 14px,#fff7e8 14px 22px,#12805c 22px 36px);
+    transition:width .7s cubic-bezier(.2,1,.3,1)}
+  .progress-next{color:var(--muted); font-weight:850; font-size:.9rem; margin:0}
+  .progress-stats{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0}
+  .progress-stats span{background:rgba(6,22,15,.55); border:1px solid var(--line);
+    border-radius:999px; padding:6px 13px; font-weight:900; font-size:.92rem}
+  .progress-stats b{color:var(--sun)}
+  .badges{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; margin-top:13px}
+  .badge{
+    text-align:center; border-radius:17px; padding:11px 5px 9px; min-width:0;
+    background:rgba(6,22,15,.5); border:1px solid var(--line); color:var(--muted);
+  }
+  .badge .badge-ico{font-size:1.75rem; line-height:1.15; display:block; filter:grayscale(1); opacity:.45}
+  .badge strong{display:block; font-size:.8rem; line-height:1.15; margin-top:3px; color:inherit}
+  .badge small{display:block; font-size:.72rem; font-weight:850; margin-top:2px; opacity:.85}
+  .badge.on{border:2px solid var(--sun); color:var(--ink);
+    background:linear-gradient(165deg,rgba(245,192,78,.24),rgba(232,72,95,.14))}
+  .badge.on .badge-ico{filter:none; opacity:1}
+  .badge.on small{color:var(--sun)}
+  @media (max-width:640px){
+    .progress-box{margin:12px 12px 0; padding:14px 13px 13px}
+    .badges{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+    .progress-level{margin-left:0; text-align:left; width:100%}
+  }
+  .badge-toast{
+    position:fixed; z-index:320; left:50%; transform:translate(-50%,24px);
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(420px,calc(100vw - 28px)); text-align:center;
+    background:linear-gradient(165deg,#274435,#173527); color:var(--ink);
+    border:2px solid var(--sun); border-radius:22px; box-shadow:var(--shadow);
+    padding:14px 18px; font-weight:900; opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  }
+  .badge-toast.show{opacity:1; visibility:visible; transform:translate(-50%,0);
+    transition:opacity .3s ease, transform .3s ease}
+  .badge-toast .badge-toast-ico{font-size:2.1rem; display:block; line-height:1.15}
+  .badge-toast small{display:block; color:var(--muted); font-weight:850; margin-top:2px}
+  @media (prefers-reduced-motion: reduce){
+    .char-bob,.arm-wave,.hat-pom,.tree-star,.bauble,.scene-hearts span,.garland{animation:none}
+    .char-btn .eye{animation:none}
+    .char-btn.react svg,.xmas-scene.celebrate .char-btn svg{animation:none}
+    .progress-bar i{transition:none}
+    .char-bubble{transition:none}
+  }
+
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" aria-hidden="true"></div>
 <div class="who-overlay" id="who-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="who-title">
   <div class="who-card">
     <button type="button" class="who-close" id="who-close" aria-label="Fermer" hidden>✕</button>
@@ -1571,6 +1784,93 @@
       </div>
       <img id="hero-img" alt="Flo, cheveux blonds bouclés, et Sara, longs cheveux noirs, lunettes et bonnet blanc, main dans la main" />
     </div>
+
+    <div class="xmas-scene" id="xmas-scene">
+      <p class="char-bubble flo" id="bubble-flo" aria-live="polite"></p>
+      <p class="char-bubble sara" id="bubble-sara" aria-live="polite"></p>
+      <button type="button" class="char-btn char-flo" id="char-flo" aria-label="Flo en bonnet de Noël — touche-le pour le faire réagir">
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <g class="char-bob">
+              <path d="M38 104 q-14 10 -12 26" fill="none" stroke="#12805c" stroke-width="13" stroke-linecap="round"/>
+              <circle cx="26" cy="132" r="7" fill="#ffd9b3"/>
+              <g class="arm-wave">
+                <path d="M82 100 q16 -6 20 -24" fill="none" stroke="#12805c" stroke-width="13" stroke-linecap="round"/>
+                <circle cx="103" cy="73" r="7.5" fill="#ffd9b3"/>
+              </g>
+              <path d="M42 132 h15 v10 h-17 z" fill="#5b3a29"/><path d="M63 132 h15 l3 10 h-18 z" fill="#5b3a29"/>
+              <path d="M34 92 q26 -12 52 0 l4 44 q-30 8 -60 0 z" fill="#159a6c"/>
+              <path d="M34 112 h56" stroke="#f5c04e" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="60" cy="102" r="4" fill="#e8485f"/><circle cx="46" cy="124" r="3.4" fill="#fff7e8"/><circle cx="74" cy="124" r="3.4" fill="#f5c04e"/>
+              <path d="M40 84 q20 10 40 0 l-3 13 q-17 7 -34 0 z" fill="#d92b45"/>
+              <path d="M72 92 l5 20 h-11 l-3 -18 z" fill="#d92b45"/><path d="M66 112 h11" stroke="#fff7e8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="60" cy="54" r="30" fill="#ffd9b3"/>
+              <circle cx="36" cy="42" r="10" fill="#f2c94c"/><circle cx="48" cy="33" r="11" fill="#f7d774"/>
+              <circle cx="63" cy="31" r="11" fill="#f2c94c"/><circle cx="78" cy="36" r="10" fill="#f7d774"/><circle cx="86" cy="48" r="8" fill="#f2c94c"/>
+              <path d="M30 38 q4 -26 34 -28 q26 -1 30 16 q10 -8 15 2 q4 9 -5 13 q-8 3 -13 -4 q-28 -9 -61 1z" fill="#d92b45"/>
+              <rect x="28" y="34" width="66" height="13" rx="6.5" fill="#fff7e8" transform="rotate(-3 60 40)"/>
+              <circle class="hat-pom" cx="102" cy="38" r="9" fill="#fff7e8"/>
+              <ellipse class="eye" cx="49" cy="56" rx="3.6" ry="5" fill="#33241c"/>
+              <ellipse class="eye" cx="71" cy="56" rx="3.6" ry="5" fill="#33241c"/>
+              <circle cx="50.4" cy="54" r="1.3" fill="#fff"/><circle cx="72.4" cy="54" r="1.3" fill="#fff"/>
+              <path d="M43 47 q6 -3 11 0 M66 47 q6 -3 11 0" fill="none" stroke="#b9822e" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M51 68 q9 8 18 0" fill="none" stroke="#a85b3f" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="41" cy="65" r="5.5" fill="#ffb3a0" opacity=".75"/><circle cx="79" cy="65" r="5.5" fill="#ffb3a0" opacity=".75"/>
+            </g>
+          </svg>
+          <span class="char-name">Flo</span>
+      </button>
+      <div class="xmas-tree" aria-hidden="true"><svg viewBox="0 0 110 150" aria-hidden="true">
+          <path class="tree-star" d="M55 4 l4.4 9.4 10.3 1.3 -7.6 7.1 2 10.2 -9.1 -5 -9.1 5 2 -10.2 -7.6 -7.1 10.3 -1.3z" fill="#f5c04e"/>
+          <path d="M55 26 L82 66 H28 Z" fill="#1d7a52"/>
+          <path d="M55 50 L90 98 H20 Z" fill="#176b47"/>
+          <path d="M55 76 L97 128 H13 Z" fill="#125c3c"/>
+          <path d="M40 58 q15 9 30 0 M32 88 q23 11 46 0 M24 116 q31 12 62 0" fill="none" stroke="#f5c04e" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <circle class="bauble" cx="46" cy="52" r="4.6" fill="#ff5c7a"/><circle class="bauble b2" cx="66" cy="60" r="4.6" fill="#7cc7ff"/>
+          <circle class="bauble b3" cx="40" cy="84" r="5" fill="#f5c04e"/><circle class="bauble" cx="72" cy="90" r="5" fill="#ff5c7a"/>
+          <circle class="bauble b2" cx="55" cy="106" r="5.2" fill="#ff9db0"/><circle class="bauble b3" cx="34" cy="114" r="4.6" fill="#7cc7ff"/>
+          <circle class="bauble" cx="78" cy="116" r="4.6" fill="#f5c04e"/>
+          <rect x="48" y="126" width="14" height="14" rx="2" fill="#7a4a2b"/>
+          <rect x="16" y="132" width="20" height="15" rx="2.5" fill="#d92b45"/><path d="M26 132 v15 M16 139 h20" stroke="#f5c04e" stroke-width="3"/>
+          <rect x="74" y="132" width="20" height="15" rx="2.5" fill="#12805c"/><path d="M84 132 v15 M74 139 h20" stroke="#fff7e8" stroke-width="3"/>
+        </svg></div>
+      <button type="button" class="char-btn char-sara" id="char-sara" aria-label="Sara en bonnet de Noël — touche-la pour la faire réagir">
+          <svg viewBox="0 0 120 150" aria-hidden="true">
+            <g class="char-bob">
+              <path d="M30 44 q-6 58 6 92 l14 0 q-6 -50 -2 -92z" fill="#2b1d24"/>
+              <path d="M90 44 q6 58 -6 92 l-14 0 q6 -50 2 -92z" fill="#2b1d24"/>
+              <path d="M82 104 q14 10 12 26" fill="none" stroke="#c22e45" stroke-width="13" stroke-linecap="round"/>
+              <circle cx="94" cy="132" r="7" fill="#e8b08a"/>
+              <g class="arm-wave">
+                <path d="M38 100 q-16 -6 -20 -24" fill="none" stroke="#c22e45" stroke-width="13" stroke-linecap="round"/>
+                <circle cx="17" cy="73" r="7.5" fill="#e8b08a"/>
+              </g>
+              <path d="M42 132 h15 v10 h-17 z" fill="#5b3a29"/><path d="M63 132 h15 l3 10 h-18 z" fill="#5b3a29"/>
+              <path d="M34 92 q26 -12 52 0 l4 44 q-30 8 -60 0 z" fill="#e8485f"/>
+              <path d="M60 104 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.3 -5.1 7.3 -1z" fill="#f5c04e"/>
+              <circle cx="44" cy="122" r="3.4" fill="#fff7e8"/><circle cx="76" cy="122" r="3.4" fill="#35d99a"/>
+              <path d="M40 84 q20 10 40 0 l-3 13 q-17 7 -34 0 z" fill="#fff3d6"/>
+              <path d="M43 92 l-4 19 h11 l2 -17z" fill="#fff3d6"/><path d="M39 111 h11" stroke="#e8485f" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="60" cy="54" r="30" fill="#e8b08a"/>
+              <path d="M30 52 q-2 -30 30 -32 q32 2 30 32 q-4 -16 -14 -20 q-16 8 -32 2 q-10 4 -14 18z" fill="#2b1d24"/>
+              <path d="M90 38 q-4 -26 -34 -28 q-26 -1 -30 16 q-10 -8 -15 2 q-4 9 5 13 q8 3 13 -4 q28 -9 61 1z" fill="#159a6c"/>
+              <rect x="26" y="34" width="66" height="13" rx="6.5" fill="#fff7e8" transform="rotate(3 60 40)"/>
+              <circle class="hat-pom" cx="18" cy="38" r="9" fill="#fff7e8"/>
+              <ellipse class="eye" cx="49" cy="56" rx="3.6" ry="5.2" fill="#2b1a12"/>
+              <ellipse class="eye" cx="71" cy="56" rx="3.6" ry="5.2" fill="#2b1a12"/>
+              <circle cx="50.4" cy="54" r="1.3" fill="#fff"/><circle cx="72.4" cy="54" r="1.3" fill="#fff"/>
+              <path d="M42 50 l-4 -3 M78 50 l4 -3" stroke="#2b1a12" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="49" cy="56" r="11" fill="none" stroke="#7a4a2b" stroke-width="2.8"/>
+              <circle cx="71" cy="56" r="11" fill="none" stroke="#7a4a2b" stroke-width="2.8"/>
+              <path d="M60 54 h0 M38 53 l-7 -3 M82 53 l7 -3" stroke="#7a4a2b" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M51 69 q9 8 18 0" fill="none" stroke="#9c4a34" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="40" cy="66" r="5.5" fill="#f49b84" opacity=".8"/><circle cx="80" cy="66" r="5.5" fill="#f49b84" opacity=".8"/>
+            </g>
+          </svg>
+          <span class="char-name">Sara</span>
+      </button>
+      <div class="scene-hearts" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span></div>
+    </div>
+    <p class="xmas-caption">🎄 Joyeux Noël, Flo et Sara&nbsp;! Touchez vos personnages, ils réagissent. <span lang="es">¡Feliz Navidad! Tocad a vuestros personajes.</span></p>
     <div class="home-actions">
       <button type="button" class="together-btn" id="hero-together">💞 Jouer ensemble<small>Créer ou rejoindre le salon · <span lang="es">Crear o entrar en la sala</span></small></button>
       <div class="game-grid" role="group" aria-label="Choisir un jeu">
@@ -1585,6 +1885,17 @@
         <button type="button" class="btn ghost" id="hero-photo">📷 Puzzle avec ma photo</button>
         <button type="button" class="btn ghost" id="hero-daily">⭐ Puzzle du jour</button>
       </div>
+
+      <section class="progress-box" id="progress-box" aria-label="Votre progression et vos badges">
+        <div class="progress-head">
+          <h2>🎄 Votre progression <span lang="es" style="color:var(--muted);font-size:.95rem">· Vuestro progreso</span></h2>
+          <div class="progress-level"><span id="prog-level">Petit lutin</span><small id="prog-xp">0 étoiles</small></div>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="Progression vers le niveau suivant" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar-wrap"><i id="prog-bar"></i></div>
+        <p class="progress-next" id="prog-next">Jouez une première partie pour gagner vos premières étoiles ⭐</p>
+        <div class="progress-stats" id="prog-stats"></div>
+        <div class="badges" id="prog-badges" aria-label="Badges à débloquer en jouant souvent"></div>
+      </section>
     </div>
   </header>
 
@@ -2003,9 +2314,10 @@
     </div>
   </section>
 
-  <footer>Fait avec <span class="heart">♥</span> pour Flo et Sara</footer>
+  <footer>🎄 Fait avec <span class="heart">♥</span> pour Flo et Sara · Joyeux Noël&nbsp;! <span lang="es">¡Feliz Navidad!</span></footer>
 </div>
 
+<div class="badge-toast" id="badge-toast" role="status" aria-live="polite"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
 <script>
 (function(){
@@ -2143,7 +2455,7 @@ function pzCelebrate(withEffects){
   $("pz-celebrate-sara-box").hidden=!liveConnected&&liveMyName!=="Sara";
   $("pz-celebrate-stats").classList.toggle("solo",!liveConnected);
   $("pz-celebrate").classList.add("show");
-  if(withEffects){ jingle(); hearts(); }
+  if(withEffects){ jingle(); hearts(); if(typeof progWin==="function") progWin("puzzle"); }
   try{ $("pz-celebrate-title").focus({preventScroll:true}); }catch(err){}
 }
 $("pz-celebrate-replay").addEventListener("click",function(){
@@ -2717,6 +3029,7 @@ function liveSetupConnection(conn){
     if(conn!==liveConn) return;
     clearTimeout(liveJoinTimer); liveJoinTimer=null;
     liveConnected=true;
+    if(typeof progDuo==="function") progDuo();
     pzStats();
     if(typeof drawRender==="function") drawRender();
     if(typeof quizRender==="function") quizRender();
@@ -5747,6 +6060,7 @@ function drawNext(){
     if(drawCelebratedId!==draw.id){
       drawCelebratedId=draw.id;
       jingle(); hearts("draw-stage");
+      if(typeof progWin==="function") progWin("dessin");
     }
     return;
   }
@@ -6248,6 +6562,7 @@ function showGame(game,broadcast){
   if(game!=="puzzle"&&game!=="dessin"&&game!=="quiz"&&game!=="murdoku"&&game!=="morpion"&&game!=="puissance") return;
   var changed=game!==currentGame;
   currentGame=game;
+  if(typeof progPlay==="function") progPlay(game);
   $("panel-puzzle").hidden=game!=="puzzle";
   $("panel-dessin").hidden=game!=="dessin";
   $("panel-quiz").hidden=game!=="quiz";
@@ -6746,6 +7061,7 @@ function quizAdvance(broadcast){
     if(quizCelebratedId!==quiz.id){
       quizCelebratedId=quiz.id;
       jingle(); hearts("quiz-stage");
+      if(typeof progWin==="function") progWin("quiz");
     }
   }else{
     quiz.round++;
@@ -7307,6 +7623,7 @@ function murdokuApplyState(data,explicit){
     if(!wasSolved&&murdokuCelebratedKey!==murdoku.id){
       murdokuCelebratedKey=murdoku.id;
       jingle(); hearts("murdoku-stage");
+      if(typeof progWin==="function") progWin("murdoku");
     }
   }
   murdokuRender();
@@ -7568,6 +7885,7 @@ function murdokuAccuse(person){
     murdokuCelebratedKey=murdoku.id;
     murdokuTouch(liveMyName+" a démasqué le coupable : "+pz.people[person]+" !");
     jingle(); hearts("murdoku-stage");
+    if(typeof progWin==="function") progWin("murdoku");
     var solvedCard=document.querySelector(".mk-solved");
     if(solvedCard) solvedCard.scrollIntoView({behavior:"smooth",block:"center"});
   }else{
@@ -8026,6 +8344,7 @@ function duelCelebrate(game,st){
   duelCelebrated[game]=st.id;
   jingle();
   hearts(game+"-stage");
+  if(typeof progWin==="function") progWin(game);
 }
 function duelMove(game,index){
   var cfg=DUEL_GAMES[game], st=duelStates[game];
@@ -8370,6 +8689,335 @@ $("menu-who").addEventListener("click",function(){
    ouverture sur cet appareil. */
 syncNameUI();
 if(!liveNameChosen) openWho();
+
+
+/* ================= NOËL : personnages, progression, badges =================
+   Flo et Sara animés dans l'accueil (ils clignent des yeux, font
+   coucou, se font des cœurs, parlent et sautent quand on les touche
+   ou quand vous gagnez), neige douce en fond, et progression avec
+   badges sauvegardée sur l'appareil (parties, victoires, jours de
+   suite). Tout est léger : la neige se met en pause pendant le
+   puzzle et quand l'onglet est caché, pour ne pas ralentir le
+   téléphone. */
+var PROG_KEY="jeux-flo-et-sara:progression:v1";
+var prog=null;
+function progDefault(){
+  return {plays:{},lastPlay:{},totalPlays:0,wins:0,winGames:{},days:[],duo:0,badges:{}};
+}
+function progLoad(){
+  if(prog) return prog;
+  var saved=storageGet(PROG_KEY);
+  prog=progDefault();
+  if(saved&&typeof saved==="object"){
+    ["plays","lastPlay","winGames","badges"].forEach(function(k){
+      if(saved[k]&&typeof saved[k]==="object") prog[k]=saved[k];
+    });
+    ["totalPlays","wins","duo"].forEach(function(k){
+      if(typeof saved[k]==="number"&&saved[k]>=0) prog[k]=saved[k];
+    });
+    if(Array.isArray(saved.days)) prog.days=saved.days.filter(function(d){ return typeof d==="string"; }).slice(-90);
+  }
+  return prog;
+}
+function progSave(){ storageSet(PROG_KEY,progLoad()); }
+function progDayKey(offset){
+  var d=new Date(); d.setDate(d.getDate()+(offset||0));
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+function progMarkDay(){
+  var p=progLoad(), today=progDayKey(0);
+  if(p.days.indexOf(today)<0){ p.days.push(today); p.days=p.days.slice(-90); }
+}
+function progStreak(){
+  var p=progLoad(), set={}, streak=0;
+  p.days.forEach(function(d){ set[d]=true; });
+  var start=set[progDayKey(0)]?0:-1;
+  for(var i=start;;i--){ if(set[progDayKey(i)]) streak++; else break; }
+  return streak;
+}
+function progGamesTried(){
+  var p=progLoad(), n=0;
+  ["puzzle","dessin","quiz","murdoku","morpion","puissance"].forEach(function(g){
+    if(p.plays[g]>0) n++;
+  });
+  return n;
+}
+function progXp(){
+  var p=progLoad();
+  return p.totalPlays*10+p.wins*30+p.days.length*15+Object.keys(p.badges).length*20;
+}
+var PROG_LEVELS=[
+  {xp:0,name:"Petit lutin 🎁"},{xp:60,name:"Lutin joyeux 🎄"},
+  {xp:150,name:"Aide du Père Noël 🎅"},{xp:280,name:"Étoile de Noël ⭐"},
+  {xp:450,name:"Renne du traîneau 🦌"},{xp:700,name:"Magicien de Noël ✨"},
+  {xp:1000,name:"Légende de Noël 👑"}
+];
+var PROG_BADGES=[
+  {id:"first",ico:"🎁",name:"Première partie",hint:"1 partie",value:function(p){return p.totalPlays;},target:1},
+  {id:"plays5",ico:"🎄",name:"Bien lancés",hint:"5 parties",value:function(p){return p.totalPlays;},target:5},
+  {id:"plays15",ico:"⭐",name:"Habitués",hint:"15 parties",value:function(p){return p.totalPlays;},target:15},
+  {id:"plays40",ico:"🏆",name:"Champions",hint:"40 parties",value:function(p){return p.totalPlays;},target:40},
+  {id:"win1",ico:"🥇",name:"Première victoire",hint:"1 victoire",value:function(p){return p.wins;},target:1},
+  {id:"win5",ico:"👑",name:"5 victoires",hint:"5 victoires",value:function(p){return p.wins;},target:5},
+  {id:"win15",ico:"💎",name:"15 victoires",hint:"15 victoires",value:function(p){return p.wins;},target:15},
+  {id:"streak3",ico:"🔥",name:"3 jours de suite",hint:"3 jours d'affilée",value:function(){return progStreak();},target:3},
+  {id:"streak7",ico:"🌟",name:"7 jours de suite",hint:"7 jours d'affilée",value:function(){return progStreak();},target:7},
+  {id:"explorer",ico:"🧭",name:"Explorateurs",hint:"Les 6 jeux essayés",value:function(){return progGamesTried();},target:6},
+  {id:"duo",ico:"💞",name:"Duo connecté",hint:"Jouer ensemble en direct",value:function(p){return p.duo;},target:1},
+  {id:"puzzle",ico:"🧩",name:"Puzzle terminé",hint:"Finir un puzzle",value:function(p){return p.winGames.puzzle||0;},target:1},
+  {id:"murdoku",ico:"🔎",name:"Enquête résolue",hint:"Démasquer un coupable",value:function(p){return p.winGames.murdoku||0;},target:1},
+  {id:"allwin",ico:"🎅",name:"Père Noël fier",hint:"Gagner dans 4 jeux différents",value:function(p){return Object.keys(p.winGames).length;},target:4},
+  {id:"days10",ico:"❄️",name:"10 jours de jeu",hint:"Jouer 10 jours différents",value:function(p){return p.days.length;},target:10}
+];
+var progToastQueue=[], progToastBusy=false;
+function progShowToast(html){
+  progToastQueue.push(html);
+  if(progToastBusy) return;
+  progToastBusy=true;
+  (function next(){
+    var item=progToastQueue.shift();
+    if(!item){ progToastBusy=false; return; }
+    var toast=$("badge-toast");
+    toast.innerHTML=item;
+    toast.classList.add("show");
+    setTimeout(function(){
+      toast.classList.remove("show");
+      setTimeout(next,350);
+    },3400);
+  })();
+}
+function progCheckBadges(announce){
+  var p=progLoad(), fresh=[];
+  PROG_BADGES.forEach(function(b){
+    if(!p.badges[b.id]&&b.value(p)>=b.target){
+      p.badges[b.id]=progDayKey(0);
+      fresh.push(b);
+    }
+  });
+  if(fresh.length){
+    progSave();
+    if(announce){
+      fresh.forEach(function(b){
+        progShowToast('<span class="badge-toast-ico">'+b.ico+'</span>Badge débloqué : '+b.name+' !'
+          +'<small>'+b.hint+' · +20 étoiles ⭐</small>');
+      });
+      charCelebrate();
+      beep(880,0.16); beep(1175,0.2,0.12); beep(1568,0.28,0.24);
+    }
+  }
+  return fresh;
+}
+function progRender(){
+  var p=progLoad(), xp=progXp(), level=PROG_LEVELS[0], next=null;
+  PROG_LEVELS.forEach(function(l,i){
+    if(xp>=l.xp){ level=l; next=PROG_LEVELS[i+1]||null; }
+  });
+  $("prog-level").textContent=level.name;
+  $("prog-xp").textContent=xp+" étoiles ⭐";
+  var pct=next?Math.round((xp-level.xp)/(next.xp-level.xp)*100):100;
+  $("prog-bar").style.width=pct+"%";
+  $("prog-bar-wrap").setAttribute("aria-valuenow",String(pct));
+  $("prog-next").textContent=next
+    ? "Plus que "+(next.xp-xp)+" étoiles pour devenir « "+next.name+" » — jouez souvent, à deux c'est encore mieux 💞"
+    : "Niveau maximum atteint, le Père Noël est fier de vous 🎅👑";
+  var streak=progStreak();
+  $("prog-stats").innerHTML=
+    "<span>🎮 Parties <b>"+p.totalPlays+"</b></span>"
+    +"<span>🏆 Victoires <b>"+p.wins+"</b></span>"
+    +"<span>🔥 Jours de suite <b>"+streak+"</b></span>"
+    +"<span>🧭 Jeux essayés <b>"+progGamesTried()+"/6</b></span>"
+    +"<span>🎖️ Badges <b>"+Object.keys(p.badges).length+"/"+PROG_BADGES.length+"</b></span>";
+  $("prog-badges").innerHTML=PROG_BADGES.map(function(b){
+    var on=!!p.badges[b.id];
+    var val=Math.min(b.value(p),b.target);
+    return '<div class="badge'+(on?" on":"")+'" title="'+b.name+" — "+b.hint+'">'
+      +'<span class="badge-ico" aria-hidden="true">'+b.ico+"</span>"
+      +"<strong>"+b.name+"</strong>"
+      +"<small>"+(on?"✓ Débloqué":val+"/"+b.target+" · "+b.hint)+"</small></div>";
+  }).join("");
+}
+function progPlay(game){
+  var p=progLoad(), now=Date.now();
+  /* Une partie compte au plus toutes les 10 minutes par jeu :
+     rouvrir le même jeu en boucle ne gonfle pas les chiffres. */
+  if(p.lastPlay[game]&&now-p.lastPlay[game]<10*60*1000) return;
+  p.lastPlay[game]=now;
+  p.plays[game]=(p.plays[game]||0)+1;
+  p.totalPlays++;
+  progMarkDay();
+  progSave();
+  progCheckBadges(true);
+  progRender();
+}
+function progWin(game){
+  var p=progLoad();
+  p.wins++;
+  p.winGames[game]=(p.winGames[game]||0)+1;
+  progMarkDay();
+  progSave();
+  progCheckBadges(true);
+  progRender();
+  charCelebrate();
+}
+function progDuo(){
+  var p=progLoad();
+  p.duo++;
+  progMarkDay();
+  progSave();
+  progCheckBadges(true);
+  progRender();
+  charSay(Math.random()<0.5?"flo":"sara","On est ensemble ! 💞 ¡Estamos juntos!");
+  charCelebrate();
+}
+
+/* ---------- Flo et Sara réagissent ---------- */
+var charBubbleTimers={};
+function charSay(who,text){
+  var bubble=$("bubble-"+who);
+  if(!bubble) return;
+  var other=$("bubble-"+(who==="flo"?"sara":"flo"));
+  if(other) other.classList.remove("show");
+  bubble.textContent=text;
+  bubble.classList.add("show");
+  clearTimeout(charBubbleTimers[who]);
+  charBubbleTimers[who]=setTimeout(function(){ bubble.classList.remove("show"); },3600);
+}
+function charBurst(who){
+  var scene=$("xmas-scene"), btn=$("char-"+who);
+  if(!scene||!btn) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sr=scene.getBoundingClientRect(), br=btn.getBoundingClientRect();
+  var chars=["♥","⭐","❄️","♥","✨"];
+  for(var i=0;i<7;i++){
+    var s=document.createElement("span");
+    s.className="burst-heart";
+    s.textContent=chars[i%chars.length];
+    s.style.left=(br.left-sr.left+br.width/2-10)+"px";
+    s.style.top=(br.top-sr.top+18)+"px";
+    s.style.color=["#ff8fab","#f5c04e","#bfe9ff","#ff5c7a"][i%4];
+    s.style.setProperty("--bx",((Math.random()*2-1)*74)+"px");
+    s.style.setProperty("--br",((Math.random()*2-1)*36)+"deg");
+    s.style.animationDelay=(i*0.07)+"s";
+    scene.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); },1600); })(s);
+  }
+}
+function charReact(who){
+  var btn=$("char-"+who);
+  if(!btn) return;
+  btn.classList.remove("react");
+  void btn.offsetWidth;
+  btn.classList.add("react");
+  setTimeout(function(){ btn.classList.remove("react"); },700);
+  charBurst(who);
+}
+function charCelebrate(){
+  var scene=$("xmas-scene");
+  if(!scene) return;
+  scene.classList.remove("celebrate");
+  void scene.offsetWidth;
+  scene.classList.add("celebrate");
+  charBurst("flo"); charBurst("sara");
+  setTimeout(function(){ scene.classList.remove("celebrate"); },2300);
+}
+var CHAR_LINES={
+  flo:["Joyeux Noël Sara ! 🎄","On joue ensemble ? 💞","Je t'aime Sara ♥","Arras ⇄ Salou, bientôt ! ✈️","À toi de jouer ! 🎮"],
+  sara:["¡Feliz Navidad Flo! 🎄","¿Jugamos juntos? 💞","Te quiero Flo ♥","¡Pronto nos vemos! ✈️","¡Te toca a ti! 🎮"]
+};
+var charLineIdx={flo:0,sara:0};
+function charTap(who){
+  var other=who==="flo"?"sara":"flo";
+  charReact(who);
+  charSay(who,CHAR_LINES[who][charLineIdx[who]%CHAR_LINES[who].length]);
+  charLineIdx[who]++;
+  beep(who==="flo"?740:920,0.13);
+  setTimeout(function(){ charReact(other); },420);
+}
+$("char-flo").addEventListener("click",function(){ charTap("flo"); });
+$("char-sara").addEventListener("click",function(){ charTap("sara"); });
+/* Petites phrases toutes seules, seulement quand on voit la scène */
+var charSceneVisible=true, charIdleTurn=0;
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    charSceneVisible=entries[0].isIntersecting;
+  },{threshold:0.25}).observe($("xmas-scene"));
+}
+setInterval(function(){
+  if(!charSceneVisible||document.hidden) return;
+  var who=charIdleTurn%2===0?"flo":"sara";
+  charIdleTurn++;
+  charSay(who,CHAR_LINES[who][charLineIdx[who]%CHAR_LINES[who].length]);
+  charLineIdx[who]++;
+},9000);
+setTimeout(function(){ charSay("flo","Joyeux Noël Sara ! 🎄"); },900);
+setTimeout(function(){ charSay("sara","¡Feliz Navidad Flo! 🎄"); },2400);
+
+/* ---------- Neige douce, très légère ----------
+   Peu de flocons, pause quand l'onglet est caché ou quand le
+   plateau du puzzle est à l'écran (le puzzle doit rester fluide),
+   et rien du tout si l'appareil demande moins d'animations. */
+(function snow(){
+  var canvas=$("snow");
+  if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    if(canvas) canvas.remove();
+    return;
+  }
+  var ctx=canvas.getContext("2d");
+  var W=0,H=0,flakes=[],running=false,puzzleVisible=false;
+  function resize(){
+    var dpr=Math.min(window.devicePixelRatio||1,1.5);
+    W=window.innerWidth; H=window.innerHeight;
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    canvas.style.width=W+"px"; canvas.style.height=H+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=W<640?26:44;
+    flakes=[];
+    for(var i=0;i<count;i++){
+      flakes.push({x:Math.random()*W,y:Math.random()*H,r:1.1+Math.random()*2.3,
+        s:0.35+Math.random()*0.75,ph:Math.random()*6.28,sw:0.4+Math.random()*0.8});
+    }
+  }
+  function frame(t){
+    if(!running) return;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    ctx.beginPath();
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.s;
+      f.x+=Math.sin(t/1400+f.ph)*0.35*f.sw;
+      if(f.y>H+6){ f.y=-6; f.x=Math.random()*W; }
+      if(f.x>W+6) f.x=-6; else if(f.x<-6) f.x=W+6;
+      ctx.moveTo(f.x+f.r,f.y);
+      ctx.arc(f.x,f.y,f.r,0,6.283);
+    }
+    ctx.fill();
+    requestAnimationFrame(frame);
+  }
+  function update(){
+    var should=!document.hidden&&!puzzleVisible;
+    if(should&&!running){ running=true; requestAnimationFrame(frame); }
+    else if(!should&&running){ running=false; ctx.clearRect(0,0,W,H); }
+  }
+  resize();
+  var resizeTimer=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(resize,180);
+  });
+  document.addEventListener("visibilitychange",update);
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(entries){
+      puzzleVisible=entries[0].isIntersecting&&entries[0].intersectionRatio>0.35;
+      update();
+    },{threshold:[0,0.35,0.6]}).observe($("panel-puzzle"));
+  }
+  update();
+})();
+
+progLoad();
+progCheckBadges(false);
+progRender();
 
 })();
 </script>
