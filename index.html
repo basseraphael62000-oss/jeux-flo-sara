@@ -1361,6 +1361,93 @@
     .pz-toolbar{right:12px}
     .live-grid{grid-template-columns:minmax(0,1fr)}
   }
+  /* ---------- Puzzle façon Tanggle : grande table sombre ----------
+     Cadre net au centre, pièces éparpillées tout autour sur la même
+     surface, outils discrets en haut, galerie photo en grandes
+     vignettes. Le salon synchronisé et le curseur de l'autre restent
+     notre avantage : ils ne changent pas. */
+  .pz-viewport{background:#1a1222; border-top:1px solid #3a2a4d; border-bottom:1px solid #3a2a4d}
+  .pz-stage{background:radial-gradient(ellipse at 50% 46%, #2b1e3a 0%, #20162e 55%, #1a1222 100%)}
+  .pz-board-bg{
+    background:#21172e; border:2px solid #8a6aa8; border-radius:6px;
+    box-shadow:0 28px 70px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06), inset 0 18px 44px rgba(0,0,0,.35);
+  }
+  .pz-pill{background:rgba(24,16,34,.92); border-color:rgba(255,255,255,.15); border-radius:18px}
+  .pz-progress-pill{border-radius:18px}
+  .pz-toolbar{border-radius:18px}
+  .pz-zoom-pill{border-radius:18px}
+  .pz-banner{
+    max-width:min(370px,calc(100% - 260px)); border-radius:14px;
+    padding:8px 13px; font-size:.88rem; background:rgba(24,16,34,.88);
+  }
+  .pz-preview{
+    top:76px; width:min(260px,46vw); border-radius:12px;
+    border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 20px 48px rgba(0,0,0,.55);
+  }
+  /* Menu « Trier » : bords, couleurs, ranger, mélanger */
+  .pz-toolbar .pz-sort-menu{
+    position:absolute; top:calc(100% + 9px); right:0; z-index:60;
+    width:min(308px,calc(100vw - 20px)); padding:7px;
+    background:rgba(30,20,42,.98); border:1px solid rgba(255,255,255,.16);
+    border-radius:18px; box-shadow:0 22px 52px rgba(0,0,0,.55);
+  }
+  .pz-toolbar .pz-sort-menu[hidden]{display:none}
+  .pz-toolbar .pz-sort-menu button{
+    display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+    border-radius:13px; padding:10px 12px; min-height:52px; font-size:1rem;
+    white-space:normal;
+  }
+  .pz-toolbar .pz-sort-menu button small{display:block; color:var(--muted); font-weight:800; font-size:.83rem; margin-top:1px}
+  .pz-toolbar .pz-sort-menu button.on{background:var(--coral); color:#fff}
+  .pz-toolbar .pz-sort-menu button.on small{color:#ffe3ea}
+  .pz-toolbar .pz-sort-menu svg{width:21px; height:21px; display:block}
+  .pz-toolbar .pz-sort-menu button>span{min-width:0}
+  /* Curseur de l'autre en cœur, avec son prénom */
+  .remote-cursor svg{width:28px; height:28px}
+  .remote-cursor span{margin:-7px 0 0 19px}
+  /* Galerie photo : grandes vignettes, nom sur l'image */
+  .pz-chooser{gap:11px}
+  .pz-chooser button{
+    padding:0; overflow:hidden; border-radius:16px; background:#241631;
+    border:3px solid rgba(255,255,255,.08); text-align:left;
+  }
+  .pz-chooser img{aspect-ratio:1.18; border-radius:0}
+  .pz-tile-name{
+    position:absolute; left:0; right:0; bottom:0; z-index:1;
+    padding:26px 11px 9px; font-size:.94rem; line-height:1.15;
+    background:linear-gradient(180deg,transparent,rgba(10,5,18,.88) 62%);
+    text-shadow:0 1px 5px rgba(0,0,0,.7);
+  }
+  .pz-chooser button.on{border-color:var(--coral); box-shadow:0 10px 28px rgba(255,92,122,.28)}
+  .pz-chooser button.on::after{
+    content:"✓"; position:absolute; top:9px; right:9px; z-index:2;
+    width:27px; height:27px; border-radius:50%; background:var(--coral); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:900;
+    box-shadow:0 4px 12px rgba(0,0,0,.45);
+  }
+  .pz-chooser button.pz-add-tile{aspect-ratio:1.18; border:3px dashed var(--teal); background:rgba(23,63,60,.35)}
+  @media (hover:hover){
+    .pz-chooser button img{transition:transform .25s ease}
+    .pz-chooser button:hover img{transform:scale(1.045)}
+    .pz-chooser button:hover{border-color:rgba(255,255,255,.35)}
+    .pz-chooser button.on:hover{border-color:var(--coral)}
+  }
+  @media (min-width:760px){.pz-chooser{grid-template-columns:repeat(4,minmax(0,1fr))} .pz-chooser button{font-size:.95rem}}
+  @media (min-width:1100px){.pz-chooser{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  @media (max-width:759px){
+    .pz-chooser{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pz-preview{top:148px}
+    .pz-banner{max-width:calc(100% - 24px)}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    .pz-preview{top:66px; width:150px}
+    .pz-banner{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pz-chooser button img{transition:none}
+    .pz-chooser button:hover img{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -1644,7 +1731,7 @@
       <canvas class="pz-canvas" id="pz-canvas" tabindex="0" role="application" aria-label="Puzzle : glisse les pièces éparpillées autour du cadre vers leur place. Glisse le fond pour te déplacer sur le plateau, pince ou utilise la molette pour zoomer. Au clavier, les flèches déplacent une pièce et Entrée la pose."></canvas>
       <div class="pz-slot-marker" id="pz-slot-marker"></div>
       <div class="remote-cursor" id="live-remote-cursor" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 2l16 10-9 2-4 8L4 2Z" fill="currentColor" stroke="#fff" stroke-width="1.6"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 21C7 16.5 3 13.2 3 9.3 3 6.4 5.2 4.5 7.7 4.5c1.7 0 3.3.9 4.3 2.3 1-1.4 2.6-2.3 4.3-2.3 2.5 0 4.7 1.9 4.7 4.8 0 3.9-4 7.2-9 11.7Z" fill="currentColor" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
         <span id="live-remote-cursor-name">Sara</span>
       </div>
       <div class="pz-progressline" aria-hidden="true"><i id="pz-bar"></i></div>
@@ -1657,22 +1744,28 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg>
           <span id="pz-model-label">Aperçu : non</span>
         </button>
-        <button type="button" id="pz-edges" aria-label="Mettre en avant les pièces de bord">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>
-          <span id="pz-edges-label">Bords d’abord</span>
+        <button type="button" id="pz-sort" aria-haspopup="menu" aria-expanded="false" aria-controls="pz-sort-menu" aria-label="Trier les pièces libres">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h13M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg>
+          <span>Trier</span>
         </button>
-        <button type="button" id="pz-tidy" aria-label="Ranger les pièces libres autour du cadre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>Ranger</span>
-        </button>
-        <button type="button" id="pz-shuffle" aria-label="Mélanger les pièces libres autour du cadre">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l10 12h4"/><path d="m19 15 3 3-3 3"/><path d="M4 18h4l2.5-3"/><path d="M13.5 9 18 6h4"/><path d="m19 3 3 3-3 3"/></svg>
-          <span>Mélanger</span>
-        </button>
-        <button type="button" id="pz-dessin" aria-label="Aller au jeu de dessin à deviner">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-          <span>Dessin</span>
-        </button>
+        <div class="pz-sort-menu" id="pz-sort-menu" role="menu" aria-label="Trier les pièces" hidden>
+          <button type="button" role="menuitem" id="pz-sort-edges" data-sort="edges" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg>
+            <span><span id="pz-edges-label">Bords d’abord</span><small>Les bords près du cadre, le reste en retrait</small></span>
+          </button>
+          <button type="button" role="menuitem" data-sort="colors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="3.2"/><circle cx="16.5" cy="7" r="3.2"/><circle cx="12" cy="16.5" r="3.2"/></svg>
+            <span>Par couleur<small>Regroupe les pièces par teinte, autour du cadre</small></span>
+          </button>
+          <button type="button" role="menuitem" data-sort="tidy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span>Ranger<small>Toutes les pièces libres en ordre autour du cadre</small></span>
+          </button>
+          <button type="button" role="menuitem" data-sort="shuffle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l10 12h4"/><path d="m19 15 3 3-3 3"/><path d="M4 18h4l2.5-3"/><path d="M13.5 9 18 6h4"/><path d="m19 3 3 3-3 3"/></svg>
+            <span>Mélanger<small>Redistribue les pièces libres tout autour</small></span>
+          </button>
+        </div>
         <button type="button" id="pz-fullscreen" aria-label="Puzzle en plein écran">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"/></svg>
           <span class="pz-fs-label">Plein écran</span>
@@ -1697,7 +1790,7 @@
           <button type="button" class="btn ghost pz-celebrate-admire" id="pz-celebrate-admire">Admirer le puzzle fini</button>
         </div>
       </div>
-      <p class="pz-banner" id="pz-banner">Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.</p>
+      <p class="pz-banner" id="pz-banner">Glisse les pièces dans le cadre : près de leur place, elles s’accrochent toutes seules. Pince pour zoomer, glisse le fond pour te déplacer.</p>
       <div class="pz-pill pz-zoom-pill" role="group" aria-label="Zoom du plateau">
         <button type="button" id="pz-zoom-out" aria-label="Dézoomer">−</button>
         <span id="pz-zoom-text">100%</span>
@@ -1717,7 +1810,7 @@
       <button type="button" class="btn ghost" id="pz-erase-save">Effacer la sauvegarde et recommencer</button>
     </div>
 
-    <h3 class="pz-sub" id="pz-choose-title">Changer d'image ou de difficulté</h3>
+    <h3 class="pz-sub" id="pz-choose-title">Galerie de puzzles</h3>
 
     <div class="pz-quick">
       <div class="pz-quick-card">
@@ -1771,30 +1864,30 @@
 
     <p class="pz-new-info" id="pz-new-info" aria-live="polite">✨ Les puzzles avec un badge «&nbsp;Nouveau&nbsp;» sont les nouveautés de la semaine.</p>
     <div class="pz-chooser" id="pz-chooser" role="group" aria-label="Choisir l'image du puzzle">
-      <button type="button" data-pz="0"><img alt="" />Flo &amp; Sara</button>
-      <button type="button" data-pz="1" class="on"><img alt="" />Palais doré</button>
-      <button type="button" data-pz="2"><img alt="" />Chat tigré</button>
-      <button type="button" data-pz="3"><img alt="" />Ville au crépuscule</button>
-      <button type="button" data-pz="4"><img alt="" />Désert et chameaux</button>
-      <button type="button" data-pz="5"><img alt="" />Cathédrale</button>
-      <button type="button" data-pz="6"><img alt="" />Vache au pré</button>
-      <button type="button" data-pz="7"><img alt="" />Manège</button>
-      <button type="button" data-pz="8"><img alt="" />Place et calèches</button>
-      <button type="button" data-pz="9"><img alt="" />Marché de Noël</button>
-      <button type="button" data-pz="10"><img alt="" />Épices colorées</button>
-      <button type="button" data-pz="11"><img alt="" />Montgolfières</button>
-      <button type="button" data-pz="12"><img alt="" />Maisons colorées</button>
-      <button type="button" data-pz="13"><img alt="" />Venise et sa gondole</button>
-      <button type="button" data-pz="14"><img alt="" />Phare et vagues</button>
-      <button type="button" data-pz="15"><img alt="" />Renard dans la neige</button>
-      <button type="button" data-pz="16" class="pz-locked"><img alt="" />Kyoto et ses lanternes</button>
-      <button type="button" data-pz="17" class="pz-locked"><img alt="" />Tortue et coraux</button>
-      <button type="button" data-pz="18" class="pz-locked"><img alt="" />Flamants roses</button>
-      <button type="button" data-pz="19" class="pz-locked"><img alt="" />Paon royal</button>
-      <button type="button" data-pz="20" class="pz-locked"><img alt="" />Bateaux du port</button>
-      <button type="button" data-pz="21" class="pz-locked"><img alt="" />Bibliothèque ancienne</button>
-      <button type="button" data-pz="22" class="pz-locked"><img alt="" />Aurore boréale</button>
-      <button type="button" data-pz="23" class="pz-locked"><img alt="" />Château enneigé</button>
+      <button type="button" data-pz="0"><img alt="" /><span class="pz-tile-name">Flo &amp; Sara</span></button>
+      <button type="button" data-pz="1" class="on"><img alt="" /><span class="pz-tile-name">Palais doré</span></button>
+      <button type="button" data-pz="2"><img alt="" /><span class="pz-tile-name">Chat tigré</span></button>
+      <button type="button" data-pz="3"><img alt="" /><span class="pz-tile-name">Ville au crépuscule</span></button>
+      <button type="button" data-pz="4"><img alt="" /><span class="pz-tile-name">Désert et chameaux</span></button>
+      <button type="button" data-pz="5"><img alt="" /><span class="pz-tile-name">Cathédrale</span></button>
+      <button type="button" data-pz="6"><img alt="" /><span class="pz-tile-name">Vache au pré</span></button>
+      <button type="button" data-pz="7"><img alt="" /><span class="pz-tile-name">Manège</span></button>
+      <button type="button" data-pz="8"><img alt="" /><span class="pz-tile-name">Place et calèches</span></button>
+      <button type="button" data-pz="9"><img alt="" /><span class="pz-tile-name">Marché de Noël</span></button>
+      <button type="button" data-pz="10"><img alt="" /><span class="pz-tile-name">Épices colorées</span></button>
+      <button type="button" data-pz="11"><img alt="" /><span class="pz-tile-name">Montgolfières</span></button>
+      <button type="button" data-pz="12"><img alt="" /><span class="pz-tile-name">Maisons colorées</span></button>
+      <button type="button" data-pz="13"><img alt="" /><span class="pz-tile-name">Venise et sa gondole</span></button>
+      <button type="button" data-pz="14"><img alt="" /><span class="pz-tile-name">Phare et vagues</span></button>
+      <button type="button" data-pz="15"><img alt="" /><span class="pz-tile-name">Renard dans la neige</span></button>
+      <button type="button" data-pz="16" class="pz-locked"><img alt="" /><span class="pz-tile-name">Kyoto et ses lanternes</span></button>
+      <button type="button" data-pz="17" class="pz-locked"><img alt="" /><span class="pz-tile-name">Tortue et coraux</span></button>
+      <button type="button" data-pz="18" class="pz-locked"><img alt="" /><span class="pz-tile-name">Flamants roses</span></button>
+      <button type="button" data-pz="19" class="pz-locked"><img alt="" /><span class="pz-tile-name">Paon royal</span></button>
+      <button type="button" data-pz="20" class="pz-locked"><img alt="" /><span class="pz-tile-name">Bateaux du port</span></button>
+      <button type="button" data-pz="21" class="pz-locked"><img alt="" /><span class="pz-tile-name">Bibliothèque ancienne</span></button>
+      <button type="button" data-pz="22" class="pz-locked"><img alt="" /><span class="pz-tile-name">Aurore boréale</span></button>
+      <button type="button" data-pz="23" class="pz-locked"><img alt="" /><span class="pz-tile-name">Château enneigé</span></button>
       <button type="button" class="pz-add-tile" id="pz-add-tile"><span class="plus" aria-hidden="true">+</span>Ma photo</button>
     </div>
     <div class="row">
@@ -1811,7 +1904,7 @@
       <button type="button" class="btn ghost" id="pz-hint">Indice</button>
       <button type="button" class="btn ghost" id="pz-sound">Son : oui</button>
     </div>
-    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre du plateau et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre tout le plateau d’un coup. Assemble d’abord les bords, puis emboîte les pièces voisines entre elles, même hors du cadre — elles restent accrochées et se déplacent ensemble jusqu’à leur place. «&nbsp;Ranger&nbsp;» remet les pièces libres en ordre autour du cadre, «&nbsp;Mélanger&nbsp;» les redistribue. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner&nbsp;: le bouton «&nbsp;Aperçu&nbsp;» en haut du plateau l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son curseur coloré et son prénom en direct sur le plateau. Le petit compteur en haut du plateau montre le temps de la partie et le nombre de pièces posées par chacun, Flo et Sara en douceur&nbsp;; quand la dernière pièce s’emboîte, une petite célébration vous attend.</p>
+    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre de la grande table sombre et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre toute la table d’un coup. Le bouton «&nbsp;Trier&nbsp;» en haut du plateau met les bords près du cadre, regroupe les pièces par couleur, les range ou les mélange. Les pièces voisines s’emboîtent aussi entre elles, même hors du cadre : elles restent accrochées et se déplacent ensemble jusqu’à leur place. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner : le bouton «&nbsp;Aperçu&nbsp;» l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son cœur et son prénom en direct sur la table. Le petit compteur en haut montre le temps de la partie et le nombre de pièces posées par chacun, Flo et Sara en douceur ; quand la dernière pièce s’emboîte, une petite célébration vous attend.</p>
     </div>
   </section>
 
@@ -2124,7 +2217,6 @@ function openGame(){
 }
 $("hero-puzzle").addEventListener("click",openGame);
 $("hero-dessin").addEventListener("click",function(){ showGame("dessin",true); });
-$("pz-dessin").addEventListener("click",function(){ showGame("dessin",true); });
 
 /* ================= JOUER ENSEMBLE EN DIRECT =================
    Connexion directe entre les deux navigateurs (WebRTC, via PeerJS).
@@ -2337,7 +2429,7 @@ function liveCleanupPeer(){
   liveRole=""; liveCode=""; liveRemoteName=""; liveAwaitingSnapshot=false;
   if(typeof quizRender==="function") quizRender();
     if(typeof murdokuRender==="function") murdokuRender();
-  $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
+  $("pz-banner").textContent="Glisse les pièces dans le cadre : près de leur place, elles s’accrochent toutes seules. Pince pour zoomer, glisse le fond pour te déplacer.";
   $("live-room-code").classList.remove("show");
   $("live-code").textContent="";
   $("live-disconnect").hidden=true;
@@ -2391,7 +2483,9 @@ function liveEnsureRemotePhoto(src,name){
     var img=document.createElement("img");
     img.src=src; img.alt="";
     btn.appendChild(img);
-    btn.appendChild(document.createTextNode(liveRemotePhotoEntry.name));
+    var tileName=document.createElement("span");
+    tileName.className="pz-tile-name"; tileName.textContent=liveRemotePhotoEntry.name;
+    btn.appendChild(tileName);
     $("pz-chooser").insertBefore(btn,$("pz-add-tile"));
     pzBindChooserBtn(btn);
     liveRemotePhotoEntry.thumb=img;
@@ -2697,7 +2791,7 @@ function liveSetupConnection(conn){
     if(typeof quizRender==="function") quizRender();
     if(typeof murdokuRender==="function") murdokuRender();
     liveStopHeartbeat();
-    $("pz-banner").textContent="Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
+    $("pz-banner").textContent="Glisse les pièces dans le cadre : près de leur place, elles s’accrochent toutes seules. Pince pour zoomer, glisse le fond pour te déplacer.";
     $("live-go-puzzle").hidden=true;
     if(liveRole==="host"){
       liveSetPresence("waiting","En attente de "+liveOtherName()+"… · Esperando a "+liveOtherName()+"…");
@@ -3538,6 +3632,7 @@ function pzMaybeLoadExternal(entry){
          très grande image, sans toucher à la partie en cours */
       if(PUZZLES[pzImg]===entry&&pzPieces.length&&pzM){
         if(pzGhost) $("pz-ghost").src=data;
+        $("pz-preview").src=data;
         pzEnsureImage(data);
         pzRenderStatic();
       }
@@ -3610,8 +3705,8 @@ function pzEnsureImage(src){
 function pzMetrics(){
   var B=1000, pw=B/pzCols, ph=B/pzRows, tabX=pw*0.27, tabY=ph*0.27;
   var total=pzCols*pzRows;
-  var cellW=pw*1.24+4, cellH=ph*1.24+4;
-  var mx=Math.max(2,Math.round(pzCols*0.18)), my=Math.max(2,Math.round(pzRows*0.18));
+  var cellW=pw*1.34+6, cellH=ph*1.34+6;
+  var mx=Math.max(3,Math.round(pzCols*0.22)), my=Math.max(3,Math.round(pzRows*0.22));
   function cellsFor(mx,my){
     var ox=mx*cellW, oy=my*cellH, cells=[], gx, gy;
     for(gy=0;gy<pzRows+2*my;gy++) for(gx=0;gx<pzCols+2*mx;gx++){
@@ -3633,8 +3728,8 @@ function pzMetrics(){
     var cell=cells[Math.floor(i*cells.length/total)]||{x:mx*cellW,y:my*cellH};
     var h=((i+1)*2654435761)>>>0;
     scatter.push({
-      x:cell.x+(((h%100)/100)-0.5)*cellW*0.34,
-      y:cell.y+((((h>>8)%100)/100)-0.5)*cellH*0.34
+      x:cell.x+(((h%100)/100)-0.5)*cellW*0.24,
+      y:cell.y+((((h>>8)%100)/100)-0.5)*cellH*0.24
     });
   }
   return {B:B,pw:pw,ph:ph,tabX:tabX,tabY:tabY,
@@ -3744,7 +3839,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
          a 500 pieces), juste un decalage sombre qui donne le relief. */
       ctx.save();
       ctx.translate(0,Math.min(m.ph*0.07,3.2/pzZoom));
-      ctx.fillStyle="rgba(0,0,0,.38)"; ctx.fill();
+      ctx.fillStyle="rgba(0,0,0,.30)"; ctx.fill();
       ctx.restore();
     }else{
       ctx.save();
@@ -3758,7 +3853,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
   ctx.save();
   if(dim) ctx.globalAlpha=0.25;
   ctx.clip();
-  var img=pzEnsureImage(pzPieceSrc());
+  var img=pzImageReady;
   var dx=box.x-m.tabX*s, dy=box.y-m.tabY*s;
   var dw=box.w+2*m.tabX*s, dh=box.h+2*m.tabY*s;
   if(img&&pzImgMeta){
@@ -3778,21 +3873,21 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
      bouton et la pièce tenue par l'autre sont soulignés. */
   var hot=piece===pzHintPiece||piece.remoteDragging||(pzEdgesOnly&&piece.edge&&piece.mode!=="placed");
   if(hot){
-    ctx.strokeStyle="rgba(255,183,3,.40)";
-    ctx.lineWidth=7/pzZoom; ctx.stroke();
+    ctx.strokeStyle="rgba(255,183,3,.26)";
+    ctx.lineWidth=4.5/pzZoom; ctx.stroke();
   }
   /* Pièce placée : contour presque invisible, l'image se reforme
      d'un bloc. Pièce libre : contour net et léger reflet sur le
      dessus, on voit bien sa forme et son relief. */
   ctx.strokeStyle=piece.remoteDragging?liveRemoteColor():(hot?"#ffb703":
-    (piece.mode==="placed"?"rgba(10,5,20,.10)":"rgba(12,6,24,.82)"));
-  ctx.lineWidth=hot?3.2/pzZoom:(piece.mode==="placed"?Math.min(1/pzZoom,m.pw*0.04):Math.min(2.4/pzZoom,m.pw*s*0.12));
+    (piece.mode==="placed"?"rgba(16,8,28,.20)":"rgba(18,9,30,.58)"));
+  ctx.lineWidth=hot?2.4/pzZoom:(piece.mode==="placed"?Math.min(1.1/pzZoom,m.pw*0.045):Math.min(2.1/pzZoom,m.pw*s*0.11));
   ctx.stroke();
   /* reflet du dessus dès que la pièce est assez grande à l'écran,
      même en 1 500 pièces et plus : on voit bien sa forme */
   if(piece.mode!=="placed"&&m.pw*pzZoom>(pzCoarse?22:14)){
     ctx.save(); ctx.translate(0,-1/pzZoom);
-    ctx.strokeStyle="rgba(255,255,255,.22)"; ctx.lineWidth=1/pzZoom; ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.30)"; ctx.lineWidth=1/pzZoom; ctx.stroke();
     ctx.restore();
   }
   ctx.restore();
@@ -3800,7 +3895,7 @@ function pzDrawPiece(ctx,piece,near,ctrOverride,scaleOverride){
 function pzDrawGrid(ctx){
   var m=pzM, i;
   ctx.save();
-  ctx.strokeStyle="rgba(255,255,255,.07)"; ctx.lineWidth=1/pzZoom;
+  ctx.strokeStyle="rgba(255,255,255,.038)"; ctx.lineWidth=1/pzZoom;
   ctx.beginPath();
   for(i=1;i<pzCols;i++){ ctx.moveTo(m.ox+i*m.pw,m.oy); ctx.lineTo(m.ox+i*m.pw,m.oy+m.B); }
   for(i=1;i<pzRows;i++){ ctx.moveTo(m.ox,m.oy+i*m.ph); ctx.lineTo(m.ox+m.B,m.oy+i*m.ph); }
@@ -4057,7 +4152,10 @@ function pzCenterOn(k,cx,cy){
 /* Vue de départ : le cadre en grand, les pièces visibles tout autour */
 function pzFitBoard(){
   if(!pzM) return;
-  pzZoomBase=pzFitK(1.12,1.16);
+  /* cadre bien grand, mais avec une couronne de pièces visible
+     tout autour dès l'arrivée, comme sur Tanggle */
+  var vw=pzScroll.clientWidth||320, vh=pzScroll.clientHeight||480;
+  pzZoomBase=vw<vh?pzFitK(1.22,1.16):pzFitK(1.58,1.30);
   pzCamTouched=false;
   pzCenterOn(pzZoomBase,pzM.ox+pzM.B/2,pzM.oy+pzM.B/2);
 }
@@ -4093,7 +4191,7 @@ function pzSharpenSoon(){
     if(pzSizeCanvas()||!pzStaticRect||
        Math.abs(pzStaticZoom-pzZoom)>0.000001||!pzStaticCoversView())
       pzRenderStatic();
-  },pzCoarse?110:140);
+  },pzCoarse?70:140);
 }
 /* Compteurs reçus (salon ou sauvegarde) : on ne garde que des nombres
    entiers plausibles. Sans compteurs (ancienne version), les pièces
@@ -4143,7 +4241,9 @@ function pzStartTimer(){
 }
 function pzEdgesLabel(){
   $("pz-edges-label").textContent=pzEdgesOnly?"Toutes les pièces":"Bords d’abord";
-  $("pz-edges").classList.toggle("on",pzEdgesOnly);
+  var btn=$("pz-sort-edges");
+  btn.classList.toggle("on",pzEdgesOnly);
+  btn.setAttribute("aria-pressed",pzEdgesOnly?"true":"false");
 }
 /* Aperçu du modèle : visible seulement s'il est activé ET qu'on ne
    déplace pas une pièce. Dès qu'on attrape une pièce, il se cache
@@ -4169,15 +4269,14 @@ function pzApplyGhost(){
 }
 function pzBuild(rand,restore){
   pzM=pzMetrics();
-  var src=PUZZLES[pzImg].src;
   if(pzGhost) $("pz-ghost").src=pzPieceSrc();
-  $("pz-preview").src=src;
+  $("pz-preview").src=pzPieceSrc();
   document.querySelectorAll("#pz-chooser button[data-pz]").forEach(function(b){
     b.classList.toggle("on",parseInt(b.getAttribute("data-pz"),10)===pzImg);
   });
   $("pz-banner").textContent=PUZZLES[pzImg].custom
-    ? "Ta photo est en puzzle ! Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer."
-    : "Glisse les pièces sur le cadre : près de leur place, elles s’accrochent toutes seules. Glisse le fond pour te déplacer, pince ou molette pour zoomer.";
+    ? "Ta photo est en puzzle ! Glisse les pièces dans le cadre : près de leur place, elles s’accrochent toutes seules. Pince pour zoomer, glisse le fond pour te déplacer."
+    : "Glisse les pièces dans le cadre : près de leur place, elles s’accrochent toutes seules. Pince pour zoomer, glisse le fond pour te déplacer.";
   pzUpdateCropRow();
   /* l'aperçu et l'aide gardent l'état choisi par le joueur */
   $("pz-win").className="win"; $("pz-win").textContent="";
@@ -4509,7 +4608,7 @@ function pzAutoScrollStep(){
   if(!pzDrag) return;
   var margin=56, maxSpeed=16, vx=0, vy=0;
   function speed(dist){ return Math.min(maxSpeed,Math.max(2,dist/margin*maxSpeed)); }
-  var r=pzScroll.getBoundingClientRect();
+  var r=pzCanvasRect();
   if(pzDrag.cx<r.left+margin) vx=speed(r.left+margin-pzDrag.cx);
   else if(pzDrag.cx>r.right-margin) vx=-speed(pzDrag.cx-(r.right-margin));
   if(pzDrag.cy<r.top+margin) vy=speed(r.top+margin-pzDrag.cy);
@@ -4747,37 +4846,168 @@ document.querySelectorAll("[data-cols]").forEach(function(btn){
     $("pz-scroll").scrollIntoView({behavior:"smooth", block:"start"});
   });
 });
-$("pz-shuffle").addEventListener("click",function(){
-  if(!pzPieces.length||pzDone) return;
-  var free=pzPieces.filter(function(piece){ return piece.mode!=="placed"&&!piece.remoteDragging; });
-  if(!free.length) return;
-  var slots=shuffle(free.map(function(_,i){ return i; }),Math.random);
-  free.forEach(function(piece,i){
-    piece.mode="tray"; piece.slot=slots[i]; piece.z=10+slots[i];
-  });
-  pzMarkGameStarted();
-  pzRenderStatic();
-  if(pzGameStarted) pzSaveGame();
-  liveBroadcastSnapshot("shuffle");
-});
 $("pz-model").addEventListener("click",function(){
   pzPreviewOn=!pzPreviewOn;
   pzApplyPreview();
 });
-$("pz-edges").addEventListener("click",function(){
-  pzEdgesOnly=!pzEdgesOnly; pzEdgesLabel(); pzRenderStatic();
-});
-function pzTidy(returnLoose){
-  var slot=0;
-  pzPieces.forEach(function(piece){
-    if(piece.mode==="placed"||piece.remoteDragging) return;
-    if(returnLoose) piece.mode="tray";
-    if(piece.mode==="tray"){ piece.slot=slot++; piece.z=10+piece.slot; }
+/* ---------- Trier les pièces, comme sur Tanggle ----------
+   Bords près du cadre, regroupement par couleur, rangement en
+   ordre ou mélange : les pièces libres reviennent autour du cadre
+   dans l'ordre choisi. Chaque pièce garde un emplacement unique
+   (0..total-1, pièces placées comprises) : la sauvegarde et
+   l'instantané envoyé à l'autre restent toujours valides. */
+function pzFreePieces(){
+  return pzPieces.filter(function(piece){
+    return piece.mode!=="placed"&&!piece.remoteDragging;
   });
+}
+function pzAssignTraySlots(ordered,slotList){
+  var inOrder={}, next=ordered.length;
+  ordered.forEach(function(piece,i){
+    inOrder[piece.r*pzCols+piece.c]=true;
+    piece.mode="tray";
+    piece.slot=slotList?slotList[i]:i;
+    piece.z=10+piece.slot;
+  });
+  pzPieces.forEach(function(piece){
+    if(!inOrder[piece.r*pzCols+piece.c]) piece.slot=next++;
+  });
+}
+function pzAfterSort(reason){
+  pzMarkGameStarted();
+  pzRenderStatic();
+  if(pzGameStarted) pzSaveGame();
+  liveBroadcastSnapshot(reason);
+}
+function pzSlotFrameDist(slot){
+  var pos=pzM.scatter[slot%pzM.scatter.length];
+  var dx=Math.max(pzM.ox-pos.x,0,pos.x-(pzM.ox+pzM.B));
+  var dy=Math.max(pzM.oy-pos.y,0,pos.y-(pzM.oy+pzM.B));
+  return Math.hypot(dx,dy);
+}
+function pzSortEdges(){
+  if(pzEdgesOnly){ pzEdgesOnly=false; pzEdgesLabel(); pzRenderStatic(); return; }
+  var free=pzFreePieces();
+  if(!free.length||pzDone) return;
+  var ordered=free.filter(function(p){ return p.edge; })
+    .concat(free.filter(function(p){ return !p.edge; }));
+  /* les emplacements les plus proches du cadre d'abord : les
+     pièces de bord y prennent place, le reste part plus loin */
+  var slots=free.map(function(_,i){ return i; })
+    .sort(function(a,b){ return pzSlotFrameDist(a)-pzSlotFrameDist(b); });
+  pzAssignTraySlots(ordered,slots);
+  pzEdgesOnly=true; pzEdgesLabel();
+  pzAfterSort("sort-edges");
+  $("pz-banner").textContent="Bords d’abord : les pièces de bord sont près du cadre, le reste est en retrait. Touche « Trier » puis « Toutes les pièces » pour tout revoir.";
+}
+/* Couleur moyenne de chaque pièce, lue une fois dans la grande
+   image (centre de la pièce, sans les tenons) : de quoi regrouper
+   les pièces par teinte autour du cadre. */
+function pzPieceColors(){
+  if(!pzImageReady||!pzImgMeta) return null;
+  try{
+    var S=240, c=document.createElement("canvas");
+    c.width=S; c.height=S;
+    var x=c.getContext("2d",{willReadFrequently:true});
+    x.drawImage(pzImageReady,pzImgMeta.ox,pzImgMeta.oy,pzImgMeta.S,pzImgMeta.S,0,0,S,S);
+    var data=x.getImageData(0,0,S,S).data, colors={};
+    pzPieces.forEach(function(piece){
+      var x0=Math.floor((piece.c+0.25)/pzCols*S),
+          x1=Math.max(x0+1,Math.floor((piece.c+0.75)/pzCols*S)),
+          y0=Math.floor((piece.r+0.25)/pzRows*S),
+          y1=Math.max(y0+1,Math.floor((piece.r+0.75)/pzRows*S));
+      var R=0,G=0,B=0,n=0,xx,yy,i;
+      for(yy=y0;yy<y1;yy+=2) for(xx=x0;xx<x1;xx+=2){
+        i=(yy*S+xx)*4; R+=data[i]; G+=data[i+1]; B+=data[i+2]; n++;
+      }
+      R/=n*255; G/=n*255; B/=n*255;
+      var mx=Math.max(R,G,B), mn=Math.min(R,G,B), d=mx-mn, h=0;
+      if(d>0.0001){
+        if(mx===R) h=((G-B)/d)%6;
+        else if(mx===G) h=(B-R)/d+2;
+        else h=(R-G)/d+4;
+        h*=60; if(h<0) h+=360;
+      }
+      colors[piece.r*pzCols+piece.c]={
+        h:h, s:mx?d/mx:0, l:(mx+mn)/2
+      };
+    });
+    return colors;
+  }catch(err){ return null; }
+}
+function pzSortColors(){
+  var free=pzFreePieces();
+  if(!free.length||pzDone) return;
+  var colors=pzPieceColors();
+  if(!colors){
+    $("pz-banner").textContent="L’image arrive encore : réessaie le tri par couleur dans un instant.";
+    return;
+  }
+  free.sort(function(a,b){
+    var ca=colors[a.r*pzCols+a.c], cb=colors[b.r*pzCols+b.c];
+    var na=ca.s<0.14, nb=cb.s<0.14;
+    if(na!==nb) return na?1:-1;              /* gris et blancs à la fin */
+    if(na) return ca.l-cb.l;
+    var ha=Math.floor(ca.h/30), hb=Math.floor(cb.h/30);
+    if(ha!==hb) return ha-hb;                /* par famille de teinte */
+    return (ca.l-cb.l)||(ca.h-cb.h);         /* puis du sombre au clair */
+  });
+  pzEdgesOnly=false; pzEdgesLabel();
+  pzAssignTraySlots(free);
+  pzAfterSort("sort-colors");
+  $("pz-banner").textContent="Pièces triées par couleur autour du cadre : chaque teinte est regroupée, les gris et blancs sont à la fin.";
+}
+function pzShuffle(){
+  if(!pzPieces.length||pzDone) return;
+  var free=pzFreePieces();
+  if(!free.length) return;
+  pzEdgesOnly=false; pzEdgesLabel();
+  pzAssignTraySlots(shuffle(free,Math.random));
+  pzAfterSort("shuffle");
+}
+function pzTidy(returnLoose){
+  var tray=pzPieces.filter(function(piece){
+    return piece.mode!=="placed"&&!piece.remoteDragging
+      &&(returnLoose||piece.mode==="tray");
+  });
+  pzAssignTraySlots(tray);
   pzRenderStatic();
   liveBroadcastSnapshot("tidy");
 }
-$("pz-tidy").addEventListener("click",function(){ pzTidy(true); if(pzGameStarted) pzSaveGame(); });
+var pzSortMenu=$("pz-sort-menu");
+function pzSortMenuSetOpen(open){
+  pzSortMenu.hidden=!open;
+  $("pz-sort").setAttribute("aria-expanded",open?"true":"false");
+  $("pz-sort").classList.toggle("on",open);
+}
+$("pz-sort").addEventListener("click",function(ev){
+  ev.stopPropagation();
+  pzSortMenuSetOpen(pzSortMenu.hidden);
+});
+pzSortMenu.querySelectorAll("[data-sort]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var action=btn.getAttribute("data-sort");
+    pzSortMenuSetOpen(false);
+    if(action==="edges") pzSortEdges();
+    else if(action==="colors") pzSortColors();
+    else if(action==="tidy"){
+      if(pzDone) return;
+      pzEdgesOnly=false; pzEdgesLabel();
+      pzTidy(true);
+      pzMarkGameStarted();
+      if(pzGameStarted) pzSaveGame();
+    }
+    else if(action==="shuffle") pzShuffle();
+  });
+});
+document.addEventListener("pointerdown",function(ev){
+  if(!pzSortMenu.hidden&&ev.target&&ev.target.closest
+      &&!ev.target.closest(".pz-toolbar"))
+    pzSortMenuSetOpen(false);
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"&&!pzSortMenu.hidden) pzSortMenuSetOpen(false);
+});
 $("pz-sound").addEventListener("click",function(){ setSound(!soundOn); });
 $("pz-ghost-btn").addEventListener("click",function(){
   pzGhost=!pzGhost;
@@ -4945,7 +5175,9 @@ function pzAddPhoto(file){
     var img=document.createElement("img");
     img.src=entry.src; img.alt="";
     btn.appendChild(img);
-    btn.appendChild(document.createTextNode(entry.name));
+    var tileName=document.createElement("span");
+    tileName.className="pz-tile-name"; tileName.textContent=entry.name;
+    btn.appendChild(tileName);
     $("pz-chooser").insertBefore(btn,$("pz-add-tile"));
     pzBindChooserBtn(btn);
     entry.thumb=img; entry.btn=btn;
