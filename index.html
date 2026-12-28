@@ -151,7 +151,7 @@
   .pz-progress-pill #pz-good{color:var(--muted); font-size:.9rem; margin-left:7px}
   /* Temps de la partie et pièces posées par chacun, en douceur :
      une petite ligne sous la progression, sans écraser le plateau.
-     Turquoise pour Flo, rose pour ta petite sœur, comme leurs curseurs. */
+     Turquoise pour Flo, rose pour Maéva, comme leurs curseurs. */
   .pz-score-line{font-size:.88rem; color:var(--muted); white-space:nowrap}
   .pz-score-line b{color:var(--ink)}
   .pz-score-dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin:0 4px 0 2px; vertical-align:baseline}
@@ -349,7 +349,7 @@
   .chat-form input{flex:1; min-width:180px}
   /* Curseur de l'autre joueur, en direct sur le plateau (comme sur
      Tanggle) : petite flèche colorée avec son prénom — rose corail
-     pour Petite sœur, turquoise pour Flo. Purement visuel : il ne capte
+     pour Maéva, turquoise pour Flo. Purement visuel : il ne capte
      jamais le toucher ni le clic. Sa taille reste la même à l'écran
      quel que soit le zoom (voir livePositionRemoteCursor). */
   .remote-cursor{
@@ -903,7 +903,7 @@
   .duel-actions .btn{min-height:54px; font-size:1.05rem}
   .duel-actions .btn.duel-replay{font-size:1.2rem; padding:13px 30px}
   .duel-tip{max-width:760px; margin:14px auto 0}
-  /* Morpion : Flo ✕ turquoise, Petite sœur ○ rose */
+  /* Morpion : Flo ✕ turquoise, Maéva ○ rose */
   .ttt-board{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-width:430px; margin:0 auto}
   .ttt-cell{
     aspect-ratio:1; border:2px solid var(--line); border-radius:20px; padding:0;
@@ -917,7 +917,7 @@
   .ttt-cell.last{box-shadow:inset 0 0 0 3px rgba(247,238,245,.55)}
   .ttt-cell.win-cell{background:var(--sun); border-color:var(--sun); color:#3a2a10; box-shadow:0 0 0 4px rgba(255,194,75,.35)}
   .ttt-cell.last span{animation:duel-pop .32s cubic-bezier(.2,1.6,.4,1)}
-  /* Puissance 4 : grille bleue, jetons turquoise (Flo) et corail (Petite sœur).
+  /* Puissance 4 : grille bleue, jetons turquoise (Flo) et corail (Maéva).
      On touche une colonne entière pour laisser tomber son jeton. */
   .p4-board{
     display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px;
@@ -1033,7 +1033,7 @@
     .hole-sizebar i{transition:none}
   }
 
-  /* ---------- « Tu es Flo ou Petite sœur ? » ---------- */
+  /* ---------- « Tu es Flo ou Maéva ? » ---------- */
   .who-overlay{position:fixed; inset:0; z-index:400; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(12,7,18,.78); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
   .who-overlay[hidden]{display:none}
   .who-card{position:relative; width:min(480px,100%); background:var(--card); border:1px solid var(--line); border-radius:28px; box-shadow:var(--shadow); padding:26px 22px 22px; text-align:center; animation:pz-pop .3s cubic-bezier(.2,1.4,.4,1)}
@@ -1044,7 +1044,7 @@
   .who-btn{border:2px solid var(--line); background:var(--card2); color:var(--ink); border-radius:22px; padding:16px 10px 14px; font-weight:900; font-size:1.25rem; display:flex; flex-direction:column; align-items:center; gap:10px; transition:transform .12s ease,border-color .12s ease}
   .who-btn:hover{transform:translateY(-2px)}
   .who-btn[data-who="Flo"]:hover,.who-btn[data-who="Flo"].on{border-color:var(--teal)}
-  .who-btn[data-who="Petite sœur"]:hover,.who-btn[data-who="Petite sœur"].on{border-color:var(--coral)}
+  .who-btn[data-who="Maéva"]:hover,.who-btn[data-who="Maéva"].on{border-color:var(--coral)}
   .who-btn small{font-size:.82rem; color:var(--muted)}
   .face{width:92px; height:92px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:3rem; background:radial-gradient(circle at 32% 28%,#2a3a7d,#131f4a); border:3px solid rgba(245,192,78,.8); box-shadow:0 10px 24px rgba(0,0,0,.4)}
   .who-note{font-size:.88rem !important; margin:16px 0 0 !important}
@@ -1296,7 +1296,7 @@
     border:2px solid rgba(245,192,78,.35);
   }
 
-  /* ---------- Flo et sa petite sœur animés, chapeaux de fête ---------- */
+  /* ---------- Flo et Maéva animés, chapeaux de fête ---------- */
   .ny-scene{
     position:relative; overflow:hidden; margin:0 18px; border-radius:22px;
     background:
@@ -1454,11 +1454,11 @@
 <div class="who-overlay" id="who-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="who-title">
   <div class="who-card">
     <button type="button" class="who-close" id="who-close" aria-label="Fermer" hidden>✕</button>
-    <h2 id="who-title">Tu es Flo ou sa petite sœur&nbsp;? 🎆</h2>
+    <h2 id="who-title">Tu es Flo ou Maéva&nbsp;? 🎆</h2>
     <p>Choisis qui tu es, comme ça le jeu t’appellera par le bon nom partout.</p>
     <div class="who-grid">
       <button type="button" class="who-btn" data-who="Flo"><span class="face flo" aria-hidden="true">🎆</span>Flo<small>C’est moi !</small></button>
-      <button type="button" class="who-btn" data-who="Petite sœur"><span class="face soeur" aria-hidden="true">⭐</span>Petite sœur<small>Je joue avec Flo</small></button>
+      <button type="button" class="who-btn" data-who="Maéva"><span class="face soeur" aria-hidden="true">⭐</span>Maéva<small>Je joue avec Flo</small></button>
     </div>
     <p class="who-note">On s’en souviendra sur cet appareil. Tu pourras changer quand tu veux dans le bouton « Jeux » en haut.</p>
   </div>
@@ -1559,7 +1559,7 @@
     <div class="hero-top">
       <div class="hero-text">
         <h1>Le jeu de Flo 🎆</h1>
-        <div class="route">Pour Flo, et parfois sa petite sœur</div>
+        <div class="route">Pour Flo, et parfois Maéva</div>
         <p>Choisis un jeu ci-dessous, tout seul ou à deux en direct. Bonne année&nbsp;!</p>
         <div class="presence hero-presence" id="hero-presence" aria-live="polite">
           <span class="presence-dot" aria-hidden="true"></span>
@@ -1613,7 +1613,7 @@
           <circle class="bauble b3" cx="16" cy="104" r="5" fill="#2dd4bf"/><circle class="bauble" cx="94" cy="108" r="5" fill="#f5c04e"/>
           <text x="55" y="140" text-anchor="middle" font-family="Baloo 2, sans-serif" font-size="21" font-weight="800" fill="#f5c04e">2027</text>
         </svg></div>
-      <button type="button" class="char-btn char-soeur" id="char-soeur" aria-label="Petite sœur avec un chapeau de fête — touche-la pour la faire réagir">
+      <button type="button" class="char-btn char-soeur" id="char-soeur" aria-label="Maéva avec un chapeau de fête — touche-la pour la faire réagir">
           <svg viewBox="0 0 120 150" aria-hidden="true">
             <g class="char-bob">
               <path d="M82 106 q13 8 12 22" fill="none" stroke="#7c4dff" stroke-width="12" stroke-linecap="round"/>
@@ -1640,11 +1640,11 @@
               <circle cx="42" cy="68" r="5" fill="#ffb3a0" opacity=".8"/><circle cx="78" cy="68" r="5" fill="#ffb3a0" opacity=".8"/>
             </g>
           </svg>
-          <span class="char-name">Petite sœur</span>
+          <span class="char-name">Maéva</span>
       </button>
       <div class="scene-stars" aria-hidden="true"><span>✦</span><span>★</span><span>✦</span></div>
     </div>
-    <p class="ny-caption">🎆 Bonne année, Flo et sa petite sœur&nbsp;! Touchez vos personnages, ils réagissent.</p>
+    <p class="ny-caption">🎆 Bonne année, Flo et Maéva&nbsp;! Touchez vos personnages, ils réagissent.</p>
     <div class="home-actions">
       <button type="button" class="together-btn" id="hero-together">🎆 Jouer ensemble<small>Créer ou rejoindre le salon à deux</small></button>
       <div class="game-grid" role="group" aria-label="Choisir un jeu">
@@ -1693,7 +1693,7 @@
       <strong>Je suis&nbsp;:</strong>
       <div class="seg" role="group" aria-label="Choisir ton prénom">
         <button type="button" class="on" data-live-name="Flo">Flo</button>
-        <button type="button" data-live-name="Petite sœur">Petite sœur</button>
+        <button type="button" data-live-name="Maéva">Maéva</button>
       </div>
       <div class="spacer"></div>
       <button type="button" class="btn ghost" id="live-disconnect" hidden>Quitter la salle</button>
@@ -1725,7 +1725,7 @@
     <div class="row" style="margin-top:10px">
       <button type="button" class="btn" id="live-go-puzzle" hidden>Aller au puzzle ↓</button>
     </div>
-    <p class="live-note">Envoie le code seulement à Flo ou à sa petite sœur. Quand le voyant est vert, tout est synchronisé&nbsp;: puzzle, dessin, trou noir, Morpion, Puissance 4 et discussion.</p>
+    <p class="live-note">Envoie le code seulement à Flo ou à Maéva. Quand le voyant est vert, tout est synchronisé&nbsp;: puzzle, dessin, trou noir, Morpion, Puissance 4 et discussion.</p>
 
     <div class="chat" id="live-chat">
       <h3>💬 Discussion / </h3>
@@ -1759,12 +1759,12 @@
       <div class="pz-slot-marker" id="pz-slot-marker"></div>
       <div class="remote-cursor" id="live-remote-cursor" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.6l-6 3.3 1.3-6.7-5-4.7 6.8-.8Z" fill="currentColor" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <span id="live-remote-cursor-name">Petite sœur</span>
+        <span id="live-remote-cursor-name">Maéva</span>
       </div>
       <div class="pz-progressline" aria-hidden="true"><i id="pz-bar"></i></div>
       <div class="pz-pill pz-progress-pill">
         <div class="pz-progress-top" role="status"><span id="pz-pct">0%</span><span id="pz-good">0/100 pièces</span></div>
-        <div class="pz-score-line" aria-hidden="true">⏱ <b id="pz-time-board">0:00</b><span id="pz-score-flo-wrap"> · <span class="pz-score-dot flo"></span>Flo <b id="pz-score-flo">0</b></span><span id="pz-score-soeur-wrap" hidden> · <span class="pz-score-dot soeur"></span>Petite sœur <b id="pz-score-soeur">0</b></span></div>
+        <div class="pz-score-line" aria-hidden="true">⏱ <b id="pz-time-board">0:00</b><span id="pz-score-flo-wrap"> · <span class="pz-score-dot flo"></span>Flo <b id="pz-score-flo">0</b></span><span id="pz-score-soeur-wrap" hidden> · <span class="pz-score-dot soeur"></span>Maéva <b id="pz-score-soeur">0</b></span></div>
       </div>
       <div class="pz-pill pz-toolbar" role="group" aria-label="Outils du puzzle">
         <button type="button" id="pz-model" aria-pressed="false" aria-label="Activer ou désactiver l’aperçu de l’image modèle">
@@ -1808,7 +1808,7 @@
           <div class="pz-celebrate-stats" id="pz-celebrate-stats">
             <div class="pz-celebrate-stat"><div class="value" id="pz-celebrate-time">0:00</div><div class="label">Temps</div></div>
             <div class="pz-celebrate-stat flo" id="pz-celebrate-flo-box"><div class="value" id="pz-celebrate-flo">0</div><div class="label">Pièces de Flo</div></div>
-            <div class="pz-celebrate-stat soeur" id="pz-celebrate-soeur-box"><div class="value" id="pz-celebrate-soeur">0</div><div class="label">Pièces de sa petite sœur</div></div>
+            <div class="pz-celebrate-stat soeur" id="pz-celebrate-soeur-box"><div class="value" id="pz-celebrate-soeur">0</div><div class="label">Pièces de Maéva</div></div>
           </div>
           <div class="row">
             <button type="button" class="btn" id="pz-celebrate-replay">Rejouer ce puzzle</button>
@@ -1930,7 +1930,7 @@
       <button type="button" class="btn ghost" id="pz-hint">Indice</button>
       <button type="button" class="btn ghost" id="pz-sound">Son : oui</button>
     </div>
-    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre de la grande table sombre et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre toute la table d’un coup. Le bouton «&nbsp;Trier&nbsp;» en haut du plateau met les bords près du cadre, regroupe les pièces par couleur, les range ou les mélange. Les pièces voisines s’emboîtent aussi entre elles, même hors du cadre : elles restent accrochées et se déplacent ensemble jusqu’à leur place. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner : le bouton «&nbsp;Aperçu&nbsp;» l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son étoile et son prénom en direct sur la table. Le petit compteur en haut montre le temps de la partie et le nombre de pièces posées par chacun, Flo et sa petite sœur en douceur ; quand la dernière pièce s’emboîte, une petite célébration vous attend.</p>
+    <p class="tip">Comme sur les grands sites de puzzle : le cadre est au centre de la grande table sombre et les pièces sont éparpillées tout autour. Glisse le fond pour te déplacer, zoome à la molette ou en pinçant avec deux doigts, et «&nbsp;Tout voir&nbsp;» montre toute la table d’un coup. Le bouton «&nbsp;Trier&nbsp;» en haut du plateau met les bords près du cadre, regroupe les pièces par couleur, les range ou les mélange. Les pièces voisines s’emboîtent aussi entre elles, même hors du cadre : elles restent accrochées et se déplacent ensemble jusqu’à leur place. L’aperçu de l’image modèle est désactivé au départ pour ne pas gêner : le bouton «&nbsp;Aperçu&nbsp;» l’active ou le désactive quand tu veux, et il se cache tout seul pendant que tu déplaces une pièce. Dans le salon en direct, vous avez exactement le même puzzle : les pièces attrapées, déplacées et placées apparaissent tout de suite sur l’autre écran, avec son étoile et son prénom en direct sur la table. Le petit compteur en haut montre le temps de la partie et le nombre de pièces posées par chacun, Flo et Maéva en douceur ; quand la dernière pièce s’emboîte, une petite célébration vous attend.</p>
     </div>
   </section>
 
@@ -1941,7 +1941,7 @@
         <h2 class="draw-title">Dessine <span class="heart">✏️</span> et devine</h2>
         <div class="draw-scores" id="draw-scores" hidden>
           <span class="draw-score flo">Flo <b id="draw-score-flo">0</b></span>
-          <span class="draw-score soeur">Petite sœur <b id="draw-score-soeur">0</b></span>
+          <span class="draw-score soeur">Maéva <b id="draw-score-soeur">0</b></span>
         </div>
       </div>
       <p class="draw-subtitle">L’un dessine un mot secret, l’autre devine en direct.</p>
@@ -2053,7 +2053,7 @@
         <h2 class="hole-title">🕳️ Trou noir</h2>
         <div class="hole-scores" id="hole-scores" hidden>
           <span class="hole-score flo">Flo <b id="hole-score-flo">0</b></span>
-          <span class="hole-score soeur">Petite sœur <b id="hole-score-soeur">0</b></span>
+          <span class="hole-score soeur">Maéva <b id="hole-score-soeur">0</b></span>
         </div>
       </div>
       <p class="hole-subtitle">Déplace ton trou noir sur la carte de fête&nbsp;: avale ce qui est plus petit que toi pour grossir, et deviens géant avant la fin du temps&nbsp;!</p>
@@ -2061,8 +2061,8 @@
 
       <div id="hole-lobby">
         <div class="hole-lobby-points">
-          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🍬</span><b>1. Commence petit</b>Avale bonbons, ballons et peluches pour grossir.</div>
-          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🚗</span><b>2. Deviens géant</b>Plus tu grossis, plus tu peux avaler gros&nbsp;: sapins, voitures, maisons…</div>
+          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🍬</span><b>1. Commence petit</b>Avale bonbons, étoiles, cupcakes, ballons, cadeaux, fleurs et peluches pour grossir.</div>
+          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🚗</span><b>2. Deviens géant</b>Plus tu grossis, plus tu peux avaler gros&nbsp;: chaises, tables, sapins, lampadaires, voitures, camions, maisons, immeubles…</div>
           <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🏆</span><b>3. Marque des points</b>Chaque objet avalé rapporte des points. À deux, c’est une course&nbsp;!</div>
         </div>
         <div class="hole-choice-row">
@@ -2097,7 +2097,7 @@
 
       <div id="hole-finished" hidden></div>
     </div>
-    <p class="tip hole-tip">Glisse ton doigt (ou ta souris) sur la carte&nbsp;: ton trou noir suit la direction. Au clavier, les flèches marchent aussi. Tu ne peux avaler que ce qui est plus petit que toi&nbsp;: commence par les bonbons 🍬 et les ballons 🎈, puis les peluches 🧸, les sapins 🌲, les voitures 🚗, les maisons 🏠 et même les immeubles 🏢 quand tu es devenu géant. Les objets trop gros te bloquent le passage, contourne-les et reviens plus tard. Dans le salon en direct, Flo et sa petite sœur jouent sur la même carte en même temps&nbsp;: chacun son trou (turquoise pour Flo, rose pour sa petite sœur), et que le plus gros gagne&nbsp;!</p>
+    <p class="tip hole-tip">Glisse ton doigt (ou ta souris) sur la carte&nbsp;: ton trou noir suit la direction. Au clavier, les flèches marchent aussi. Tu ne peux avaler que ce qui est plus petit que toi&nbsp;: commence par les bonbons 🍬, les étoiles ⭐, les cupcakes 🧁, les ballons 🎈, les cadeaux 🎁, les fleurs 🌸 et les peluches 🧸, puis les chaises 🪑, les tables, les bonhommes de neige ⛄, les sapins 🌲, les lampadaires, les voitures 🚗, les camions 🚚, les maisons 🏠, les immeubles 🏢 et même la tour de l’horloge quand tu es devenu géant. Les objets trop gros te bloquent le passage, contourne-les et reviens plus tard. Dans le salon en direct, Flo et Maéva jouent sur la même carte en même temps&nbsp;: chacun son trou noir bien noir, bord turquoise pour Flo et bord rose pour Maéva, et que le plus gros gagne&nbsp;!</p>
   </section>
 
   <!-- ============ MORPION À DEUX ============ -->
@@ -2105,7 +2105,7 @@
     <div class="duel-stage" id="morpion-stage">
       <div id="morpion-content"></div>
     </div>
-    <p class="tip duel-tip">Flo joue les ✕ turquoise, sa petite sœur les ○ roses. Chacun son tour : le premier qui aligne trois symboles — en ligne, en colonne ou en diagonale — gagne la manche. Les scores restent d’une manche à l’autre, et celui qui n’a pas commencé commence la suivante. Dans le salon en direct, chaque coup apparaît tout de suite sur l’autre écran.</p>
+    <p class="tip duel-tip">Flo joue les ✕ turquoise, Maéva les ○ roses. Chacun son tour : le premier qui aligne trois symboles — en ligne, en colonne ou en diagonale — gagne la manche. Les scores restent d’une manche à l’autre, et celui qui n’a pas commencé commence la suivante. Dans le salon en direct, chaque coup apparaît tout de suite sur l’autre écran.</p>
   </section>
 
   <!-- ============ PUISSANCE 4 À DEUX ============ -->
@@ -2113,7 +2113,7 @@
     <div class="duel-stage" id="puissance-stage">
       <div id="puissance-content"></div>
     </div>
-    <p class="tip duel-tip">Flo joue les jetons turquoise, sa petite sœur les jetons roses. Touche une colonne pour y laisser tomber ton jeton : le premier qui en aligne quatre — à l’horizontale, à la verticale ou en diagonale — gagne la manche. Les scores restent d’une manche à l’autre, et celui qui n’a pas commencé commence la suivante. Dans le salon en direct, chaque jeton tombe aussi sur l’autre écran.</p>
+    <p class="tip duel-tip">Flo joue les jetons turquoise, Maéva les jetons roses. Touche une colonne pour y laisser tomber ton jeton : le premier qui en aligne quatre — à l’horizontale, à la verticale ou en diagonale — gagne la manche. Les scores restent d’une manche à l’autre, et celui qui n’a pas commencé commence la suivante. Dans le salon en direct, chaque jeton tombe aussi sur l’autre écran.</p>
   </section>
 
   <section class="countdown" aria-label="Compte à rebours avant le Nouvel An">
@@ -2124,7 +2124,7 @@
     </div>
   </section>
 
-  <footer>🎆 Le jeu de Flo · Bonne année, Flo et sa petite sœur&nbsp;!</footer>
+  <footer>🎆 Le jeu de Flo · Bonne année, Flo et Maéva&nbsp;!</footer>
 </div>
 
 <div class="badge-toast" id="badge-toast" role="status" aria-live="polite"></div>
@@ -2235,7 +2235,7 @@ function pzClick(big){
 
 /* ---------- célébration quand le puzzle est fini ----------
    Une carte douce sur le plateau : temps de la partie, pièces
-   posées par Flo et par Petite sœur (en solo, juste les siennes), un
+   posées par Flo et par Maéva (en solo, juste les siennes), un
    petit air joyeux et des cœurs qui tombent. « Rejouer » relance
    le même puzzle mélangé — dans le salon, pour les deux écrans —
    et « Admirer » laisse voir l'image finie. */
@@ -2251,18 +2251,18 @@ function pzCelebrate(withEffects){
   var gentle;
   if(!liveConnected){
     gentle="Bravo, toutes les pièces sont à leur place !";
-  }else if(pzScores.Flo===pzScores["Petite sœur"]){
+  }else if(pzScores.Flo===pzScores["Maéva"]){
     gentle="Égalité parfaite, autant de pièces chacun — beau travail à deux !";
   }else{
-    gentle=(pzScores.Flo>pzScores["Petite sœur"]?"Flo":"Petite sœur")
+    gentle=(pzScores.Flo>pzScores["Maéva"]?"Flo":"Maéva")
       +" en a posé un peu plus cette fois — beau travail à deux, de loin comme de près !";
   }
   $("pz-celebrate-sub").textContent="« "+PUZZLES[pzImg].name+" » · "+total+" pièces. "+gentle;
   $("pz-celebrate-time").textContent=pzTimeFmt(pzSeconds);
   $("pz-celebrate-flo").textContent=pzScores.Flo;
-  $("pz-celebrate-soeur").textContent=pzScores["Petite sœur"];
+  $("pz-celebrate-soeur").textContent=pzScores["Maéva"];
   $("pz-celebrate-flo-box").hidden=!liveConnected&&liveMyName!=="Flo";
-  $("pz-celebrate-soeur-box").hidden=!liveConnected&&liveMyName!=="Petite sœur";
+  $("pz-celebrate-soeur-box").hidden=!liveConnected&&liveMyName!=="Maéva";
   $("pz-celebrate-stats").classList.toggle("solo",!liveConnected);
   $("pz-celebrate").classList.add("show");
   if(withEffects){ jingle(); hearts(); if(typeof progWin==="function") progWin("puzzle"); }
@@ -2310,7 +2310,8 @@ $("hero-dessin").addEventListener("click",function(){ showGame("dessin",true); }
 var livePeer=null, liveConn=null, liveRole="", liveCode="";
 var NAME_KEY="jeux-flo-et-sara:prenom:v1";
 var storedName=storageGet(NAME_KEY);
-var liveNameChosen=(storedName==="Flo"||storedName==="Petite sœur");
+if(storedName==="Petite sœur") storedName="Maéva"; /* ancien prénom mémorisé */
+var liveNameChosen=(storedName==="Flo"||storedName==="Maéva");
 var liveMyName=liveNameChosen?storedName:"Flo", liveRemoteName="", liveConnected=false;
 var liveApplying=false, liveAwaitingSnapshot=false;
 var liveRemoteDragIndex=-1, liveRemoteCursorPos=null, liveRemoteCursorTarget=null;
@@ -2350,12 +2351,13 @@ function liveSetPresence(state,text){
   if(typeof holeRender==="function") holeRender();
   if(typeof duelRender==="function") duelRender();
 }
-function liveOtherName(){ return liveMyName==="Flo"?"Petite sœur":"Flo"; }
+function liveOtherName(){ return liveMyName==="Flo"?"Maéva":"Flo"; }
 function liveCleanName(name){
-  return (name==="Flo"||name==="Petite sœur")?name:"L’autre";
+  if(name==="Petite sœur") name="Maéva"; /* ancienne version de la page */
+  return (name==="Flo"||name==="Maéva")?name:"L’autre";
 }
 /* Le prénom de cet appareil : choisi à la première ouverture
-   (« Tu es Flo ou sa petite sœur ? »), mémorisé ici, changeable dans le
+   (« Tu es Flo ou Maéva ? »), mémorisé ici, changeable dans le
    menu ⋯ et dans le salon. Tout le jeu lit liveMyName, donc le
    bon prénom suit partout : curseur, compteurs, chat, dessin,
    trou noir, Morpion et Puissance 4. */
@@ -2375,7 +2377,7 @@ function syncNameUI(){
   if(typeof chatSideSync==="function") chatSideSync();
 }
 function setMyName(name){
-  if(name!=="Flo"&&name!=="Petite sœur") return;
+  if(name!=="Flo"&&name!=="Maéva") return;
   liveMyName=name; liveNameChosen=true;
   storageSet(NAME_KEY,name);
   syncNameUI();
@@ -2427,7 +2429,7 @@ function liveNormalizeCode(code){
   return String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 }
 function livePeerId(code){ return "le-jeu-de-flo-"+code.toLowerCase(); }
-/* Couleur du curseur de l'autre : rose pour ta petite sœur,
+/* Couleur du curseur de l'autre : rose pour Maéva,
    turquoise pour Flo — on sait d'un coup d'œil qui bouge. */
 function liveRemoteColor(){
   return (liveRemoteName||liveOtherName())==="Flo"?"#0d9488":"#ff5c7a";
@@ -2541,7 +2543,7 @@ function liveMakeSnapshot(reason){
     signature:livePuzzleSignature(),
     cols:pzCols, rows:pzRows, total:pzCols*pzRows,
     placed:pzPlaced, moves:pzMoves, seconds:pzSeconds, z:pzZ, done:pzDone,
-    scores:{Flo:pzScores.Flo,"Petite sœur":pzScores["Petite sœur"]},
+    scores:{Flo:pzScores.Flo,"Maéva":pzScores["Maéva"]},
     modes:modes, edges:edges, slots:slots, loose:loose
   };
 }
@@ -2652,7 +2654,7 @@ function liveBroadcastPiece(piece,phase){
     index:index, mode:piece.mode, fx:piece.fx, fy:piece.fy,
     slot:piece.slot, z:piece.z,
     placed:pzPlaced, moves:pzMoves, seconds:pzSeconds,
-    scores:{Flo:pzScores.Flo,"Petite sœur":pzScores["Petite sœur"]}
+    scores:{Flo:pzScores.Flo,"Maéva":pzScores["Maéva"]}
   });
 }
 function liveApplyPiece(data){
@@ -2681,7 +2683,7 @@ function liveApplyPiece(data){
        pas faire reculer le compteur de celui qui vient de la poser */
     var incoming=pzCleanScores(data.scores,pzPieces.length,pzPlaced,liveRemoteName||liveOtherName());
     pzScores.Flo=Math.max(pzScores.Flo,incoming.Flo);
-    pzScores["Petite sœur"]=Math.min(pzPieces.length-pzScores.Flo,Math.max(pzScores["Petite sœur"],incoming["Petite sœur"]));
+    pzScores["Maéva"]=Math.min(pzPieces.length-pzScores.Flo,Math.max(pzScores["Maéva"],incoming["Maéva"]));
   }
   if(data.seconds>=0){
     pzSeconds=Math.floor(data.seconds);
@@ -3303,7 +3305,7 @@ var PUZZLES=[
      AAAA-MM-JJ). Avant cette date, le puzzle est caché dans la galerie
      (et hors puzzle du jour) ; le jour venu, il apparaît tout seul,
      avec un badge « Nouveau » pendant sa première semaine. La date est
-     lue à l'heure de Paris, donc Flo et sa petite sœur voient exactement les
+     lue à l'heure de Paris, donc Flo et Maéva voient exactement les
      mêmes nouveautés au même moment, sans serveur.
      Pour ajouter une semaine : ajouter 2 ou 3 entrées ici avec le lundi
      voulu, les boutons correspondants dans #pz-chooser (même ordre,
@@ -3324,7 +3326,7 @@ var PUZZLES=[
 ];
 var PZ_BUILTIN=PUZZLES.length; /* les photos perso s'ajoutent après, hors défi du jour */
 /* Aujourd'hui à Paris, en millisecondes UTC du jour calendaire :
-   la même date pour Flo et sa petite sœur, quel que soit l'appareil. */
+   la même date pour Flo et Maéva, quel que soit l'appareil. */
 function pzTodayMs(){
   var y,m,d;
   try{
@@ -3407,11 +3409,11 @@ function pzApplyRotation(){
 pzApplyRotation();
 setInterval(pzApplyRotation,5*60*1000);
 var pzImg=0, pzCols=10, pzRows=10, pzPieces=[], pzPlaced=0, pzMoves=0;
-/* Pièces posées dans le cadre par chacun, Flo contre Petite sœur en douceur :
+/* Pièces posées dans le cadre par chacun, Flo contre Maéva en douceur :
    celui qui emboîte un groupe dans le cadre compte toutes ses pièces.
    Synchronisé dans le salon (instantanés et messages de pièce) et
    gardé dans la sauvegarde de la partie sur l'appareil. */
-var pzScores={Flo:0,"Petite sœur":0};
+var pzScores={Flo:0,"Maéva":0};
 var pzSeconds=0, pzTimer=null, pzZ=100, pzM=null, pzDone=false;
 /* Aperçu du modèle et aide dans le cadre : désactivés au départ pour
    ne pas gêner la prise des pièces ; chacun s'active par son bouton
@@ -3542,7 +3544,7 @@ function pzSaveGame(){
     /* pas d'image gardée : juste de quoi prévenir au retour */
     save={v:2,kind:"custom",cols:pzCols,rows:pzRows,total:total,
           placed:pzPlaced,moves:pzMoves,seconds:pzSeconds,
-          scores:{Flo:pzScores.Flo,"Petite sœur":pzScores["Petite sœur"]},savedAt:Date.now()};
+          scores:{Flo:pzScores.Flo,"Maéva":pzScores["Maéva"]},savedAt:Date.now()};
   }else{
     var modes="",edges="",slots=[],loose={};
     pzPieces.forEach(function(piece,i){
@@ -3554,7 +3556,7 @@ function pzSaveGame(){
     });
     save={v:2,kind:"builtin",imageId:entry.id,cols:pzCols,rows:pzRows,total:total,
           placed:pzPlaced,moves:pzMoves,seconds:pzSeconds,z:pzZ,savedAt:Date.now(),
-          scores:{Flo:pzScores.Flo,"Petite sœur":pzScores["Petite sœur"]},
+          scores:{Flo:pzScores.Flo,"Maéva":pzScores["Maéva"]},
           modes:modes,edges:edges,slots:slots,loose:loose};
   }
   var ok=storageSet(PZ_SAVE_KEY,save);
@@ -4265,20 +4267,20 @@ function pzSharpenSoon(){
    entiers plausibles. Sans compteurs (ancienne version), les pièces
    déjà placées sont comptées pour celui qui envoie / qui reprend. */
 function pzCleanScores(raw,total,fallbackPlaced,fallbackName){
-  var scores={Flo:0,"Petite sœur":0};
+  var scores={Flo:0,"Maéva":0};
   if(raw&&typeof raw==="object"
       &&typeof raw.Flo==="number"&&isFinite(raw.Flo)
-      &&typeof raw["Petite sœur"]==="number"&&isFinite(raw["Petite sœur"])){
+      &&typeof raw["Maéva"]==="number"&&isFinite(raw["Maéva"])){
     scores.Flo=Math.max(0,Math.min(total,Math.floor(raw.Flo)));
-    scores["Petite sœur"]=Math.max(0,Math.min(total-scores.Flo,Math.floor(raw["Petite sœur"])));
-  }else if(fallbackName==="Flo"||fallbackName==="Petite sœur"){
+    scores["Maéva"]=Math.max(0,Math.min(total-scores.Flo,Math.floor(raw["Maéva"])));
+  }else if(fallbackName==="Flo"||fallbackName==="Maéva"){
     scores[fallbackName]=Math.max(0,Math.min(total,Math.floor(fallbackPlaced||0)));
   }
   return scores;
 }
 function pzScoreDetailText(){
   return liveConnected
-    ? "Flo "+pzScores.Flo+" · Petite sœur "+pzScores["Petite sœur"]
+    ? "Flo "+pzScores.Flo+" · Maéva "+pzScores["Maéva"]
     : liveMyName+" "+pzScores[liveMyName];
 }
 function pzUpdateTime(){
@@ -4292,9 +4294,9 @@ function pzStats(){
   $("pz-bar").style.width=(pzPieces.length?pzPlaced/pzPieces.length*100:0)+"%";
   /* en solo, juste son propre compteur ; dans le salon, les deux */
   $("pz-score-flo").textContent=pzScores.Flo;
-  $("pz-score-soeur").textContent=pzScores["Petite sœur"];
+  $("pz-score-soeur").textContent=pzScores["Maéva"];
   $("pz-score-flo-wrap").hidden=!liveConnected&&liveMyName!=="Flo";
-  $("pz-score-soeur-wrap").hidden=!liveConnected&&liveMyName!=="Petite sœur";
+  $("pz-score-soeur-wrap").hidden=!liveConnected&&liveMyName!=="Maéva";
   $("pz-score-detail").textContent=pzScoreDetailText();
   pzUpdateTime();
 }
@@ -4754,7 +4756,7 @@ pzCanvas.addEventListener("pointerdown",function(ev){
 });
 /* Mon curseur/doigt part chez l'autre dès qu'il bouge sur tout le
    plateau (barre d'outils comprise, les événements y remontent),
-   pas seulement sur le canevas : Petite sœur voit Flo, Flo voit Petite sœur, en
+   pas seulement sur le canevas : Maéva voit Flo, Flo voit Maéva, en
    direct — y compris pendant qu'une pièce est déplacée, le curseur
    suit la pièce. Au doigt levé ou quand la souris sort du plateau,
    le curseur disparaît chez l'autre. */
@@ -5227,7 +5229,7 @@ function pzAddPhoto(file){
     if(!loaded.w||!loaded.h) throw new Error("unreadable");
     pzCustomSeq++;
     var entry={
-      /* même identifiant pour toutes les photos perso : si Petite sœur choisit
+      /* même identifiant pour toutes les photos perso : si Maéva choisit
          la même photo, elle obtient le même mélange que Flo */
       id:"photo-perso",
       name:pzCustomSeq===1?"Ma photo":"Ma photo "+pzCustomSeq,
@@ -5507,7 +5509,7 @@ var drawRemoteCurrent=null;    /* trait en cours de l'autre, pour le dessiner en
 var drawTimerId=null, drawStatusText="", drawNextSent=false, drawGuessPending=false;
 var drawCelebratedId="";
 
-function drawOther(name){ return name==="Flo"?"Petite sœur":"Flo"; }
+function drawOther(name){ return name==="Flo"?"Maéva":"Flo"; }
 function drawEscape(text){ return String(text==null?"":text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function drawNorm(text){
   var s=String(text==null?"":text).toLowerCase();
@@ -5572,7 +5574,7 @@ function drawPublicState(){
   return {
     id:draw.id, startedAt:draw.startedAt, round:draw.round, total:draw.total,
     drawer:draw.drawer, wordIdx:draw.wordIdx, phase:draw.phase,
-    scores:{Flo:draw.scores.Flo,"Petite sœur":draw.scores["Petite sœur"]},
+    scores:{Flo:draw.scores.Flo,"Maéva":draw.scores["Maéva"]},
     hints:draw.hints, timeLeft:draw.timeLeft,
     guesses:draw.guesses.slice(-30), strokes:draw.strokes,
     usedWords:draw.usedWords.slice(), lastResult:draw.lastResult,
@@ -5582,7 +5584,7 @@ function drawPublicState(){
 function drawCleanState(s){
   if(!s||typeof s!=="object"||typeof s.id!=="string") return null;
   if(["choose","draw","reveal","finished"].indexOf(s.phase)<0) return null;
-  if(s.drawer!=="Flo"&&s.drawer!=="Petite sœur") return null;
+  if(s.drawer!=="Flo"&&s.drawer!=="Maéva") return null;
   var total=[4,6,8].indexOf(s.total)>=0?s.total:6;
   var round=Math.max(0,Math.min(total-1,Math.floor(s.round||0)));
   var wordIdx=(typeof s.wordIdx==="number"&&s.wordIdx>=0&&s.wordIdx<DRAW_WORDS.length)
@@ -5613,7 +5615,7 @@ function drawCleanState(s){
   function cleanGuesses(list){
     if(!Array.isArray(list)) return [];
     return list.slice(-30).filter(function(g){
-      return g&&(g.name==="Flo"||g.name==="Petite sœur")&&typeof g.text==="string";
+      return g&&(g.name==="Flo"||g.name==="Maéva")&&typeof g.text==="string";
     }).map(function(g){
       return {name:g.name,text:g.text.slice(0,40),
               kind:["guess","close","correct"].indexOf(g.kind)>=0?g.kind:"guess"};
@@ -5624,7 +5626,7 @@ function drawCleanState(s){
     drawer:s.drawer, wordIdx:wordIdx, phase:s.phase,
     scores:{
       Flo:Math.max(0,Math.min(999,Math.floor((s.scores||{}).Flo||0))),
-      "Petite sœur":Math.max(0,Math.min(999,Math.floor((s.scores||{})["Petite sœur"]||0)))
+      "Maéva":Math.max(0,Math.min(999,Math.floor((s.scores||{})["Maéva"]||0)))
     },
     hints:Math.max(0,Math.min(3,Math.floor(s.hints||0))),
     timeLeft:Math.max(0,Math.min(DRAW_TIME,Math.floor(
@@ -5798,7 +5800,7 @@ function drawStart(total){
     id:"draw-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1000000).toString(36),
     startedAt:Date.now(), round:0, total:[4,6,8].indexOf(total)>=0?total:6,
     drawer:liveMyName, wordIdx:-1, phase:"choose",
-    scores:{Flo:0,"Petite sœur":0}, hints:0, timeLeft:DRAW_TIME,
+    scores:{Flo:0,"Maéva":0}, hints:0, timeLeft:DRAW_TIME,
     guesses:[], strokes:[], usedWords:[], lastResult:null, history:[]
   };
   drawFree=false; drawOptions=[]; drawOptionsKey="";
@@ -5976,7 +5978,7 @@ function drawRender(){
   $("draw-scores").hidden=!draw;
   if(draw){
     $("draw-score-flo").textContent=draw.scores.Flo;
-    $("draw-score-soeur").textContent=draw.scores["Petite sœur"];
+    $("draw-score-soeur").textContent=draw.scores["Maéva"];
   }
   var inGame=!!draw||drawFree;
   $("draw-lobby").hidden=inGame;
@@ -6073,12 +6075,12 @@ function drawRender(){
     drawRenderStatus();
   }
   if(finished){
-    var flo=draw.scores.Flo, soeur=draw.scores["Petite sœur"], headline, sub;
+    var flo=draw.scores.Flo, soeur=draw.scores["Maéva"], headline, sub;
     if(flo===soeur){
       headline="Égalité parfaite ! 🎆";
       sub="Autant de points chacun : vous vous connaissez par cœur, même en dessin.";
     }else{
-      var winner=flo>soeur?"Flo":"Petite sœur";
+      var winner=flo>soeur?"Flo":"Maéva";
       headline=winner+" gagne la partie ! 🎉";
       sub=winner+" a l’œil — ou le crayon — le plus affûté cette fois. Revanche ?";
     }
@@ -6087,7 +6089,7 @@ function drawRender(){
       +"<h3>"+drawEscape(headline)+"</h3><p>"+drawEscape(sub)+"</p>"
       +'<div class="draw-final-scores">'
       +'<div class="draw-final-score flo"><b>'+flo+'</b><span>points pour Flo</span></div>'
-      +'<div class="draw-final-score soeur"><b>'+soeur+'</b><span>points pour sa petite sœur</span></div></div>'
+      +'<div class="draw-final-score soeur"><b>'+soeur+'</b><span>points pour Maéva</span></div></div>'
       +'<div class="draw-actions">'
       +'<button type="button" class="btn" data-draw-action="replay">Rejouer une partie</button>'
       +'<button type="button" class="btn ghost" data-draw-action="lobby">Choisir une autre longueur</button></div>'
@@ -6182,7 +6184,7 @@ function drawHandleData(data){
     return;
   }
   if(data.type==="draw-guess"){
-    var name=data.name==="Petite sœur"?"Petite sœur":data.name==="Flo"?"Flo":null;
+    var name=data.name==="Maéva"?"Maéva":data.name==="Flo"?"Flo":null;
     if(!name||name===liveMyName||data.round!==draw.round||draw.phase!=="draw") return;
     if(typeof data.text!=="string"||!data.text.trim()) return;
     var verdict=drawCheckGuess(data.text,draw.wordIdx);
@@ -6459,7 +6461,7 @@ $("menu-sound").addEventListener("click",function(){ setSound(!soundOn); });
    comme les autres jeux : chaque coup envoie l'état complet de la
    manche (grille, tour, scores) avec un numéro de révision, et
    l'autre écran l'applique. Flo joue en turquoise (✕ au Morpion,
-   jetons turquoise au Puissance 4), Petite sœur en rose/corail (○ et
+   jetons turquoise au Puissance 4), Maéva en rose/corail (○ et
    jetons corail). Les scores et la manche en cours sont gardés sur
    l'appareil ; à la connexion, la partie de celui qui a créé la
    salle gagne si les deux avaient commencé chacun de leur côté.
@@ -6476,7 +6478,7 @@ var duelNotice={morpion:"",puissance:""};
 var duelArmed={morpion:"",puissance:""};
 var duelArmedTimer=null;
 var duelCelebrated={morpion:"",puissance:""};
-function duelOther(name){ return name==="Flo"?"Petite sœur":"Flo"; }
+function duelOther(name){ return name==="Flo"?"Maéva":"Flo"; }
 function duelSymbol(game,name){
   if(game==="morpion") return name==="Flo"?"✕":"○";
   return name==="Flo"?"●":"●";
@@ -6491,7 +6493,7 @@ function duelFresh(game,scores,round,starter){
     id:duelNewId(), rev:0, board:board,
     starter:starter||"Flo", turn:starter||"Flo",
     round:round||1,
-    scores:scores?{Flo:scores.Flo,"Petite sœur":scores["Petite sœur"],draws:scores.draws}:{Flo:0,"Petite sœur":0,draws:0},
+    scores:scores?{Flo:scores.Flo,"Maéva":scores["Maéva"],draws:scores.draws}:{Flo:0,"Maéva":0,draws:0},
     last:-1, lastBy:""
   };
 }
@@ -6529,14 +6531,14 @@ function duelSanitize(game,data){
   var cfg=DUEL_GAMES[game];
   if(!cfg||!data||typeof data!=="object") return null;
   if(!Array.isArray(data.board)||data.board.length!==cfg.cols*cfg.rows) return null;
-  var board=[], counts={Flo:0,"Petite sœur":0}, i, x, y;
+  var board=[], counts={Flo:0,"Maéva":0}, i, x, y;
   for(i=0;i<data.board.length;i++){
     var v=data.board[i];
-    if(v!==""&&v!=="Flo"&&v!=="Petite sœur") return null;
+    if(v!==""&&v!=="Flo"&&v!=="Maéva") return null;
     board.push(v);
     if(v) counts[v]++;
   }
-  var starter=(data.starter==="Petite sœur")?"Petite sœur":"Flo";
+  var starter=(data.starter==="Maéva")?"Maéva":"Flo";
   var other=duelOther(starter);
   /* Celui qui commence a joué autant ou une fois de plus que l'autre. */
   if(counts[starter]!==counts[other]&&counts[starter]!==counts[other]+1) return null;
@@ -6555,13 +6557,13 @@ function duelSanitize(game,data){
     id:(typeof data.id==="string"&&data.id)?data.id.slice(0,60):duelNewId(),
     rev:Math.max(0,Math.floor(data.rev||0)),
     board:board, starter:starter,
-    turn:(data.turn==="Petite sœur")?"Petite sœur":"Flo",
+    turn:(data.turn==="Maéva")?"Maéva":"Flo",
     round:Math.max(1,Math.min(9999,Math.floor(data.round||1))),
-    scores:{Flo:duelClampScore(scores.Flo),"Petite sœur":duelClampScore(scores["Petite sœur"]),
+    scores:{Flo:duelClampScore(scores.Flo),"Maéva":duelClampScore(scores["Maéva"]),
             draws:duelClampScore(scores.draws)},
     last:(typeof data.last==="number"&&data.last>=0&&data.last<board.length
           &&board[Math.floor(data.last)])?Math.floor(data.last):-1,
-    lastBy:(data.lastBy==="Flo"||data.lastBy==="Petite sœur")?data.lastBy:""
+    lastBy:(data.lastBy==="Flo"||data.lastBy==="Maéva")?data.lastBy:""
   };
   if(!duelResult(game,st))
     st.turn=(counts[starter]===counts[other])?starter:other;
@@ -6692,7 +6694,7 @@ function duelResetScores(game){
     duelArm(game,"scores");
     return;
   }
-  st.scores={Flo:0,"Petite sœur":0,draws:0};
+  st.scores={Flo:0,"Maéva":0,draws:0};
   duelNotice[game]="Scores remis à zéro. Que le meilleur gagne !";
   duelDisarm();
   duelTouch(game);
@@ -6822,7 +6824,7 @@ function duelRenderOne(game){
     +'<p class="duel-subtitle">'+cfg.subtitle+"</p></div>"
     +'<div class="duel-scores" aria-label="Scores">'
     +'<span class="duel-score flo"><span class="duel-sym-flo">'+duelSymbol(game,"Flo")+'</span> Flo <b>'+st.scores.Flo+"</b></span>"
-    +'<span class="duel-score soeur"><span class="duel-sym-soeur">'+duelSymbol(game,"Petite sœur")+'</span> Petite sœur <b>'+st.scores["Petite sœur"]+"</b></span>"
+    +'<span class="duel-score soeur"><span class="duel-sym-soeur">'+duelSymbol(game,"Maéva")+'</span> Maéva <b>'+st.scores["Maéva"]+"</b></span>"
     +'<span class="duel-score draws">Nuls <b>'+st.scores.draws+"</b></span>"
     +"</div></div>"
     +'<p class="duel-presence'+(liveConnected?" online":"")+'">'+presence+"</p>"
@@ -6863,49 +6865,66 @@ duelRender();
 
 
 /* ================= TROU NOIR : AVALE TOUT POUR GROSSIR =================
-   Inspiré des jeux de trou qui avale tout : on déplace un trou noir
-   sur une grande carte de fête, il avale les objets plus petits que
-   lui pour grossir (bonbons, ballons, peluches, sapins, voitures,
-   maisons, immeubles), avec un score et un temps limité.
+   Inspiré des jeux de trou qui avale tout (hole.io) : on déplace un
+   trou noir bien noir, au bord coloré épais (turquoise pour Flo,
+   rose pour Maéva), sur une grande carte de fête. Il avale les
+   objets plus petits que lui pour grossir : bonbons, étoiles,
+   cupcakes, ballons, cadeaux, fleurs, peluches, chaises, tables,
+   bonhommes de neige, sapins, lampadaires, voitures, camions,
+   maisons, immeubles et tour de l'horloge, avec un score et un
+   temps limité. Les objets sont dessinés en formes vectorielles
+   nettes (pas d'emojis agrandis, qui devenaient flous) : ils restent
+   nets à tous les zooms de la caméra, en plusieurs couleurs.
    Seul ou à deux dans le salon : la carte est générée à partir d'une
-   graine partagée, donc Flo et sa petite sœur voient exactement les
-   mêmes objets. Chacun déplace son trou (turquoise pour Flo, rose
-   pour sa petite sœur), les objets avalés et les positions passent
-   en direct d'un écran à l'autre. Contrôles simples : glisser le
-   doigt ou la souris sur la carte, ou les flèches du clavier.
-   Léger sur téléphone : un seul canevas, résolution plafonnée, la
-   boucle s'arrête dès qu'on quitte le jeu. */
+   graine partagée, donc Flo et Maéva voient exactement les mêmes
+   objets. Les objets avalés et les positions passent en direct d'un
+   écran à l'autre. Contrôles simples : glisser le doigt ou la
+   souris sur la carte, ou les flèches du clavier.
+   Léger sur téléphone : un seul canevas en haute résolution
+   plafonnée, seuls les objets visibles sont dessinés, la boucle
+   s'arrête dès qu'on quitte le jeu. */
 var HOLE_WORLD=2600;
 var HOLE_TYPES=[
-  {e:"🍬",r:13,pts:1,n:112,label:"les bonbons"},
-  {e:"🎈",r:17,pts:2,n:82,label:"les ballons"},
-  {e:"🧸",r:20,pts:3,n:56,label:"les peluches"},
-  {e:"🌲",r:27,pts:5,n:54,label:"les sapins"},
-  {e:"🚗",r:36,pts:9,n:40,label:"les voitures"},
-  {e:"🏠",r:52,pts:18,n:26,label:"les maisons"},
-  {e:"🏢",r:74,pts:35,n:14,label:"les immeubles"}
+  {kind:"candy",  e:"🍬",r:11, pts:1,  n:78,label:"les bonbons"},
+  {kind:"star",   e:"⭐",r:13, pts:1,  n:58,label:"les étoiles"},
+  {kind:"cupcake",e:"🧁",r:15, pts:2,  n:50,label:"les cupcakes"},
+  {kind:"balloon",e:"🎈",r:17, pts:2,  n:46,label:"les ballons"},
+  {kind:"gift",   e:"🎁",r:19, pts:3,  n:40,label:"les cadeaux"},
+  {kind:"flower", e:"🌸",r:21, pts:4,  n:34,label:"les fleurs"},
+  {kind:"teddy",  e:"🧸",r:23, pts:5,  n:30,label:"les peluches"},
+  {kind:"chair",  e:"🪑",r:27, pts:7,  n:26,label:"les chaises"},
+  {kind:"table",  e:"⛱️",r:32, pts:9,  n:22,label:"les tables"},
+  {kind:"snowman",e:"⛄",r:36, pts:12, n:18,label:"les bonhommes de neige"},
+  {kind:"pine",   e:"🌲",r:41, pts:15, n:20,label:"les sapins"},
+  {kind:"lamp",   e:"💡",r:47, pts:20, n:16,label:"les lampadaires"},
+  {kind:"car",    e:"🚗",r:55, pts:28, n:16,label:"les voitures"},
+  {kind:"truck",  e:"🚚",r:67, pts:40, n:12,label:"les camions"},
+  {kind:"house",  e:"🏠",r:81, pts:60, n:10,label:"les maisons"},
+  {kind:"building",e:"🏢",r:98,pts:90, n:7, label:"les immeubles"},
+  {kind:"tower",  e:"🕰️",r:118,pts:140,n:4, label:"la tour de l’horloge"}
 ];
 var hole=null;
 var holeDurationChoice=90;
 var holeRaf=null, holeLastT=0, holeLastSent=0, holeBannerTimer=null;
 var holeInput={active:false,ox:0,oy:0,x:0,y:0};
 var holeKeys={};
-var holeAnims=[], holePopups=[];
-function holeOther(name){ return name==="Flo"?"Petite sœur":"Flo"; }
+var holeAnims=[], holePopups=[], holePulses=[];
+var holeDpr=1;
+function holeOther(name){ return name==="Flo"?"Maéva":"Flo"; }
 function holeSpawn(name){
   return name==="Flo"?{x:650,y:1300}:{x:1950,y:1300};
 }
 function holeColor(name){ return name==="Flo"?"#2dd4bf":"#ff5c8a"; }
 function holeGen(seed){
   var rand=rng(seed), objects=[], dots=[], i, t, tries, x, y, ok, j;
-  for(t=0;t<HOLE_TYPES.length;t++){
+  for(t=HOLE_TYPES.length-1;t>=0;t--){
     for(i=0;i<HOLE_TYPES[t].n;i++){
       var placed=null;
       for(tries=0;tries<46&&!placed;tries++){
         x=90+rand()*(HOLE_WORLD-180);
         y=90+rand()*(HOLE_WORLD-180);
         ok=true;
-        var spawns=[holeSpawn("Flo"),holeSpawn("Petite sœur")];
+        var spawns=[holeSpawn("Flo"),holeSpawn("Maéva")];
         for(j=0;j<spawns.length;j++){
           var dx=x-spawns[j].x, dy=y-spawns[j].y;
           if(dx*dx+dy*dy<135*135){ ok=false; break; }
@@ -6915,14 +6934,23 @@ function holeGen(seed){
           var o=objects[j], ddx=x-o.x, ddy=y-o.y, min=(o.r+HOLE_TYPES[t].r)*0.92;
           if(ddx*ddx+ddy*ddy<min*min){ ok=false; break; }
         }
-        if(ok) placed={id:objects.length,e:HOLE_TYPES[t].e,r:HOLE_TYPES[t].r,
-          pts:HOLE_TYPES[t].pts,tier:t,x:x,y:y,eaten:false};
+        if(ok){
+          var kind=HOLE_TYPES[t].kind, rot;
+          if(kind==="car"||kind==="truck")
+            rot=(rand()<0.5?0:Math.PI/2)+(rand()-0.5)*0.22;
+          else if(kind==="candy"||kind==="star"||kind==="flower")
+            rot=rand()*6.283;
+          else rot=(rand()-0.5)*0.12;
+          placed={id:objects.length,kind:kind,e:HOLE_TYPES[t].e,
+            r:HOLE_TYPES[t].r,pts:HOLE_TYPES[t].pts,tier:t,x:x,y:y,
+            v:Math.floor(rand()*5),rot:rot,eaten:false};
+        }
       }
       if(placed) objects.push(placed);
     }
   }
   var colors=["#f5c04e","#ff5c8a","#2dd4bf","#7cc7ff","#a78bfa"];
-  for(i=0;i<260;i++){
+  for(i=0;i<340;i++){
     dots.push({x:rand()*HOLE_WORLD,y:rand()*HOLE_WORLD,
       c:colors[Math.floor(rand()*colors.length)],r:2+rand()*3});
   }
@@ -6943,7 +6971,7 @@ function holeRender(){
   }else{
     presence.className="hole-presence";
     presence.textContent="Tu peux jouer tout seul dès maintenant, ou inviter "
-      +(liveMyName==="Flo"?"ta petite sœur":"Flo")
+      +(liveMyName==="Flo"?"Maéva":"Flo")
       +" avec le salon « Jouer ensemble » en haut de la page pour faire la course à deux 🎆";
   }
   $("hole-start").textContent=liveConnected?"🕳️ Commencer à deux !":"🕳️ Commencer la partie";
@@ -6962,7 +6990,7 @@ function holeHud(){
   $("hole-timer-pill").classList.toggle("urgent",remain<=10&&hole.phase==="playing");
   $("hole-hud-score").textContent=hole.me.score;
   $("hole-hud-count").textContent=hole.me.count;
-  var pct=Math.round(Math.min(100,Math.max(4,(hole.me.r-24)/(150-24)*100)));
+  var pct=Math.round(Math.min(100,Math.max(4,(hole.me.r-24)/(165-24)*100)));
   $("hole-sizebar").style.width=pct+"%";
   $("hole-sizebar-wrap").setAttribute("aria-valuenow",String(pct));
   holeRender();
@@ -6984,14 +7012,14 @@ function holeStartLocal(seed,duration,startAt,duo,eatenIds){
     me:{x:spawn.x,y:spawn.y,r:24,score:0,count:0,tier:2},
     remote:duo?{x:otherSpawn.x,y:otherSpawn.y,dx:otherSpawn.x,dy:otherSpawn.y,
       r:24,score:0,count:0,seen:false}:null};
-  holeAnims=[]; holePopups=[];
+  holeAnims=[]; holePopups=[]; holePulses=[];
   holeInput.active=false; holeKeys={};
   $("hole-lobby").hidden=true;
   $("hole-finished").hidden=true;
   $("hole-game").hidden=false;
   $("hole-status").textContent=duo
     ? "C’est parti ! Avale plus que "+holeOther(liveMyName)+" 🎆"
-    : "C’est parti ! Commence par les bonbons 🍬 et les ballons 🎈";
+    : "C’est parti ! Commence par les bonbons 🍬, les étoiles ⭐ et les cupcakes 🧁";
   holeBanner("🎆 Prêt ? Avale tout !");
   hole.sorted=hole.objects.slice().sort(function(a,b){ return a.r-b.r; });
   holeResize();
@@ -7038,14 +7066,14 @@ function holeFinish(broadcast){
     title="Partie terminée, "+liveMyName+" !";
     sub="Tu as avalé "+me.count+" objet"+(me.count>1?"s":"")
       +(me.count===0?". La prochaine partie sera la bonne, commence par les bonbons 🍬 !"
-        :" et ton trou noir est devenu "+(me.r>=74?"géant 🏢":me.r>=52?"énorme 🏠":me.r>=36?"très gros 🚗":"bien gros ⭐")+".");
+        :" et ton trou noir est devenu "+(me.r>=118?"géant 🕰️":me.r>=98?"géant 🏢":me.r>=81?"énorme 🏠":me.r>=55?"très gros 🚗":"bien gros ⭐")+".");
   }
   var scoresHtml;
   if(hole.duo&&remote){
     var flo=liveMyName==="Flo"?me:remote, soeur=liveMyName==="Flo"?remote:me;
     scoresHtml='<div class="hole-final-scores">'
       +'<div class="hole-final-score flo"><b>'+flo.score+'</b><span>points pour Flo</span></div>'
-      +'<div class="hole-final-score soeur"><b>'+soeur.score+'</b><span>points pour sa petite sœur</span></div></div>';
+      +'<div class="hole-final-score soeur"><b>'+soeur.score+'</b><span>points pour Maéva</span></div></div>';
   }else{
     scoresHtml='<div class="hole-final-scores solo">'
       +'<div class="hole-final-score '+(liveMyName==="Flo"?"flo":"soeur")+'"><b>'+me.score+'</b><span>points · '+me.count+' objets avalés</span></div></div>';
@@ -7077,17 +7105,18 @@ function holeFinish(broadcast){
 function holeEat(obj,byMe){
   if(obj.eaten) return;
   obj.eaten=true;
-  var who=byMe?hole.me:hole.remote;
-  holeAnims.push({e:obj.e,x:obj.x,y:obj.y,r:obj.r,t:0,byMe:byMe});
+  holeAnims.push({kind:obj.kind,v:obj.v,rot:obj.rot,x:obj.x,y:obj.y,
+    r:obj.r,t:0,byMe:byMe});
+  holePulses.push({t:0,byMe:byMe});
   if(byMe){
     var before=hole.me.r;
     hole.me.score+=obj.pts;
     hole.me.count++;
-    hole.me.r=Math.min(150,Math.sqrt(hole.me.r*hole.me.r+obj.r*obj.r*0.16));
+    hole.me.r=Math.min(165,Math.sqrt(hole.me.r*hole.me.r+obj.r*obj.r*0.20));
     holePopups.push({x:obj.x,y:obj.y-obj.r,text:"+"+obj.pts,t:0});
     beep(520+Math.min(700,obj.pts*26),0.09,0,0.10);
     for(var t=0;t<HOLE_TYPES.length;t++){
-      if(before<HOLE_TYPES[t].r/1.02&&hole.me.r>=HOLE_TYPES[t].r/1.02&&t>=3){
+      if(before<HOLE_TYPES[t].r/1.02&&hole.me.r>=HOLE_TYPES[t].r/1.02&&t>=7){
         holeBanner("🎉 Tu peux avaler "+HOLE_TYPES[t].label+" "+HOLE_TYPES[t].e+" !");
         beep(880,0.14); beep(1175,0.18,0.1);
       }
@@ -7153,44 +7182,359 @@ function holeStep(dt){
 function holeResize(){
   var canvas=$("hole-canvas");
   if(!canvas||!canvas.clientWidth) return;
-  var dpr=Math.min(window.devicePixelRatio||1,1.5);
-  canvas.width=Math.round(canvas.clientWidth*dpr);
-  canvas.height=Math.round(canvas.clientHeight*dpr);
+  /* Dessin vectoriel en haute résolution : net sur téléphone comme
+     sur grand écran, sans dépasser environ 2,6 millions de pixels
+     pour garder le jeu fluide. */
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var px=canvas.clientWidth*canvas.clientHeight*dpr*dpr;
+  if(px>2600000) dpr*=Math.sqrt(2600000/px);
+  holeDpr=Math.max(1,dpr);
+  canvas.width=Math.round(canvas.clientWidth*holeDpr);
+  canvas.height=Math.round(canvas.clientHeight*holeDpr);
 }
+/* Objets dessinés en formes vectorielles nettes, en plusieurs couleurs :
+   ils restent nets à tous les zooms, contrairement aux emojis agrandis. */
+var HOLE_COLORS={
+  candy:[["#ff4d7e","#ffe3ee"],["#14b8a6","#d9fbf3"],["#f59e0b","#fff0d2"],
+         ["#8b5cf6","#ece4ff"],["#0ea5e9","#dcf2fe"]],
+  star:[["#f5c04e","#fff3d6"],["#ff5c8a","#ffe3ee"],["#2dd4bf","#d9fbf3"],
+        ["#a78bfa","#ece4ff"],["#7cc7ff","#e2f2ff"]],
+  cupcake:[["#ff8fb5","#8b5cf6"],["#fff7e8","#ff5c8a"],["#a7e8d5","#f59e0b"],
+           ["#c4b5fd","#0ea5e9"],["#ffd166","#e83e7a"]],
+  balloon:[["#ff4d7e","#ffb3c9"],["#38bdf8","#bae6fd"],["#f5c04e","#ffe9b0"],
+           ["#8b5cf6","#d6c8ff"],["#2dd4bf","#a7f0e2"]],
+  gift:[["#e83e7a","#f5c04e"],["#2563eb","#ff8fb5"],["#059669","#fde68a"],
+        ["#8b5cf6","#2dd4bf"],["#f97316","#fff7e8"]],
+  flower:[["#ff8fb5","#f5c04e"],["#ffffff","#ff5c8a"],["#c4b5fd","#fff3d6"],
+          ["#ffb3c9","#e83e7a"],["#93c5fd","#fde68a"]],
+  teddy:[["#b07a45","#f3ddba"],["#8a5a33","#ecd2ab"],["#d9a05b","#fbeed3"],
+         ["#a9714b","#f3ddba"],["#c98d54","#f7e3c2"]],
+  chair:[["#b07a45","#ff5c8a"],["#8a5a33","#2dd4bf"],["#d9a05b","#8b5cf6"],
+         ["#9c6642","#f5c04e"],["#7c4a2d","#38bdf8"]],
+  table:[["#ff5c8a","#fff7e8"],["#38bdf8","#fff7e8"],["#f5c04e","#e83e7a"],
+         ["#2dd4bf","#fff7e8"],["#8b5cf6","#ffd166"]],
+  snowman:[["#e83e7a","#24357a"],["#0ea5e9","#7c2d4e"],["#059669","#5b3a29"],
+           ["#8b5cf6","#24357a"],["#f97316","#14532d"]],
+  pine:[["#1e9e6a","#ff5c8a"],["#178a5c","#f5c04e"],["#27ae72","#7cc7ff"],
+        ["#147a52","#ffb3c9"],["#1e9e6a","#ffd166"]],
+  lamp:[["#24357a","#ffe9a8"],["#14532d","#ffe9a8"],["#7c2d4e","#fff3d6"],
+        ["#1f3a5f","#ffe9a8"],["#5b3a29","#fff3d6"]],
+  car:[["#ef4444","#bae6fd"],["#2563eb","#dbeafe"],["#f5c04e","#fff3d6"],
+       ["#14b8a6","#d9fbf3"],["#ec4899","#ffe3ee"]],
+  truck:[["#fff7e8","#2563eb"],["#fde68a","#e83e7a"],["#d9fbf3","#059669"],
+         ["#e2f2ff","#f97316"],["#ffe3ee","#8b5cf6"]],
+  house:[["#fff1d6","#e05252"],["#ffe3ee","#8b5cf6"],["#dcf2fe","#2563eb"],
+         ["#fef3c7","#059669"],["#f3ddba","#b45309"]],
+  building:[["#7cc7ff","#24357a"],["#ffb3c9","#7c2d4e"],["#a7e8d5","#14532d"],
+            ["#ffd166","#92400e"],["#c4b5fd","#3b2a6e"]],
+  tower:[["#f3ddba","#e05252"],["#ffe9d2","#2563eb"],["#fbeed3","#059669"],
+         ["#f3ddba","#8b5cf6"],["#fff1d6","#b45309"]]
+};
+function holeRR(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+}
+function holeShape(ctx,fill,stroke,lw){
+  if(fill){ ctx.fillStyle=fill; ctx.fill(); }
+  if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=lw; ctx.stroke(); }
+}
+function holeCirc(ctx,x,y,r,fill,stroke,lw){
+  ctx.beginPath(); ctx.arc(x,y,r,0,6.283); holeShape(ctx,fill,stroke,lw);
+}
+function holeEll(ctx,x,y,rx,ry,rot,fill,stroke,lw){
+  ctx.beginPath(); ctx.ellipse(x,y,rx,ry,rot||0,0,6.283);
+  holeShape(ctx,fill,stroke,lw);
+}
+function holePoly(ctx,pts,fill,stroke,lw){
+  ctx.beginPath();
+  ctx.moveTo(pts[0],pts[1]);
+  for(var i=2;i<pts.length;i+=2) ctx.lineTo(pts[i],pts[i+1]);
+  ctx.closePath(); holeShape(ctx,fill,stroke,lw);
+}
+function holeLine(ctx,x1,y1,x2,y2,color,lw){
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+  ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.stroke();
+}
+function holeStarPts(cx,cy,r,rot){
+  var pts=[];
+  for(var i=0;i<10;i++){
+    var a=rot-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.48:r;
+    pts.push(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);
+  }
+  return pts;
+}
+function holeDrawObject(ctx,kind,v,r,x,y,rot,shadow){
+  var pal=HOLE_COLORS[kind]||HOLE_COLORS.candy;
+  var p=pal[((v%pal.length)+pal.length)%pal.length];
+  var u=r, ink="rgba(18,24,58,.92)", lw=Math.max(1.6,u*0.085), i;
+  ctx.save();
+  ctx.translate(x,y); ctx.rotate(rot||0);
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  if(shadow) holeEll(ctx,0,u*0.86,u*0.82,u*0.24,0,"rgba(5,8,28,.32)",null,0);
+  if(kind==="candy"){
+    holePoly(ctx,[-u,-0.48*u,-0.42*u,0,-u,0.48*u],p[1],ink,lw);
+    holePoly(ctx,[u,-0.48*u,0.42*u,0,u,0.48*u],p[1],ink,lw);
+    holeLine(ctx,-0.88*u,-0.3*u,-0.58*u,0,p[0],lw);
+    holeLine(ctx,0.88*u,-0.3*u,0.58*u,0,p[0],lw);
+    holeEll(ctx,0,0,0.64*u,0.54*u,0,p[0],ink,lw);
+    holeEll(ctx,-0.14*u,-0.1*u,0.34*u,0.22*u,-0.5,p[1],null,0);
+    holeCirc(ctx,0.2*u,0.18*u,0.09*u,"#ffffff",null,0);
+  }else if(kind==="star"){
+    holePoly(ctx,holeStarPts(0,0,u,0),p[0],ink,lw);
+    holePoly(ctx,holeStarPts(0,0,u*0.55,0),p[1],null,0);
+    holeCirc(ctx,0,0,0.13*u,p[0],ink,lw*0.7);
+  }else if(kind==="cupcake"){
+    holePoly(ctx,[-0.62*u,0.02*u,0.62*u,0.02*u,0.44*u,0.94*u,-0.44*u,0.94*u],p[1],ink,lw);
+    for(i=-1;i<=1;i++)
+      holeLine(ctx,i*0.34*u,0.1*u,i*0.26*u,0.86*u,"rgba(255,255,255,.65)",lw*0.9);
+    holeCirc(ctx,-0.44*u,-0.14*u,0.38*u,p[0],ink,lw*0.8);
+    holeCirc(ctx,0.44*u,-0.14*u,0.38*u,p[0],ink,lw*0.8);
+    holeCirc(ctx,0,-0.42*u,0.46*u,p[0],ink,lw*0.8);
+    holeCirc(ctx,0,-0.74*u,0.28*u,p[0],ink,lw*0.8);
+    holeCirc(ctx,0,-0.98*u,0.16*u,"#e11d48",ink,lw*0.7);
+    holeCirc(ctx,-0.05*u,-1.03*u,0.05*u,"#ffffff",null,0);
+  }else if(kind==="balloon"){
+    ctx.beginPath();
+    ctx.moveTo(0,0.66*u);
+    ctx.quadraticCurveTo(-0.3*u,0.86*u,0.14*u,1.08*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.8; ctx.stroke();
+    holePoly(ctx,[-0.14*u,0.52*u,0.14*u,0.52*u,0,0.72*u],p[0],ink,lw*0.8);
+    holeEll(ctx,0,-0.2*u,0.72*u,0.86*u,0,p[0],ink,lw);
+    holeEll(ctx,-0.28*u,-0.5*u,0.16*u,0.3*u,-0.4,"rgba(255,255,255,.8)",null,0);
+    ctx.beginPath();
+    ctx.ellipse(0,-0.2*u,0.72*u,0.86*u,0,0.5,2.2);
+    ctx.strokeStyle=p[1]; ctx.lineWidth=lw*1.1; ctx.stroke();
+  }else if(kind==="gift"){
+    holeRR(ctx,-0.78*u,-0.28*u,1.56*u,1.22*u,0.1*u); holeShape(ctx,p[0],ink,lw);
+    holeRR(ctx,-0.9*u,-0.62*u,1.8*u,0.38*u,0.1*u); holeShape(ctx,p[0],ink,lw);
+    ctx.fillStyle=p[1];
+    ctx.fillRect(-0.15*u,-0.62*u,0.3*u,1.56*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.7;
+    ctx.strokeRect(-0.15*u,-0.62*u,0.3*u,1.56*u);
+    holeEll(ctx,-0.36*u,-0.8*u,0.36*u,0.2*u,-0.55,p[1],ink,lw*0.8);
+    holeEll(ctx,0.36*u,-0.8*u,0.36*u,0.2*u,0.55,p[1],ink,lw*0.8);
+    holeCirc(ctx,0,-0.72*u,0.13*u,p[1],ink,lw*0.8);
+  }else if(kind==="flower"){
+    holeLine(ctx,0,0.2*u,0,0.98*u,"#1e9e6a",lw*1.5);
+    holeEll(ctx,0.3*u,0.72*u,0.34*u,0.16*u,-0.5,"#27ae72",ink,lw*0.7);
+    for(i=0;i<6;i++){
+      var a=i*Math.PI/3;
+      holeCirc(ctx,Math.cos(a)*0.52*u,-0.25*u+Math.sin(a)*0.52*u,0.42*u,p[0],ink,lw*0.8);
+    }
+    holeCirc(ctx,0,-0.25*u,0.37*u,p[1],ink,lw*0.8);
+    holeCirc(ctx,-0.12*u,-0.34*u,0.06*u,ink,null,0);
+    holeCirc(ctx,0.13*u,-0.2*u,0.06*u,ink,null,0);
+    holeCirc(ctx,0,-0.12*u,0.06*u,ink,null,0);
+  }else if(kind==="teddy"){
+    holeCirc(ctx,-0.56*u,-0.66*u,0.3*u,p[0],ink,lw);
+    holeCirc(ctx,0.56*u,-0.66*u,0.3*u,p[0],ink,lw);
+    holeCirc(ctx,-0.56*u,-0.66*u,0.15*u,p[1],null,0);
+    holeCirc(ctx,0.56*u,-0.66*u,0.15*u,p[1],null,0);
+    holeEll(ctx,-0.68*u,0.34*u,0.24*u,0.42*u,0.5,p[0],ink,lw);
+    holeEll(ctx,0.68*u,0.34*u,0.24*u,0.42*u,-0.5,p[0],ink,lw);
+    holeEll(ctx,0,0.48*u,0.62*u,0.56*u,0,p[0],ink,lw);
+    holeEll(ctx,0,0.56*u,0.38*u,0.38*u,0,p[1],null,0);
+    holeCirc(ctx,0,-0.36*u,0.64*u,p[0],ink,lw);
+    holeEll(ctx,0,-0.16*u,0.35*u,0.25*u,0,p[1],null,0);
+    holeEll(ctx,0,-0.26*u,0.13*u,0.09*u,0,"#5b3a29",null,0);
+    holeCirc(ctx,-0.24*u,-0.48*u,0.07*u,"#2b1a12",null,0);
+    holeCirc(ctx,0.24*u,-0.48*u,0.07*u,"#2b1a12",null,0);
+    holePoly(ctx,[-0.3*u,0.1*u,0,0.24*u,-0.3*u,0.38*u],"#e83e7a",ink,lw*0.6);
+    holePoly(ctx,[0.3*u,0.1*u,0,0.24*u,0.3*u,0.38*u],"#e83e7a",ink,lw*0.6);
+  }else if(kind==="chair"){
+    holeRR(ctx,-0.64*u,-0.98*u,1.28*u,1.04*u,0.16*u); holeShape(ctx,p[0],ink,lw);
+    for(i=-1;i<=1;i++){
+      holeRR(ctx,i*0.38*u-0.11*u,-0.84*u,0.22*u,0.76*u,0.09*u);
+      holeShape(ctx,"rgba(255,247,232,.85)",null,0);
+    }
+    holeRR(ctx,-0.8*u,0.02*u,1.6*u,0.3*u,0.12*u); holeShape(ctx,p[1],ink,lw);
+    ctx.fillStyle=p[0];
+    ctx.fillRect(-0.68*u,0.32*u,0.17*u,0.66*u);
+    ctx.fillRect(0.51*u,0.32*u,0.17*u,0.66*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.7;
+    ctx.strokeRect(-0.68*u,0.32*u,0.17*u,0.66*u);
+    ctx.strokeRect(0.51*u,0.32*u,0.17*u,0.66*u);
+    holeLine(ctx,-0.6*u,0.72*u,0.6*u,0.72*u,p[0],lw*1.1);
+  }else if(kind==="table"){
+    for(i=0;i<4;i++){
+      var a1=Math.PI+i*Math.PI/4, a2=a1+Math.PI/4;
+      holePoly(ctx,[0,-0.28*u,Math.cos(a1)*0.98*u,-0.28*u+Math.sin(a1)*0.98*u,
+                    Math.cos(a2)*0.98*u,-0.28*u+Math.sin(a2)*0.98*u],
+               i%2?p[1]:p[0],ink,lw*0.8);
+    }
+    holeCirc(ctx,0,-1.3*u,0.09*u,p[0],ink,lw*0.7);
+    holeLine(ctx,0,-0.28*u,0,0.92*u,ink,lw*1.2);
+    holeEll(ctx,0,0.52*u,0.8*u,0.25*u,0,"#fff7e8",ink,lw);
+    holeEll(ctx,0,0.46*u,0.55*u,0.15*u,0,p[0],null,0);
+    holeLine(ctx,-0.34*u,0.96*u,0.34*u,0.96*u,ink,lw*1.2);
+  }else if(kind==="snowman"){
+    holeLine(ctx,-0.42*u,0.05*u,-0.95*u,-0.4*u,"#7c4a2d",lw*1.2);
+    holeLine(ctx,0.42*u,0.05*u,0.95*u,-0.4*u,"#7c4a2d",lw*1.2);
+    holeCirc(ctx,0,0.56*u,0.58*u,"#ffffff",ink,lw);
+    holeCirc(ctx,0,-0.1*u,0.45*u,"#ffffff",ink,lw);
+    holeCirc(ctx,0,-0.66*u,0.34*u,"#ffffff",ink,lw);
+    ctx.fillStyle=p[1];
+    ctx.fillRect(-0.34*u,-1.14*u,0.68*u,0.34*u);
+    ctx.fillRect(-0.48*u,-0.84*u,0.96*u,0.13*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.7;
+    ctx.strokeRect(-0.34*u,-1.14*u,0.68*u,0.34*u);
+    holeRR(ctx,-0.38*u,-0.4*u,0.76*u,0.2*u,0.09*u); holeShape(ctx,p[0],ink,lw*0.8);
+    holeRR(ctx,0.14*u,-0.24*u,0.24*u,0.44*u,0.08*u); holeShape(ctx,p[0],ink,lw*0.8);
+    holePoly(ctx,[0.02*u,-0.7*u,0.52*u,-0.6*u,0.02*u,-0.52*u],"#f97316",ink,lw*0.6);
+    holeCirc(ctx,-0.12*u,-0.76*u,0.055*u,"#2b1a12",null,0);
+    holeCirc(ctx,0.14*u,-0.76*u,0.055*u,"#2b1a12",null,0);
+    holeCirc(ctx,0,0.02*u,0.06*u,"#2b1a12",null,0);
+    holeCirc(ctx,0,0.48*u,0.06*u,"#2b1a12",null,0);
+    holeCirc(ctx,0,0.72*u,0.06*u,"#2b1a12",null,0);
+  }else if(kind==="pine"){
+    ctx.fillStyle="#7c4a2d";
+    ctx.fillRect(-0.13*u,0.62*u,0.26*u,0.36*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.7;
+    ctx.strokeRect(-0.13*u,0.62*u,0.26*u,0.36*u);
+    holePoly(ctx,[-0.88*u,0.72*u,0,-0.22*u,0.88*u,0.72*u],p[0],ink,lw);
+    holePoly(ctx,[-0.72*u,0.18*u,0,-0.68*u,0.72*u,0.18*u],p[0],ink,lw);
+    holePoly(ctx,[-0.54*u,-0.32*u,0,-1.08*u,0.54*u,-0.32*u],p[0],ink,lw);
+    var deco=[[-0.4,0.42],[0.34,0.5],[0,0.16],[-0.3,-0.14],[0.3,-0.24],[0,-0.56]];
+    for(i=0;i<deco.length;i++)
+      holeCirc(ctx,deco[i][0]*u,deco[i][1]*u,0.09*u,
+               i%2?"#f5c04e":p[1],ink,lw*0.5);
+    holePoly(ctx,holeStarPts(0,-1.14*u,0.17*u,0),"#f5c04e",ink,lw*0.6);
+  }else if(kind==="lamp"){
+    holeCirc(ctx,0,-0.72*u,0.46*u,"rgba(255,214,110,.38)",null,0);
+    ctx.fillStyle=p[0];
+    ctx.fillRect(-0.08*u,-0.42*u,0.16*u,1.34*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.7;
+    ctx.strokeRect(-0.08*u,-0.42*u,0.16*u,1.34*u);
+    holePoly(ctx,[-0.34*u,0.98*u,-0.2*u,0.72*u,0.2*u,0.72*u,0.34*u,0.98*u],p[0],ink,lw*0.8);
+    holePoly(ctx,[-0.32*u,-1.0*u,0.32*u,-1.0*u,0.23*u,-0.44*u,-0.23*u,-0.44*u],p[1],ink,lw);
+    holeLine(ctx,0,-1.0*u,0,-0.44*u,ink,lw*0.7);
+    holeLine(ctx,-0.28*u,-0.72*u,0.28*u,-0.72*u,ink,lw*0.7);
+    holePoly(ctx,[-0.44*u,-1.0*u,0,-1.3*u,0.44*u,-1.0*u],p[0],ink,lw*0.8);
+    holeCirc(ctx,0,-1.34*u,0.08*u,"#f5c04e",ink,lw*0.6);
+  }else if(kind==="car"){
+    holePoly(ctx,[-0.58*u,-0.02*u,-0.34*u,-0.6*u,0.36*u,-0.6*u,0.7*u,-0.02*u],p[0],ink,lw);
+    holePoly(ctx,[-0.42*u,-0.1*u,-0.26*u,-0.48*u,0.0,-0.48*u,0.0,-0.1*u],p[1],ink,lw*0.7);
+    holePoly(ctx,[0.1*u,-0.1*u,0.1*u,-0.48*u,0.3*u,-0.48*u,0.52*u,-0.1*u],p[1],ink,lw*0.7);
+    holeRR(ctx,-1.0*u,-0.08*u,2.0*u,0.72*u,0.3*u); holeShape(ctx,p[0],ink,lw);
+    holeLine(ctx,-0.92*u,0.34*u,0.92*u,0.34*u,"rgba(255,255,255,.75)",lw*1.1);
+    holeCirc(ctx,0.88*u,0.16*u,0.11*u,"#ffe9a8",ink,lw*0.6);
+    holeCirc(ctx,-0.9*u,0.16*u,0.09*u,"#ff8fb5",ink,lw*0.6);
+    holeLine(ctx,0.05*u,-0.02*u,0.05*u,0.56*u,ink,lw*0.7);
+    holeLine(ctx,0.18*u,0.12*u,0.42*u,0.12*u,ink,lw*0.9);
+    holeCirc(ctx,-0.58*u,0.64*u,0.25*u,"#1f2430",ink,lw*0.8);
+    holeCirc(ctx,0.58*u,0.64*u,0.25*u,"#1f2430",ink,lw*0.8);
+    holeCirc(ctx,-0.58*u,0.64*u,0.11*u,"#e5e7eb",null,0);
+    holeCirc(ctx,0.58*u,0.64*u,0.11*u,"#e5e7eb",null,0);
+  }else if(kind==="truck"){
+    holeRR(ctx,-1.02*u,-0.82*u,1.28*u,1.34*u,0.09*u); holeShape(ctx,p[0],ink,lw);
+    holePoly(ctx,holeStarPts(-0.38*u,-0.15*u,0.34*u,0),p[1],ink,lw*0.7);
+    holeLine(ctx,-0.92*u,0.3*u,0.16*u,0.3*u,p[1],lw*1.4);
+    holePoly(ctx,[0.26*u,0.52*u,0.26*u,-0.38*u,0.62*u,-0.38*u,1.0*u,0.1*u,1.0*u,0.52*u],p[1],ink,lw);
+    holePoly(ctx,[0.38*u,-0.26*u,0.58*u,-0.26*u,0.84*u,0.06*u,0.38*u,0.06*u],"#dbeafe",ink,lw*0.7);
+    holeCirc(ctx,0.9*u,0.3*u,0.09*u,"#ffe9a8",ink,lw*0.6);
+    holeCirc(ctx,-0.66*u,0.62*u,0.24*u,"#1f2430",ink,lw*0.8);
+    holeCirc(ctx,0.02*u,0.62*u,0.24*u,"#1f2430",ink,lw*0.8);
+    holeCirc(ctx,0.66*u,0.62*u,0.24*u,"#1f2430",ink,lw*0.8);
+    holeCirc(ctx,-0.66*u,0.62*u,0.1*u,"#e5e7eb",null,0);
+    holeCirc(ctx,0.02*u,0.62*u,0.1*u,"#e5e7eb",null,0);
+    holeCirc(ctx,0.66*u,0.62*u,0.1*u,"#e5e7eb",null,0);
+  }else if(kind==="house"){
+    ctx.fillStyle="#9c6642";
+    ctx.fillRect(0.42*u,-0.92*u,0.24*u,0.5*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.7;
+    ctx.strokeRect(0.42*u,-0.92*u,0.24*u,0.5*u);
+    holeRR(ctx,-0.74*u,-0.06*u,1.48*u,1.02*u,0.06*u); holeShape(ctx,p[0],ink,lw);
+    holePoly(ctx,[-0.98*u,0.0,0,-0.9*u,0.98*u,0.0],p[1],ink,lw);
+    holeCirc(ctx,0,-0.34*u,0.16*u,"#ffe9a8",ink,lw*0.7);
+    holeRR(ctx,-0.19*u,0.3*u,0.38*u,0.66*u,0.16*u); holeShape(ctx,"#7c4a2d",ink,lw*0.8);
+    holeCirc(ctx,0.1*u,0.64*u,0.045*u,"#f5c04e",null,0);
+    var wins=[-0.52,0.52];
+    for(i=0;i<2;i++){
+      holeRR(ctx,wins[i]*u-0.17*u,0.22*u,0.34*u,0.36*u,0.05*u);
+      holeShape(ctx,"#ffe9a8",ink,lw*0.7);
+      holeLine(ctx,wins[i]*u,0.22*u,wins[i]*u,0.58*u,ink,lw*0.6);
+      holeLine(ctx,wins[i]*u-0.17*u,0.4*u,wins[i]*u+0.17*u,0.4*u,ink,lw*0.6);
+    }
+  }else if(kind==="building"){
+    holeRR(ctx,-0.64*u,-0.94*u,1.28*u,1.9*u,0.07*u); holeShape(ctx,p[0],ink,lw);
+    holeRR(ctx,-0.76*u,-1.08*u,1.52*u,0.2*u,0.07*u); holeShape(ctx,p[1],ink,lw*0.8);
+    ctx.fillStyle=p[1];
+    ctx.fillRect(-0.64*u,0.62*u,1.28*u,0.14*u);
+    for(var row=0;row<5;row++) for(var col=0;col<3;col++){
+      var wx=-0.44*u+col*0.36*u, wy=-0.78*u+row*0.3*u;
+      holeRR(ctx,wx,wy,0.24*u,0.2*u,0.04*u);
+      holeShape(ctx,(row+col+v)%3?"#ffe9a8":"#dbeafe",ink,lw*0.45);
+    }
+    holeRR(ctx,-0.17*u,0.6*u,0.34*u,0.36*u,0.14*u); holeShape(ctx,"#24357a",ink,lw*0.7);
+  }else if(kind==="tower"){
+    holePoly(ctx,[-0.52*u,0.98*u,-0.4*u,-0.44*u,0.4*u,-0.44*u,0.52*u,0.98*u],p[0],ink,lw);
+    holeLine(ctx,-0.47*u,0.42*u,0.47*u,0.42*u,"rgba(124,74,45,.55)",lw*0.8);
+    holeLine(ctx,-0.44*u,0.02*u,0.44*u,0.02*u,"rgba(124,74,45,.55)",lw*0.8);
+    holePoly(ctx,[-0.62*u,-0.42*u,0,-1.16*u,0.62*u,-0.42*u],p[1],ink,lw);
+    holeCirc(ctx,0,-1.2*u,0.09*u,"#f5c04e",ink,lw*0.6);
+    holeCirc(ctx,0,-0.12*u,0.34*u,"#fff7e8",ink,lw);
+    holeLine(ctx,0,-0.12*u,0,-0.36*u,"#24357a",lw*1.1);
+    holeLine(ctx,0,-0.12*u,0.18*u,-0.02*u,"#24357a",lw*1.1);
+    holeCirc(ctx,0,-0.12*u,0.05*u,"#e83e7a",null,0);
+    holeRR(ctx,-0.14*u,0.18*u,0.28*u,0.34*u,0.13*u); holeShape(ctx,"#7cc7ff",ink,lw*0.7);
+    holeRR(ctx,-0.2*u,0.6*u,0.4*u,0.38*u,0.18*u); holeShape(ctx,"#7c4a2d",ink,lw*0.8);
+  }
+  ctx.restore();
+}
+/* Le trou noir façon hole.io : disque bien noir, bord coloré épais et
+   net (turquoise pour Flo, rose pour Maéva) qui montre sa taille,
+   fin liseré blanc pour ressortir sur la carte, reflets qui tournent
+   doucement sur le bord et tourbillon d'aspiration à l'intérieur. */
 function holeDrawHole(ctx,x,y,r,name,isMe,t,scale){
   var color=holeColor(name);
   ctx.save();
-  ctx.beginPath(); ctx.arc(x,y,r*1.22,0,6.283);
-  ctx.fillStyle=color; ctx.globalAlpha=0.20; ctx.fill(); ctx.globalAlpha=1;
-  var grad=ctx.createRadialGradient(x,y,r*0.1,x,y,r);
-  grad.addColorStop(0,"#000000"); grad.addColorStop(0.78,"#05030f");
-  grad.addColorStop(1,"#241047");
-  ctx.beginPath(); ctx.arc(x,y,r,0,6.283); ctx.fillStyle=grad; ctx.fill();
-  ctx.lineWidth=Math.max(3,r*0.09); ctx.strokeStyle=color; ctx.stroke();
-  /* Tourbillon doré */
-  ctx.strokeStyle="rgba(245,192,78,.85)";
-  ctx.lineWidth=Math.max(2,r*0.055); ctx.lineCap="round";
-  for(var i=0;i<3;i++){
-    var a=t/620+i*2.094;
-    ctx.beginPath();
-    ctx.arc(x,y,r*(0.82-i*0.2),a,a+1.9);
-    ctx.stroke();
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  holeEll(ctx,x,y+r*0.14,r*1.04,r*0.94,0,"rgba(3,5,20,.45)",null,0);
+  holeCirc(ctx,x,y,r,"#ffffff",null,0);
+  holeCirc(ctx,x,y,r*0.965,color,null,0);
+  holeCirc(ctx,x,y,r*0.72,"#000000",null,0);
+  /* Reflet net sur le bord coloré */
+  ctx.beginPath();
+  ctx.arc(x,y,r*0.84,-2.55,-1.35);
+  ctx.strokeStyle="rgba(255,255,255,.75)";
+  ctx.lineWidth=Math.max(2,r*0.09); ctx.stroke();
+  /* Deux éclats qui tournent lentement sur le bord */
+  ctx.strokeStyle="rgba(255,255,255,.55)";
+  ctx.lineWidth=Math.max(1.6,r*0.045);
+  for(var i=0;i<2;i++){
+    var a=t/1100+i*Math.PI;
+    ctx.beginPath(); ctx.arc(x,y,r*0.84,a,a+0.55); ctx.stroke();
   }
+  /* Tourbillon d'aspiration dans le noir */
+  ctx.strokeStyle="rgba(255,255,255,.20)";
+  ctx.lineWidth=Math.max(1.5,r*0.04);
+  for(var j=0;j<3;j++){
+    var b=-t/700+j*2.094;
+    ctx.beginPath(); ctx.arc(x,y,r*(0.52-j*0.15),b,b+1.7); ctx.stroke();
+  }
+  holeCirc(ctx,x,y,r*0.16,"#000000",null,0);
   ctx.restore();
+  /* Prénom au-dessus, taille constante à l'écran quel que soit le zoom */
   ctx.save();
   var labelPx=Math.max(13,Math.min(19,r*0.52));
   ctx.font="900 "+(labelPx/(scale||1))+"px Nunito, sans-serif";
-  ctx.textAlign="center"; ctx.textBaseline="bottom";
-  ctx.fillStyle="rgba(7,11,32,.72)";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
   var label=isMe?name+" (toi)":name;
-  var pad=18/(scale||1), bh=24/(scale||1);
+  var pad=20/(scale||1), bh=25/(scale||1);
   var w=ctx.measureText(label).width+pad;
-  var lx=x-w/2, ly=y-r*1.28-bh;
+  var lx=x-w/2, ly=y-r-bh-8/(scale||1);
   ctx.beginPath();
   if(ctx.roundRect) ctx.roundRect(lx,ly,w,bh,bh/2); else ctx.rect(lx,ly,w,bh);
-  ctx.fill();
+  ctx.fillStyle="rgba(7,11,32,.82)"; ctx.fill();
+  ctx.strokeStyle=color; ctx.lineWidth=2/(scale||1); ctx.stroke();
   ctx.fillStyle="#fff7e8";
-  ctx.fillText(label,x,ly+bh*0.82);
+  ctx.fillText(label,x,ly+bh/2+1/(scale||1));
   ctx.restore();
 }
 function holeDraw(t){
@@ -7199,8 +7543,12 @@ function holeDraw(t){
   var ctx=canvas.getContext("2d");
   var W=canvas.width, H=canvas.height;
   if(!W||!H) return;
-  var dpr=Math.min(window.devicePixelRatio||1,1.5);
-  var viewW=Math.min(1180,Math.max(640,600+hole.me.r*4.2));
+  var dpr=holeDpr;
+  /* Caméra qui dézoome en douceur quand le trou grossit */
+  var targetView=Math.min(1150,Math.max(560,500+hole.me.r*3.8));
+  if(!hole.viewW) hole.viewW=targetView;
+  hole.viewW+=(targetView-hole.viewW)*0.07;
+  var viewW=hole.viewW;
   var scale=(W/dpr)/viewW;
   var camX=Math.max(0,Math.min(HOLE_WORLD-viewW,hole.me.x-viewW/2));
   var viewH=(H/dpr)/scale;
@@ -7211,13 +7559,13 @@ function holeDraw(t){
   ctx.scale(scale,scale);
   ctx.translate(-camX,-camY);
   /* Sol de la carte de fête */
-  ctx.fillStyle="#16235c";
+  ctx.fillStyle="#1a2a66";
   ctx.fillRect(0,0,HOLE_WORLD,HOLE_WORLD);
   var cell=325, gx, gy;
   for(gx=0;gx<HOLE_WORLD/cell;gx++) for(gy=0;gy<HOLE_WORLD/cell;gy++){
-    if((gx+gy)%2===0){ ctx.fillStyle="rgba(255,255,255,.035)"; ctx.fillRect(gx*cell,gy*cell,cell,cell); }
+    if((gx+gy)%2===0){ ctx.fillStyle="rgba(255,255,255,.05)"; ctx.fillRect(gx*cell,gy*cell,cell,cell); }
   }
-  ctx.strokeStyle="#0d183c"; ctx.lineWidth=34;
+  ctx.strokeStyle="#101d4a"; ctx.lineWidth=40;
   for(gx=0;gx<=HOLE_WORLD/cell;gx++){
     ctx.beginPath(); ctx.moveTo(gx*cell,0); ctx.lineTo(gx*cell,HOLE_WORLD); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0,gx*cell); ctx.lineTo(HOLE_WORLD,gx*cell); ctx.stroke();
@@ -7234,37 +7582,67 @@ function holeDraw(t){
     ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.283); ctx.fill();
   });
   ctx.globalAlpha=1;
-  /* Objets, les plus gros par-dessus */
+  /* Objets nets dessinés en formes, les plus gros par-dessus */
   ctx.textAlign="center"; ctx.textBaseline="middle";
   var sorted=hole.sorted||hole.objects;
   sorted.forEach(function(o){
     if(o.eaten) return;
     if(o.x<camX-o.r*2||o.x>camX+viewW+o.r*2||o.y<camY-o.r*2||o.y>camY+viewH+o.r*2) return;
-    ctx.beginPath();
-    ctx.ellipse(o.x,o.y+o.r*0.82,o.r*0.8,o.r*0.26,0,0,6.283);
-    ctx.fillStyle="rgba(0,0,0,.30)"; ctx.fill();
-    ctx.font=Math.round(o.r*1.92)+"px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
-    ctx.fillText(o.e,o.x,o.y);
+    holeDrawObject(ctx,o.kind,o.v,o.r,o.x,o.y,o.rot,true);
   });
-  /* Objets en train d’être avalés */
+  /* Aspiration : l'objet tourne en spirale, rétrécit et plonge
+     dans le trou noir (dessiné juste après, il passe dessous). */
   for(var i=holeAnims.length-1;i>=0;i--){
     var a=holeAnims[i];
-    a.t+=0.055;
+    a.t+=0.045;
     var target=a.byMe?hole.me:(hole.remote||hole.me);
     var tx=a.byMe?target.x:target.dx, ty=a.byMe?target.y:target.dy;
-    var px=a.x+(tx-a.x)*a.t, py=a.y+(ty-a.y)*a.t;
+    var e=a.t*a.t*(3-2*a.t);
+    var dx=tx-a.x, dy=ty-a.y, dl=Math.sqrt(dx*dx+dy*dy)||1;
+    var swirl=Math.sin(Math.min(1,a.t)*Math.PI)*a.r*0.55;
+    var px=a.x+dx*e-dy/dl*swirl, py=a.y+dy*e+dx/dl*swirl;
     ctx.save();
-    ctx.globalAlpha=Math.max(0,1-a.t);
-    ctx.translate(px,py); ctx.rotate(a.t*5);
-    ctx.font=Math.round(a.r*1.92*(1-a.t*0.75))+"px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
-    ctx.fillText(a.e,0,0);
+    ctx.globalAlpha=a.t<0.72?1:Math.max(0,(1-a.t)/0.28);
+    holeDrawObject(ctx,a.kind,a.v,a.r*(1-e*0.84),px,py,a.rot+e*4.4,false);
     ctx.restore();
     if(a.t>=1) holeAnims.splice(i,1);
   }
+  /* Petit rebond du trou quand il vient d'avaler */
+  var mePulse=1, remotePulse=1;
+  holePulses.forEach(function(pl){
+    var k=1+0.07*Math.sin(Math.min(1,pl.t)*Math.PI);
+    if(pl.byMe) mePulse=Math.max(mePulse,k); else remotePulse=Math.max(remotePulse,k);
+  });
   if(hole.remote&&hole.remote.seen){
-    holeDrawHole(ctx,hole.remote.dx,hole.remote.dy,hole.remote.r,holeOther(liveMyName),false,t,scale);
+    holeDrawHole(ctx,hole.remote.dx,hole.remote.dy,hole.remote.r*remotePulse,holeOther(liveMyName),false,t,scale);
   }
-  holeDrawHole(ctx,hole.me.x,hole.me.y,hole.me.r,liveMyName,true,t,scale);
+  holeDrawHole(ctx,hole.me.x,hole.me.y,hole.me.r*mePulse,liveMyName,true,t,scale);
+  /* Anneau coloré et traits d'aspiration autour du trou */
+  for(var q=holePulses.length-1;q>=0;q--){
+    var pl2=holePulses[q];
+    pl2.t+=0.04;
+    var tgt=pl2.byMe?hole.me:(hole.remote||hole.me);
+    var cx=pl2.byMe?tgt.x:tgt.dx, cy=pl2.byMe?tgt.y:tgt.dy;
+    var col=holeColor(pl2.byMe?liveMyName:holeOther(liveMyName));
+    ctx.save();
+    ctx.globalAlpha=Math.max(0,(1-pl2.t))*0.8;
+    ctx.strokeStyle=col;
+    ctx.lineWidth=Math.max(2,tgt.r*0.08*(1-pl2.t));
+    ctx.beginPath();
+    ctx.arc(cx,cy,tgt.r*(1.04+pl2.t*0.55),0,6.283);
+    ctx.stroke();
+    ctx.lineWidth=Math.max(1.6,tgt.r*0.045);
+    for(var w=0;w<6;w++){
+      var ang=w*1.047+pl2.t*1.6;
+      var r1=tgt.r*(1.5-pl2.t*0.35), r2=tgt.r*1.12;
+      ctx.beginPath();
+      ctx.moveTo(cx+Math.cos(ang)*r1,cy+Math.sin(ang)*r1);
+      ctx.lineTo(cx+Math.cos(ang)*r2,cy+Math.sin(ang)*r2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    if(pl2.t>=1) holePulses.splice(q,1);
+  }
   /* Points gagnés */
   for(var j=holePopups.length-1;j>=0;j--){
     var p=holePopups[j];
@@ -7492,7 +7870,7 @@ $("daily-puzzle").addEventListener("click",startDailyPuzzle);
 $("daily-quick-btn").addEventListener("click",startDailyPuzzle);
 $("hero-daily").addEventListener("click",startDailyPuzzle);
 
-/* ================= « TU ES FLO OU SA PETITE SŒUR ? » =================
+/* ================= « TU ES FLO OU MAÉVA ? » =================
    À la première ouverture sur un appareil, on demande le prénom
    et on le mémorise (voir setMyName).
    On peut changer ensuite dans le menu ⋯ ou dans le salon. */
@@ -7529,7 +7907,7 @@ if(!liveNameChosen) openWho();
 
 
 /* ================= NOUVEL AN : personnages, progression, badges =================
-   Flo et sa petite sœur animés dans l'accueil (ils clignent des yeux, font
+   Flo et Maéva animés dans l'accueil (ils clignent des yeux, font
    coucou, parlent et sautent quand on les touche ou quand vous
    gagnez), feux d’artifice en fond, et progression avec
    badges sauvegardée sur l'appareil (parties, victoires, jours de
@@ -7707,7 +8085,7 @@ function progDuo(){
   charCelebrate();
 }
 
-/* ---------- Flo et sa petite sœur réagissent ---------- */
+/* ---------- Flo et Maéva réagissent ---------- */
 var charBubbleTimers={};
 function charSay(who,text){
   var bubble=$("bubble-"+who);
@@ -7758,7 +8136,7 @@ function charCelebrate(){
   setTimeout(function(){ scene.classList.remove("celebrate"); },2300);
 }
 var CHAR_LINES={
-  flo:["Bonne année ! 🎆","On joue ensemble ? 🎮","T’as vu le trou noir ? 🕳️","À toi de jouer ! ⭐","Encore une partie ? 🎉"],
+  flo:["Bonne année Maéva ! 🎆","On joue ensemble ? 🎮","T’as vu le trou noir ? 🕳️","À toi de jouer ! ⭐","Encore une partie ? 🎉"],
   soeur:["Bonne année Flo ! 🎆","On joue ensemble ? 🎮","Je vais tout avaler ! 🕳️","À toi de jouer ! ⭐","Encore une partie ? 🎉"]
 };
 var charLineIdx={flo:0,soeur:0};
