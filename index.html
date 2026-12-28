@@ -894,7 +894,7 @@
     background:rgba(7,11,32,.55); border:2px solid var(--line);
   }
   .duel-turn.flo{border-color:var(--teal); background:var(--pastel2)}
-  .duel-turn.soeur{border-color:var(--coral); background:var(--pastel1)}
+  .duel-turn.soeur{border-color:#ff5c9e; background:var(--pastel1)}
   .duel-turn.done{border-color:var(--sun); background:var(--pastel3)}
   .duel-turn small{display:block; font-family:"Nunito",sans-serif; font-size:.92rem; font-weight:900; color:var(--muted); margin-top:3px}
   .duel-meta{text-align:center; color:var(--muted); font-weight:900; margin:14px 0 0}
@@ -917,8 +917,9 @@
   .ttt-cell.last{box-shadow:inset 0 0 0 3px rgba(247,238,245,.55)}
   .ttt-cell.win-cell{background:var(--sun); border-color:var(--sun); color:#3a2a10; box-shadow:0 0 0 4px rgba(255,194,75,.35)}
   .ttt-cell.last span{animation:duel-pop .32s cubic-bezier(.2,1.6,.4,1)}
-  /* Puissance 4 : grille bleue, jetons turquoise (Flo) et corail (Maéva).
-     On touche une colonne entière pour laisser tomber son jeton. */
+  /* Puissance 4 : grille bleue, boules turquoise avec un F pour Flo
+     et boules roses avec un M pour Maéva, bien différentes.
+     On touche une colonne entière pour laisser tomber sa boule. */
   .p4-board{
     display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px;
     max-width:560px; margin:0 auto; padding:12px 12px 14px;
@@ -932,13 +933,30 @@
   }
   .p4-col .p4-arrow{height:20px; display:flex; align-items:center; justify-content:center; font-size:.95rem}
   .p4-col:not(:disabled):hover,.p4-col:not(:disabled):focus-visible{color:var(--sun); background:rgba(255,255,255,.10)}
+  .p4-board.turn-flo .p4-col:not(:disabled) .p4-arrow{color:#2ee6cf}
+  .p4-board.turn-soeur .p4-col:not(:disabled) .p4-arrow{color:#ff7eb0}
+  .p4-legend{display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin:0 0 14px}
+  .p4-legend-item{display:inline-flex; align-items:center; gap:9px; padding:7px 16px 7px 9px;
+    border-radius:999px; background:rgba(7,11,32,.55); border:1px solid var(--line); font-weight:900}
+  .p4-ball{width:30px; height:30px; border-radius:50%; flex:none; display:inline-flex;
+    align-items:center; justify-content:center; color:#fff; font-family:"Baloo 2",sans-serif;
+    font-weight:800; font-size:1rem; text-shadow:0 1px 3px rgba(0,0,0,.45)}
+  .p4-ball.flo{background:radial-gradient(circle at 32% 28%,#b8fff2,#2ee6cf 38%,#0fb5a8 68%,#067a86);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), inset 0 -4px 7px rgba(0,0,0,.30)}
+  .p4-ball.soeur{background:radial-gradient(circle at 32% 28%,#ffe0ec,#ff8fb5 35%,#ff4f92 68%,#c2185b);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), inset 0 -4px 7px rgba(0,0,0,.30)}
   .p4-col:disabled{cursor:default}
   .p4-cell{
-    aspect-ratio:1; border-radius:50%; display:block;
+    aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center;
     background:#17101c; box-shadow:inset 0 4px 9px rgba(0,0,0,.75), inset 0 -2px 3px rgba(255,255,255,.10);
   }
-  .p4-cell.flo{background:radial-gradient(circle at 34% 30%,#7ff0dd,var(--teal) 55%,#0d9488); box-shadow:inset 0 -4px 8px rgba(0,0,0,.28)}
-  .p4-cell.soeur{background:radial-gradient(circle at 34% 30%,#ffb3c2,var(--coral) 55%,var(--coral-dark)); box-shadow:inset 0 -4px 8px rgba(0,0,0,.28)}
+  .p4-cell.flo{background:radial-gradient(circle at 32% 28%,#b8fff2,#2ee6cf 38%,#0fb5a8 68%,#067a86);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.28), inset 0 5px 8px rgba(255,255,255,.35), inset 0 -6px 10px rgba(0,0,0,.30)}
+  .p4-cell.soeur{background:radial-gradient(circle at 32% 28%,#ffe0ec,#ff8fb5 35%,#ff4f92 68%,#c2185b);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.28), inset 0 5px 8px rgba(255,255,255,.35), inset 0 -6px 10px rgba(0,0,0,.30)}
+  .p4-mark{font-family:"Baloo 2",sans-serif; font-weight:800; line-height:1; pointer-events:none;
+    font-size:clamp(.95rem,4.2vw,1.4rem); color:rgba(255,255,255,.94);
+    text-shadow:0 1px 3px rgba(0,0,0,.45)}
   .p4-cell.last{box-shadow:0 0 0 3px rgba(247,238,245,.8), inset 0 -4px 8px rgba(0,0,0,.28); animation:duel-drop .38s cubic-bezier(.3,1.4,.5,1)}
   .p4-cell.win-cell{box-shadow:0 0 0 4px var(--sun), 0 0 18px rgba(255,194,75,.75)}
   @keyframes duel-pop{from{transform:scale(.4)} to{transform:scale(1)}}
@@ -980,6 +998,25 @@
   .hole-lobby-point .hole-point-icon{font-size:1.7rem; display:block; margin-bottom:6px}
   .hole-choice-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:16px 0}
   .hole-choice-row>strong{min-width:118px}
+  .hole-map-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:10px 0 4px}
+  .hole-map-btn{text-align:left; border:2px solid var(--line); border-radius:18px; padding:12px;
+    color:var(--ink); background:rgba(7,11,32,.48); font-weight:800; min-height:0}
+  .hole-map-btn .hole-map-ico{font-size:1.85rem; display:block; line-height:1.15}
+  .hole-map-btn b{display:block; font-size:1.03rem; margin:3px 0 2px}
+  .hole-map-btn small{color:var(--muted); font-weight:800; line-height:1.3; display:block}
+  .hole-map-btn.map-fete{background:linear-gradient(160deg,rgba(43,67,144,.75),rgba(61,30,68,.75))}
+  .hole-map-btn.map-ville{background:linear-gradient(160deg,rgba(35,44,74,.9),rgba(22,30,54,.9))}
+  .hole-map-btn.map-parc{background:linear-gradient(160deg,rgba(30,107,67,.75),rgba(18,66,42,.85))}
+  .hole-map-btn.map-plage{background:linear-gradient(160deg,rgba(21,147,201,.65),rgba(214,178,110,.55))}
+  .hole-map-btn.on{border-color:var(--sun); box-shadow:0 0 0 2px rgba(245,192,78,.45)}
+  .hole-bonus-legend{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 2px}
+  .hole-bonus-chip{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px;
+    background:rgba(7,11,32,.55); border:1px solid var(--line); font-weight:900; font-size:.94rem}
+  .hole-fx{display:inline-flex; gap:7px; flex-wrap:wrap}
+  .hole-fx-pill{display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px;
+    background:rgba(7,11,32,.62); border:2px solid var(--sun); font-weight:900}
+  .hole-fx-pill.fx-speed{border-color:#f5c04e} .hole-fx-pill.fx-magnet{border-color:#ff5c8a}
+  .hole-fx-pill.fx-shield{border-color:#a78bfa} .hole-fx-pill.fx-dead{border-color:var(--coral)}
   .hole-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
   .hole-actions .btn{min-height:58px; flex:1 1 220px; font-size:1.08rem}
   .hole-hud{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:0 0 12px; font-weight:900}
@@ -1021,6 +1058,7 @@
     .hole-tip{margin-left:27px; margin-right:27px}
     .hole-scores{margin-left:0}
     .hole-lobby-points{grid-template-columns:1fr}
+    .hole-map-grid{grid-template-columns:1fr 1fr}
     .hole-choice-row>strong{min-width:0; width:100%}
     .hole-canvas{aspect-ratio:1/1.08}
     .hole-actions .btn,.hole-controls .btn{flex:1 1 100%}
@@ -1096,7 +1134,7 @@
   .game-btn.g-morpion{background:linear-gradient(135deg,var(--pastel2),var(--pastel1)); border-color:#4a5a6e}
   .game-btn.g-puissance{background:linear-gradient(135deg,#1e2a52,var(--pastel3)); border-color:#35509e}
   .game-btn .ico-x{color:var(--teal)} .game-btn .ico-o{color:var(--pink)}
-  .game-btn .ico-dot-flo{color:var(--teal)} .game-btn .ico-dot-soeur{color:var(--coral)}
+  .game-btn .ico-dot-flo{color:#2ee6cf} .game-btn .ico-dot-soeur{color:#ff5c9e}
   .home-secondary{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
   .home-secondary .btn{flex:1 1 200px; min-height:52px; font-size:1rem}
   .menu-btn{width:auto; height:52px; border-radius:999px; padding:0 18px; font-size:1.05rem; gap:9px}
@@ -1485,7 +1523,7 @@
     </button>
     <button type="button" role="menuitem" id="menu-trou">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5"/><path d="M12 6a6 6 0 1 1-6 6"/></svg>
-      <span>Trou noir<small>Avale tout pour grossir</small></span>
+      <span>Trou noir<small>4 cartes, bonus, avale tout</small></span>
     </button>
     <button type="button" role="menuitem" id="menu-morpion">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path d="m4.5 4.5 3 3m0-3-3 3"/><circle cx="18" cy="18" r="2.2"/></svg>
@@ -1493,7 +1531,7 @@
     </button>
     <button type="button" role="menuitem" id="menu-puissance">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.6"/><circle cx="12" cy="9" r="1.6"/><circle cx="16" cy="9" r="1.6"/><circle cx="8" cy="15" r="1.6"/><circle cx="12" cy="15" r="1.6"/><circle cx="16" cy="15" r="1.6"/></svg>
-      <span>Puissance 4<small>Aligner 4 jetons, à deux</small></span>
+      <span>Puissance 4<small>Aligner 4 boules, à deux</small></span>
     </button>
     <button type="button" role="menuitem" id="menu-who">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
@@ -1650,9 +1688,9 @@
       <div class="game-grid" role="group" aria-label="Choisir un jeu">
         <button type="button" class="game-btn g-puzzle" id="hero-puzzle"><span class="game-ico" aria-hidden="true">🧩</span><span><strong>Puzzle</strong><small>100 ou 500 pièces</small></span></button>
         <button type="button" class="game-btn g-dessin" id="hero-dessin"><span class="game-ico" aria-hidden="true">✏️</span><span><strong>Dessin</strong><small>Dessine et devine</small></span></button>
-        <button type="button" class="game-btn g-trou" id="hero-trou"><span class="game-ico" aria-hidden="true">🕳️</span><span><strong>Trou noir</strong><small>Nouveau ! Avale tout pour grossir, seul ou à deux</small></span></button>
+        <button type="button" class="game-btn g-trou" id="hero-trou"><span class="game-ico" aria-hidden="true">🕳️</span><span><strong>Trou noir</strong><small>4 cartes, bonus et duel : avale tout, même l’autre !</small></span></button>
         <button type="button" class="game-btn g-morpion" id="hero-morpion"><span class="game-ico" aria-hidden="true"><span class="ico-x">✕</span><span class="ico-o">○</span></span><span><strong>Morpion</strong><small>Aligner 3 symboles</small></span></button>
-        <button type="button" class="game-btn g-puissance" id="hero-puissance"><span class="game-ico" aria-hidden="true"><span class="ico-dot-flo">●</span><span class="ico-dot-soeur">●</span></span><span><strong>Puissance 4</strong><small>Aligner 4 jetons</small></span></button>
+        <button type="button" class="game-btn g-puissance" id="hero-puissance"><span class="game-ico" aria-hidden="true"><span class="ico-dot-flo">●</span><span class="ico-dot-soeur">●</span></span><span><strong>Puissance 4</strong><small>Boules turquoise et roses</small></span></button>
       </div>
       <div class="home-secondary">
         <button type="button" class="btn ghost" id="hero-photo">📷 Puzzle avec ma photo</button>
@@ -2056,21 +2094,37 @@
           <span class="hole-score soeur">Maéva <b id="hole-score-soeur">0</b></span>
         </div>
       </div>
-      <p class="hole-subtitle">Déplace ton trou noir sur la carte de fête&nbsp;: avale ce qui est plus petit que toi pour grossir, et deviens géant avant la fin du temps&nbsp;!</p>
+      <p class="hole-subtitle">Choisis une carte, déplace ton trou noir et avale ce qui est plus petit que toi pour grossir. Ramasse les bonus, deviens géant… et à deux, si tu es beaucoup plus gros, tu peux même avaler l’autre joueur&nbsp;!</p>
       <p class="hole-presence" id="hole-presence" aria-live="polite"></p>
 
       <div id="hole-lobby">
         <div class="hole-lobby-points">
-          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🍬</span><b>1. Commence petit</b>Avale bonbons, étoiles, cupcakes, ballons, cadeaux, fleurs et peluches pour grossir.</div>
-          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🚗</span><b>2. Deviens géant</b>Plus tu grossis, plus tu peux avaler gros&nbsp;: chaises, tables, sapins, lampadaires, voitures, camions, maisons, immeubles…</div>
-          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🏆</span><b>3. Marque des points</b>Chaque objet avalé rapporte des points. À deux, c’est une course&nbsp;!</div>
+          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🍬</span><b>1. Commence petit</b>Avale les petits objets de la carte pour grossir&nbsp;: bonbons, coquillages, fleurs, cônes…</div>
+          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🚗</span><b>2. Deviens géant</b>Plus tu grossis, plus tu peux avaler gros&nbsp;: voitures, bateaux, maisons, immeubles, phares… Les objets reviennent après un moment, les parties durent longtemps&nbsp;!</div>
+          <div class="hole-lobby-point"><span class="hole-point-icon" aria-hidden="true">🕳️</span><b>3. Bonus et duel</b>Ramasse les bonus sur la carte. À deux, si ton trou est beaucoup plus gros que l’autre, fonce sur lui pour l’avaler&nbsp;: +120 points, et il réapparaît plus petit&nbsp;!</div>
+        </div>
+        <div class="hole-choice-row" style="display:block">
+          <strong>Carte&nbsp;:</strong>
+          <div class="hole-map-grid" role="group" aria-label="Choix de la carte">
+            <button type="button" class="hole-map-btn map-fete on" data-hole-map="fete" aria-pressed="true"><span class="hole-map-ico" aria-hidden="true">🎆</span><b>Fête du Nouvel An</b><small>Bonbons, cadeaux, sapins, voitures, tour de l’horloge</small></button>
+            <button type="button" class="hole-map-btn map-ville" data-hole-map="ville" aria-pressed="false"><span class="hole-map-ico" aria-hidden="true">🏙️</span><b>Ville</b><small>Cônes, boîtes aux lettres, bancs, voitures, immeubles</small></button>
+            <button type="button" class="hole-map-btn map-parc" data-hole-map="parc" aria-pressed="false"><span class="hole-map-ico" aria-hidden="true">🌳</span><b>Parc</b><small>Fleurs, pique-nique, bancs, grands arbres, château</small></button>
+            <button type="button" class="hole-map-btn map-plage" data-hole-map="plage" aria-pressed="false"><span class="hole-map-ico" aria-hidden="true">🏖️</span><b>Plage</b><small>Coquillages, crabes, parasols, palmiers, bateaux, phare</small></button>
+          </div>
+          <div class="hole-bonus-legend" aria-label="Les bonus à ramasser">
+            <span class="hole-bonus-chip">⚡ Vitesse</span>
+            <span class="hole-bonus-chip">🧲 Aimant</span>
+            <span class="hole-bonus-chip">⬆️ Grossir d’un coup</span>
+            <span class="hole-bonus-chip">⏱️ +15 secondes</span>
+            <span class="hole-bonus-chip">🛡️ Bouclier anti-avale</span>
+          </div>
         </div>
         <div class="hole-choice-row">
           <strong>Temps de jeu&nbsp;:</strong>
           <div class="seg" role="group" aria-label="Temps de jeu">
-            <button type="button" data-hole-time="60">1 minute</button>
-            <button type="button" data-hole-time="90" class="on">1 min 30</button>
             <button type="button" data-hole-time="120">2 minutes</button>
+            <button type="button" data-hole-time="180" class="on">3 minutes</button>
+            <button type="button" data-hole-time="300">5 minutes</button>
           </div>
         </div>
         <div class="hole-actions">
@@ -2083,6 +2137,7 @@
           <span class="hole-pill" id="hole-timer-pill">⏱ <b id="hole-timer">1:30</b></span>
           <span class="hole-pill">⭐ Score <b id="hole-hud-score">0</b></span>
           <span class="hole-pill">🍬 Avalés <b id="hole-hud-count">0</b></span>
+          <span class="hole-fx" id="hole-fx" aria-live="polite"></span>
           <div class="hole-sizebar" role="progressbar" aria-label="Taille de ton trou noir" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="hole-sizebar-wrap"><i id="hole-sizebar"></i></div>
         </div>
         <div class="hole-canvas-wrap">
@@ -2097,7 +2152,7 @@
 
       <div id="hole-finished" hidden></div>
     </div>
-    <p class="tip hole-tip">Glisse ton doigt (ou ta souris) sur la carte&nbsp;: ton trou noir suit la direction. Au clavier, les flèches marchent aussi. Tu ne peux avaler que ce qui est plus petit que toi&nbsp;: commence par les bonbons 🍬, les étoiles ⭐, les cupcakes 🧁, les ballons 🎈, les cadeaux 🎁, les fleurs 🌸 et les peluches 🧸, puis les chaises 🪑, les tables, les bonhommes de neige ⛄, les sapins 🌲, les lampadaires, les voitures 🚗, les camions 🚚, les maisons 🏠, les immeubles 🏢 et même la tour de l’horloge quand tu es devenu géant. Les objets trop gros te bloquent le passage, contourne-les et reviens plus tard. Dans le salon en direct, Flo et Maéva jouent sur la même carte en même temps&nbsp;: chacun son trou noir bien noir, bord turquoise pour Flo et bord rose pour Maéva, et que le plus gros gagne&nbsp;!</p>
+    <p class="tip hole-tip">Glisse ton doigt (ou ta souris) sur la carte&nbsp;: ton trou noir suit la direction. Au clavier, les flèches marchent aussi. Quatre cartes au choix&nbsp;: la fête du Nouvel An 🎆, la ville 🏙️, le parc 🌳 et la plage 🏖️, chacune avec ses objets. Tu ne peux avaler que ce qui est plus petit que toi&nbsp;: commence petit, grossis, puis avale de plus en plus gros. Les objets trop gros te bloquent le passage, contourne-les et reviens plus tard&nbsp;; les objets avalés reviennent après un moment, parfait pour les longues parties de 2, 3 ou 5 minutes. Ramasse les bonus qui brillent sur la carte&nbsp;: ⚡ vitesse, 🧲 aimant qui attire les objets, ⬆️ grossir d’un coup, ⏱️ +15 secondes pour les deux joueurs et 🛡️ bouclier qui empêche l’autre de t’avaler. Dans le salon en direct, Flo (bord turquoise) et Maéva (bord rose) jouent sur la même carte&nbsp;: si un trou est beaucoup plus gros que l’autre, il peut foncer dessus et l’avaler pour +120 points&nbsp;! Le joueur avalé réapparaît quelques secondes plus tard, plus petit et protégé un instant. Que le plus gros gagne&nbsp;!</p>
   </section>
 
   <!-- ============ MORPION À DEUX ============ -->
@@ -2113,7 +2168,7 @@
     <div class="duel-stage" id="puissance-stage">
       <div id="puissance-content"></div>
     </div>
-    <p class="tip duel-tip">Flo joue les jetons turquoise, Maéva les jetons roses. Touche une colonne pour y laisser tomber ton jeton : le premier qui en aligne quatre — à l’horizontale, à la verticale ou en diagonale — gagne la manche. Les scores restent d’une manche à l’autre, et celui qui n’a pas commencé commence la suivante. Dans le salon en direct, chaque jeton tombe aussi sur l’autre écran.</p>
+    <p class="tip duel-tip">Flo joue les boules turquoise avec un F, Maéva les boules roses avec un M. Touche une colonne pour y laisser tomber ta boule : le premier qui en aligne quatre — à l’horizontale, à la verticale ou en diagonale — gagne la manche. Les scores restent d’une manche à l’autre, et celui qui n’a pas commencé commence la suivante. Dans le salon en direct, chaque boule tombe aussi sur l’autre écran.</p>
   </section>
 
   <section class="countdown" aria-label="Compte à rebours avant le Nouvel An">
@@ -6461,8 +6516,8 @@ $("menu-sound").addEventListener("click",function(){ setSound(!soundOn); });
    comme les autres jeux : chaque coup envoie l'état complet de la
    manche (grille, tour, scores) avec un numéro de révision, et
    l'autre écran l'applique. Flo joue en turquoise (✕ au Morpion,
-   jetons turquoise au Puissance 4), Maéva en rose/corail (○ et
-   jetons corail). Les scores et la manche en cours sont gardés sur
+   boules turquoise avec un F au Puissance 4), Maéva en rose (○ et
+   boules roses avec un M). Les scores et la manche en cours sont gardés sur
    l'appareil ; à la connexion, la partie de celui qui a créé la
    salle gagne si les deux avaient commencé chacun de leur côté.
    Sans salon, on peut jouer à tour de rôle sur le même téléphone. */
@@ -6470,7 +6525,7 @@ var DUEL_GAMES={
   morpion:{title:"Morpion",cols:3,rows:3,need:3,
     subtitle:"Aligne trois symboles pour gagner la manche."},
   puissance:{title:"Puissance 4",cols:7,rows:6,need:4,
-    subtitle:"Aligne quatre jetons pour gagner la manche."}
+    subtitle:"Aligne quatre boules pour gagner la manche."}
 };
 var DUEL_SAVE_KEY="jeux-flo-et-soeur:morpion-puissance4:v1";
 var duelStates={morpion:null,puissance:null};
@@ -6479,6 +6534,7 @@ var duelArmed={morpion:"",puissance:""};
 var duelArmedTimer=null;
 var duelCelebrated={morpion:"",puissance:""};
 function duelOther(name){ return name==="Flo"?"Maéva":"Flo"; }
+function duelClass(name){ return name==="Flo"?"flo":"soeur"; }
 function duelSymbol(game,name){
   if(game==="morpion") return name==="Flo"?"✕":"○";
   return name==="Flo"?"●":"●";
@@ -6753,7 +6809,7 @@ function duelBoardHtml(game,st,result,canPlay){
       var label="Case "+(Math.floor(i/3)+1)+"-"+(i%3+1)
         +(who?(", "+who):", vide");
       html+='<button type="button" class="ttt-cell'
-        +(who?" "+who.toLowerCase():"")
+        +(who?" "+duelClass(who):"")
         +(st.last===i?" last":"")+(winCells[i]?" win-cell":"")
         +'" data-duel-cell="'+i+'" aria-label="'+label+'"'
         +((who||!canPlay)?" disabled":"")+">"
@@ -6763,22 +6819,24 @@ function duelBoardHtml(game,st,result,canPlay){
     html+="</div>";
     return html;
   }
-  html+='<div class="p4-board" role="group" aria-label="Grille du Puissance 4 : touche une colonne pour y laisser tomber ton jeton">';
+  html+='<div class="p4-board turn-'+duelClass(st.turn)+'" role="group" aria-label="Grille du Puissance 4 : touche une colonne pour y laisser tomber ta boule">';
   for(x=0;x<cfg.cols;x++){
     var full=!!st.board[x];
     var inCol=0;
     for(y=0;y<cfg.rows;y++) if(st.board[y*cfg.cols+x]) inCol++;
     html+='<button type="button" class="p4-col" data-duel-col="'+x
-      +'" aria-label="Colonne '+(x+1)+(full?", pleine":", "+inCol+" jeton"+(inCol>1?"s":""))
+      +'" aria-label="Colonne '+(x+1)+(full?", pleine":", "+inCol+" boule"+(inCol>1?"s":""))
       +'"'+((full||!canPlay)?" disabled":"")+">"
       +'<span class="p4-arrow" aria-hidden="true">▼</span>';
     for(y=0;y<cfg.rows;y++){
       i=y*cfg.cols+x;
       var cellWho=st.board[i];
       html+='<span class="p4-cell'
-        +(cellWho?" "+cellWho.toLowerCase():"")
+        +(cellWho?" "+duelClass(cellWho):"")
         +(st.last===i?" last":"")+(winCells[i]?" win-cell":"")
-        +'" aria-hidden="true"></span>';
+        +'" aria-hidden="true">'
+        +(cellWho?'<span class="p4-mark">'+(cellWho==="Flo"?"F":"M")+"</span>":"")
+        +"</span>";
     }
     html+="</button>";
   }
@@ -6801,19 +6859,19 @@ function duelRenderOne(game){
     turnHtml="🤝 Match nul, manche "+st.round+" !"
       +"";
   }else if(liveConnected&&st.turn===liveMyName){
-    turnClass="duel-turn "+st.turn.toLowerCase();
+    turnClass="duel-turn "+duelClass(st.turn);
     turnHtml="À toi de jouer, "+st.turn+" ! "
-      +"<span class=\"duel-sym-"+st.turn.toLowerCase()+"\">"+duelSymbol(game,st.turn)+"</span>"
+      +"<span class=\"duel-sym-"+duelClass(st.turn)+"\">"+duelSymbol(game,st.turn)+"</span>"
       +"";
   }else if(liveConnected){
-    turnClass="duel-turn "+st.turn.toLowerCase();
+    turnClass="duel-turn "+duelClass(st.turn);
     turnHtml="Au tour de "+st.turn+"… "
-      +"<span class=\"duel-sym-"+st.turn.toLowerCase()+"\">"+duelSymbol(game,st.turn)+"</span>"
+      +"<span class=\"duel-sym-"+duelClass(st.turn)+"\">"+duelSymbol(game,st.turn)+"</span>"
       +"";
   }else{
-    turnClass="duel-turn "+st.turn.toLowerCase();
+    turnClass="duel-turn "+duelClass(st.turn);
     turnHtml="Au tour de "+st.turn+" "
-      +"<span class=\"duel-sym-"+st.turn.toLowerCase()+"\">"+duelSymbol(game,st.turn)+"</span>"
+      +"<span class=\"duel-sym-"+duelClass(st.turn)+"\">"+duelSymbol(game,st.turn)+"</span>"
       +"";
   }
   var presence=liveConnected
@@ -6829,6 +6887,12 @@ function duelRenderOne(game){
     +"</div></div>"
     +'<p class="duel-presence'+(liveConnected?" online":"")+'">'+presence+"</p>"
     +'<p class="'+turnClass+'" role="status">'+turnHtml+"</p>"
+    +(game==="puissance"
+      ? '<div class="p4-legend" aria-label="Couleurs des boules">'
+        +'<span class="p4-legend-item"><span class="p4-ball flo" aria-hidden="true">F</span>Flo · boules turquoise</span>'
+        +'<span class="p4-legend-item"><span class="p4-ball soeur" aria-hidden="true">M</span>Maéva · boules roses</span>'
+        +"</div>"
+      : "")
     +duelBoardHtml(game,st,result,canPlay)
     +'<p class="duel-meta">Manche '+st.round+" · "+st.starter+" a commencé"
     +(st.lastBy&&!result?" · dernier coup : "+st.lastBy:"")+"</p>"
@@ -6865,46 +6929,113 @@ duelRender();
 
 
 /* ================= TROU NOIR : AVALE TOUT POUR GROSSIR =================
-   Inspiré des jeux de trou qui avale tout (hole.io) : on déplace un
-   trou noir bien noir, au bord coloré épais (turquoise pour Flo,
-   rose pour Maéva), sur une grande carte de fête. Il avale les
-   objets plus petits que lui pour grossir : bonbons, étoiles,
-   cupcakes, ballons, cadeaux, fleurs, peluches, chaises, tables,
-   bonhommes de neige, sapins, lampadaires, voitures, camions,
-   maisons, immeubles et tour de l'horloge, avec un score et un
-   temps limité. Les objets sont dessinés en formes vectorielles
-   nettes (pas d'emojis agrandis, qui devenaient flous) : ils restent
-   nets à tous les zooms de la caméra, en plusieurs couleurs.
-   Seul ou à deux dans le salon : la carte est générée à partir d'une
-   graine partagée, donc Flo et Maéva voient exactement les mêmes
-   objets. Les objets avalés et les positions passent en direct d'un
-   écran à l'autre. Contrôles simples : glisser le doigt ou la
-   souris sur la carte, ou les flèches du clavier.
+   Inspiré des jeux de trou qui avale tout (All in Hole / hole.io) :
+   on déplace un trou noir bien noir, au bord coloré épais
+   (turquoise pour Flo, rose pour Maéva), sur une grande carte au
+   choix : fête du Nouvel An, ville, parc ou plage, chacune avec
+   ses objets dessinés en formes vectorielles nettes. Il avale les
+   objets plus petits que lui pour grossir, ramasse des bonus
+   (vitesse, aimant, grossir d'un coup, temps en plus, bouclier),
+   et les objets avalés reviennent après un moment pour les
+   longues parties (2, 3 ou 5 minutes). À deux dans le salon, la
+   carte est générée à partir d'une graine partagée : mêmes objets,
+   mêmes bonus, positions et avalages en direct. Si un trou est
+   beaucoup plus gros que l'autre, il peut l'avaler (+120 points) :
+   le joueur avalé réapparaît plus petit après quelques secondes,
+   protégé un instant, sauf s'il a un bouclier.
    Léger sur téléphone : un seul canevas en haute résolution
    plafonnée, seuls les objets visibles sont dessinés, la boucle
    s'arrête dès qu'on quitte le jeu. */
 var HOLE_WORLD=2600;
-var HOLE_TYPES=[
-  {kind:"candy",  e:"🍬",r:11, pts:1,  n:78,label:"les bonbons"},
-  {kind:"star",   e:"⭐",r:13, pts:1,  n:58,label:"les étoiles"},
-  {kind:"cupcake",e:"🧁",r:15, pts:2,  n:50,label:"les cupcakes"},
-  {kind:"balloon",e:"🎈",r:17, pts:2,  n:46,label:"les ballons"},
-  {kind:"gift",   e:"🎁",r:19, pts:3,  n:40,label:"les cadeaux"},
-  {kind:"flower", e:"🌸",r:21, pts:4,  n:34,label:"les fleurs"},
-  {kind:"teddy",  e:"🧸",r:23, pts:5,  n:30,label:"les peluches"},
-  {kind:"chair",  e:"🪑",r:27, pts:7,  n:26,label:"les chaises"},
-  {kind:"table",  e:"⛱️",r:32, pts:9,  n:22,label:"les tables"},
-  {kind:"snowman",e:"⛄",r:36, pts:12, n:18,label:"les bonhommes de neige"},
-  {kind:"pine",   e:"🌲",r:41, pts:15, n:20,label:"les sapins"},
-  {kind:"lamp",   e:"💡",r:47, pts:20, n:16,label:"les lampadaires"},
-  {kind:"car",    e:"🚗",r:55, pts:28, n:16,label:"les voitures"},
-  {kind:"truck",  e:"🚚",r:67, pts:40, n:12,label:"les camions"},
-  {kind:"house",  e:"🏠",r:81, pts:60, n:10,label:"les maisons"},
-  {kind:"building",e:"🏢",r:98,pts:90, n:7, label:"les immeubles"},
-  {kind:"tower",  e:"🕰️",r:118,pts:140,n:4, label:"la tour de l’horloge"}
-];
+var HOLE_PONDS=[{x:620,y:620,rx:300,ry:170},{x:1980,y:760,rx:340,ry:190},
+  {x:760,y:2050,rx:360,ry:200},{x:2050,y:2050,rx:300,ry:170}];
+var HOLE_MAPS={
+  fete:{name:"Fête du Nouvel An",icon:"🎆",border:"#f5c04e",
+    dots:["#f5c04e","#ff5c8a","#2dd4bf","#7cc7ff","#a78bfa"],
+    types:[
+      {kind:"candy",e:"🍬",r:11,pts:1,n:84,label:"les bonbons"},
+      {kind:"star",e:"⭐",r:13,pts:1,n:62,label:"les étoiles"},
+      {kind:"cupcake",e:"🧁",r:15,pts:2,n:54,label:"les cupcakes"},
+      {kind:"balloon",e:"🎈",r:17,pts:2,n:50,label:"les ballons"},
+      {kind:"gift",e:"🎁",r:19,pts:3,n:44,label:"les cadeaux"},
+      {kind:"flower",e:"🌸",r:21,pts:4,n:36,label:"les fleurs"},
+      {kind:"teddy",e:"🧸",r:23,pts:5,n:32,label:"les peluches"},
+      {kind:"chair",e:"🪑",r:27,pts:7,n:28,label:"les chaises"},
+      {kind:"table",e:"⛱️",r:32,pts:9,n:24,label:"les tables"},
+      {kind:"snowman",e:"⛄",r:36,pts:12,n:20,label:"les bonhommes de neige"},
+      {kind:"pine",e:"🌲",r:41,pts:15,n:22,label:"les sapins"},
+      {kind:"lamp",e:"💡",r:47,pts:20,n:18,label:"les lampadaires"},
+      {kind:"car",e:"🚗",r:55,pts:28,n:18,label:"les voitures"},
+      {kind:"truck",e:"🚚",r:67,pts:40,n:14,label:"les camions"},
+      {kind:"house",e:"🏠",r:81,pts:60,n:12,label:"les maisons"},
+      {kind:"building",e:"🏢",r:98,pts:90,n:8,label:"les immeubles"},
+      {kind:"tower",e:"🕰️",r:118,pts:140,n:5,label:"la tour de l’horloge"}
+    ]},
+  ville:{name:"Ville",icon:"🏙️",border:"#7cc7ff",
+    dots:["#f5c04e","#ffffff","#7cc7ff","#ff8fab"],
+    types:[
+      {kind:"cone",e:"🚧",r:11,pts:1,n:78,label:"les cônes"},
+      {kind:"mailbox",e:"📮",r:14,pts:2,n:58,label:"les boîtes aux lettres"},
+      {kind:"cupcake",e:"🧁",r:15,pts:2,n:48,label:"les gâteaux de la boulangerie"},
+      {kind:"hydrant",e:"🧯",r:17,pts:3,n:46,label:"les bouches d’incendie"},
+      {kind:"balloon",e:"🎈",r:19,pts:3,n:38,label:"les ballons"},
+      {kind:"bench",e:"🪑",r:23,pts:5,n:38,label:"les bancs"},
+      {kind:"chair",e:"🪑",r:27,pts:7,n:28,label:"les chaises de café"},
+      {kind:"table",e:"⛱️",r:32,pts:9,n:24,label:"les tables de café"},
+      {kind:"pine",e:"🌲",r:41,pts:15,n:24,label:"les arbres de la rue"},
+      {kind:"lamp",e:"💡",r:47,pts:20,n:20,label:"les lampadaires"},
+      {kind:"car",e:"🚗",r:55,pts:28,n:20,label:"les voitures"},
+      {kind:"truck",e:"🚚",r:67,pts:40,n:15,label:"les camions"},
+      {kind:"house",e:"🏠",r:81,pts:60,n:12,label:"les maisons"},
+      {kind:"building",e:"🏢",r:98,pts:90,n:10,label:"les immeubles"},
+      {kind:"tower",e:"🕰️",r:118,pts:140,n:5,label:"la tour de l’horloge"}
+    ]},
+  parc:{name:"Parc",icon:"🌳",border:"#7ee2a8",
+    dots:["#ffffff","#ffd166","#ff8fab","#c4b5fd"],
+    types:[
+      {kind:"candy",e:"🍬",r:11,pts:1,n:66,label:"les bonbons du pique-nique"},
+      {kind:"flower",e:"🌸",r:13,pts:1,n:84,label:"les fleurs"},
+      {kind:"cupcake",e:"🧁",r:15,pts:2,n:52,label:"les cupcakes"},
+      {kind:"balloon",e:"🎈",r:17,pts:2,n:48,label:"les ballons"},
+      {kind:"gift",e:"🎁",r:19,pts:3,n:36,label:"les cadeaux"},
+      {kind:"teddy",e:"🧸",r:23,pts:5,n:34,label:"les peluches"},
+      {kind:"bench",e:"🪑",r:27,pts:7,n:32,label:"les bancs"},
+      {kind:"table",e:"⛱️",r:32,pts:9,n:26,label:"les tables de pique-nique"},
+      {kind:"pine",e:"🌲",r:41,pts:15,n:32,label:"les grands arbres"},
+      {kind:"lamp",e:"💡",r:47,pts:20,n:18,label:"les lampadaires"},
+      {kind:"house",e:"🏠",r:64,pts:45,n:12,label:"les kiosques"},
+      {kind:"truck",e:"🚚",r:74,pts:55,n:10,label:"les camions de glaces"},
+      {kind:"building",e:"🏢",r:98,pts:90,n:6,label:"le château du parc"},
+      {kind:"tower",e:"🕰️",r:118,pts:140,n:4,label:"la grande tour"}
+    ]},
+  plage:{name:"Plage",icon:"🏖️",border:"#35c4e8",
+    dots:["#ffffff","#f5c04e","#ff8fab","#2dd4bf"],
+    types:[
+      {kind:"shell",e:"🐚",r:11,pts:1,n:84,label:"les coquillages"},
+      {kind:"star",e:"⭐",r:13,pts:1,n:66,label:"les étoiles de mer"},
+      {kind:"icecream",e:"🍦",r:15,pts:2,n:56,label:"les glaces"},
+      {kind:"balloon",e:"🎈",r:17,pts:2,n:42,label:"les ballons"},
+      {kind:"crab",e:"🦀",r:20,pts:4,n:42,label:"les crabes"},
+      {kind:"bucket",e:"🪣",r:23,pts:5,n:38,label:"les seaux"},
+      {kind:"chair",e:"🪑",r:27,pts:7,n:32,label:"les transats"},
+      {kind:"table",e:"⛱️",r:32,pts:9,n:28,label:"les parasols"},
+      {kind:"palm",e:"🌴",r:41,pts:15,n:28,label:"les palmiers"},
+      {kind:"boat",e:"⛵",r:55,pts:28,n:14,label:"les bateaux",zone:"sea"},
+      {kind:"house",e:"🏠",r:74,pts:55,n:12,label:"les cabines de plage"},
+      {kind:"lighthouse",e:"🗼",r:98,pts:90,n:6,label:"les phares"},
+      {kind:"building",e:"🏢",r:118,pts:140,n:4,label:"les grands hôtels"}
+    ]}
+};
+var HOLE_BONUS={
+  speed:{e:"⚡",label:"Vitesse !",color:"#f5c04e"},
+  magnet:{e:"🧲",label:"Aimant !",color:"#ff5c8a"},
+  grow:{e:"⬆️",label:"Tu grossis d’un coup !",color:"#2dd4bf"},
+  time:{e:"⏱️",label:"+15 secondes !",color:"#7cc7ff"},
+  shield:{e:"🛡️",label:"Bouclier !",color:"#a78bfa"}
+};
 var hole=null;
-var holeDurationChoice=90;
+var holeDurationChoice=180;
+var holeMapChoice="fete";
 var holeRaf=null, holeLastT=0, holeLastSent=0, holeBannerTimer=null;
 var holeInput={active:false,ox:0,oy:0,x:0,y:0};
 var holeKeys={};
@@ -6915,64 +7046,112 @@ function holeSpawn(name){
   return name==="Flo"?{x:650,y:1300}:{x:1950,y:1300};
 }
 function holeColor(name){ return name==="Flo"?"#2dd4bf":"#ff5c8a"; }
-function holeGen(seed){
-  var rand=rng(seed), objects=[], dots=[], i, t, tries, x, y, ok, j;
-  for(t=HOLE_TYPES.length-1;t>=0;t--){
-    for(i=0;i<HOLE_TYPES[t].n;i++){
+function holeMapDef(id){ return HOLE_MAPS[id]||HOLE_MAPS.fete; }
+function holeGen(seed,mapId){
+  var map=holeMapDef(mapId), types=map.types;
+  var rand=rng(seed), objects=[], dots=[], bonuses=[], i, t, tries, x, y, ok, j;
+  var spawns=[holeSpawn("Flo"),holeSpawn("Maéva")];
+  for(t=types.length-1;t>=0;t--){
+    for(i=0;i<types[t].n;i++){
       var placed=null;
-      for(tries=0;tries<46&&!placed;tries++){
+      for(tries=0;tries<38&&!placed;tries++){
         x=90+rand()*(HOLE_WORLD-180);
-        y=90+rand()*(HOLE_WORLD-180);
+        if(types[t].zone==="sea") y=120+rand()*350;
+        else if(mapId==="plage") y=700+rand()*(HOLE_WORLD-790);
+        else y=90+rand()*(HOLE_WORLD-180);
         ok=true;
-        var spawns=[holeSpawn("Flo"),holeSpawn("Maéva")];
         for(j=0;j<spawns.length;j++){
           var dx=x-spawns[j].x, dy=y-spawns[j].y;
-          if(dx*dx+dy*dy<135*135){ ok=false; break; }
+          if(dx*dx+dy*dy<150*150){ ok=false; break; }
         }
         if(!ok) continue;
+        if(mapId==="parc"){
+          for(j=0;j<HOLE_PONDS.length;j++){
+            var pd=HOLE_PONDS[j];
+            var ex=(x-pd.x)/(pd.rx+30), ey=(y-pd.y)/(pd.ry+30);
+            if(ex*ex+ey*ey<1){ ok=false; break; }
+          }
+          if(!ok) continue;
+        }
         for(j=0;j<objects.length;j++){
-          var o=objects[j], ddx=x-o.x, ddy=y-o.y, min=(o.r+HOLE_TYPES[t].r)*0.92;
+          var o=objects[j], ddx=x-o.x, ddy=y-o.y, min=(o.r+types[t].r)*0.92;
           if(ddx*ddx+ddy*ddy<min*min){ ok=false; break; }
         }
         if(ok){
-          var kind=HOLE_TYPES[t].kind, rot;
-          if(kind==="car"||kind==="truck")
+          var kind=types[t].kind, rot;
+          if(kind==="car"||kind==="truck"||kind==="boat")
             rot=(rand()<0.5?0:Math.PI/2)+(rand()-0.5)*0.22;
-          else if(kind==="candy"||kind==="star"||kind==="flower")
+          else if(kind==="candy"||kind==="star"||kind==="flower"||kind==="shell")
             rot=rand()*6.283;
           else rot=(rand()-0.5)*0.12;
-          placed={id:objects.length,kind:kind,e:HOLE_TYPES[t].e,
-            r:HOLE_TYPES[t].r,pts:HOLE_TYPES[t].pts,tier:t,x:x,y:y,
-            v:Math.floor(rand()*5),rot:rot,eaten:false};
+          placed={id:objects.length,kind:kind,e:types[t].e,
+            r:types[t].r,pts:types[t].pts,tier:t,x:x,y:y,ox:x,oy:y,
+            v:Math.floor(rand()*5),rot:rot,eaten:false,respawnAt:0,bornAt:0};
         }
       }
       if(placed) objects.push(placed);
     }
   }
-  var colors=["#f5c04e","#ff5c8a","#2dd4bf","#7cc7ff","#a78bfa"];
-  for(i=0;i<340;i++){
-    dots.push({x:rand()*HOLE_WORLD,y:rand()*HOLE_WORLD,
-      c:colors[Math.floor(rand()*colors.length)],r:2+rand()*3});
+  for(i=0;i<320;i++){
+    dots.push({x:rand()*HOLE_WORLD,
+      y:mapId==="plage"?640+rand()*(HOLE_WORLD-640):rand()*HOLE_WORLD,
+      c:map.dots[Math.floor(rand()*map.dots.length)],r:2+rand()*3});
   }
-  return {objects:objects,dots:dots};
+  /* Bonus à ramasser : 15 sur la carte, les mêmes pour les deux,
+     ils reviennent au même endroit après avoir été ramassés. */
+  var kinds=shuffle(["speed","magnet","grow","time","shield",
+    "speed","magnet","grow","time","shield",
+    "speed","magnet","grow","time","shield"],rand);
+  for(i=0;i<kinds.length;i++){
+    var bp=null;
+    for(tries=0;tries<60&&!bp;tries++){
+      x=160+rand()*(HOLE_WORLD-320);
+      y=mapId==="plage"?740+rand()*(HOLE_WORLD-900):160+rand()*(HOLE_WORLD-320);
+      ok=true;
+      for(j=0;j<spawns.length;j++){
+        var bdx=x-spawns[j].x, bdy=y-spawns[j].y;
+        if(bdx*bdx+bdy*bdy<220*220){ ok=false; break; }
+      }
+      if(!ok) continue;
+      for(j=0;j<bonuses.length;j++){
+        var bd=bonuses[j], bddx=x-bd.x, bddy=y-bd.y;
+        if(bddx*bddx+bddy*bddy<300*300){ ok=false; break; }
+      }
+      if(ok) bp={id:bonuses.length,kind:kinds[i],x:x,y:y,r:26,
+        taken:false,respawnAt:0};
+    }
+    if(bp) bonuses.push(bp);
+  }
+  return {objects:objects,dots:dots,bonuses:bonuses};
 }
 function holeFmtTime(sec){
   sec=Math.max(0,Math.ceil(sec));
   return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2);
 }
+var holeMapUiShown="";
+function holeMapUi(){
+  if(holeMapUiShown===holeMapChoice) return;
+  holeMapUiShown=holeMapChoice;
+  document.querySelectorAll("[data-hole-map]").forEach(function(btn){
+    var on=btn.getAttribute("data-hole-map")===holeMapChoice;
+    btn.classList.toggle("on",on);
+    btn.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
 function holeRender(){
   var presence=$("hole-presence");
   if(!presence) return;
+  holeMapUi();
   var other=liveRemoteName||liveOtherName();
   if(liveConnected){
     presence.className="hole-presence online";
     presence.innerHTML="🟢 "+drawEscape(other)+" est là ! Tu joues en tant que <strong>"
-      +drawEscape(liveMyName)+"</strong>. Lancez la partie : vous serez sur la même carte, chacun son trou noir.";
+      +drawEscape(liveMyName)+"</strong>. Choisissez une carte et lancez la partie : même carte pour les deux, et le plus gros peut avaler l’autre !";
   }else{
     presence.className="hole-presence";
     presence.textContent="Tu peux jouer tout seul dès maintenant, ou inviter "
       +(liveMyName==="Flo"?"Maéva":"Flo")
-      +" avec le salon « Jouer ensemble » en haut de la page pour faire la course à deux 🎆";
+      +" avec le salon « Jouer ensemble » en haut de la page pour jouer à deux sur la même carte 🎆";
   }
   $("hole-start").textContent=liveConnected?"🕳️ Commencer à deux !":"🕳️ Commencer la partie";
   $("hole-scores").hidden=!hole;
@@ -6983,16 +7162,35 @@ function holeRender(){
     $("hole-score-soeur").textContent=soeur?soeur.score:0;
   }
 }
+var holeFxShown="";
 function holeHud(){
   if(!hole) return;
-  var remain=(hole.endAt-Date.now())/1000;
+  var now=Date.now();
+  var remain=(hole.endAt-now)/1000;
   $("hole-timer").textContent=holeFmtTime(remain);
-  $("hole-timer-pill").classList.toggle("urgent",remain<=10&&hole.phase==="playing");
+  $("hole-timer-pill").classList.toggle("urgent",remain<=15&&hole.phase==="playing");
   $("hole-hud-score").textContent=hole.me.score;
   $("hole-hud-count").textContent=hole.me.count;
   var pct=Math.round(Math.min(100,Math.max(4,(hole.me.r-24)/(165-24)*100)));
   $("hole-sizebar").style.width=pct+"%";
   $("hole-sizebar-wrap").setAttribute("aria-valuenow",String(pct));
+  /* Bonus actifs et réapparition, mis à jour seulement si ça change */
+  var fx=[];
+  if(hole.me.deadUntil>now)
+    fx.push({cls:"fx-dead",text:"🕳️ Avalé ! Retour dans "+Math.ceil((hole.me.deadUntil-now)/1000)+" s"});
+  if(hole.me.fx.speedUntil>now)
+    fx.push({cls:"fx-speed",text:"⚡ Vitesse "+Math.ceil((hole.me.fx.speedUntil-now)/1000)+" s"});
+  if(hole.me.fx.magnetUntil>now)
+    fx.push({cls:"fx-magnet",text:"🧲 Aimant "+Math.ceil((hole.me.fx.magnetUntil-now)/1000)+" s"});
+  if(hole.me.fx.shieldUntil>now)
+    fx.push({cls:"fx-shield",text:"🛡️ Bouclier "+Math.ceil((hole.me.fx.shieldUntil-now)/1000)+" s"});
+  var sig=fx.map(function(f){ return f.text; }).join("|");
+  if(sig!==holeFxShown){
+    holeFxShown=sig;
+    $("hole-fx").innerHTML=fx.map(function(f){
+      return '<span class="hole-fx-pill '+f.cls+'">'+f.text+"</span>";
+    }).join("");
+  }
   holeRender();
 }
 function holeBanner(text){
@@ -7001,26 +7199,43 @@ function holeBanner(text){
   clearTimeout(holeBannerTimer);
   holeBannerTimer=setTimeout(function(){ b.hidden=true; },2600);
 }
-function holeStartLocal(seed,duration,startAt,duo,eatenIds){
-  var gen=holeGen(seed);
-  if(eatenIds) eatenIds.forEach(function(id){
-    if(gen.objects[id]) gen.objects[id].eaten=true;
+function holeFreshPlayer(spawn){
+  return {x:spawn.x,y:spawn.y,dx:spawn.x,dy:spawn.y,r:24,score:0,count:0,
+    eatenPlayers:0,deadUntil:0,respawnR:24,seen:false,
+    fx:{speedUntil:0,magnetUntil:0,shieldUntil:0,speed:false,magnet:false,shield:false}};
+}
+function holeStartLocal(seed,duration,startAt,duo,opts){
+  opts=opts||{};
+  var mapId=HOLE_MAPS[opts.map]?opts.map:"fete";
+  holeMapChoice=mapId; holeMapUi();
+  var gen=holeGen(seed,mapId);
+  if(opts.eaten) opts.eaten.forEach(function(id){
+    if(gen.objects[id]){ gen.objects[id].eaten=true;
+      gen.objects[id].respawnAt=Date.now()+20000; }
+  });
+  if(opts.bonuses) opts.bonuses.forEach(function(id){
+    if(gen.bonuses[id]){ gen.bonuses[id].taken=true;
+      gen.bonuses[id].respawnAt=Date.now()+25000; }
   });
   var spawn=holeSpawn(liveMyName), otherSpawn=holeSpawn(holeOther(liveMyName));
-  hole={seed:seed,duration:duration,startAt:startAt,endAt:startAt+duration*1000,
-    phase:"playing",duo:!!duo,objects:gen.objects,dots:gen.dots,winCounted:false,
-    me:{x:spawn.x,y:spawn.y,r:24,score:0,count:0,tier:2},
-    remote:duo?{x:otherSpawn.x,y:otherSpawn.y,dx:otherSpawn.x,dy:otherSpawn.y,
-      r:24,score:0,count:0,seen:false}:null};
-  holeAnims=[]; holePopups=[]; holePulses=[];
+  hole={seed:seed,map:mapId,types:holeMapDef(mapId).types,
+    duration:duration,startAt:startAt,
+    endAt:opts.endAt||(startAt+duration*1000),
+    phase:"playing",duo:!!duo,objects:gen.objects,dots:gen.dots,
+    bonuses:gen.bonuses,winCounted:false,pendingEat:null,
+    me:holeFreshPlayer(spawn),
+    remote:duo?holeFreshPlayer(otherSpawn):null};
+  hole.me.seen=true;
+  holeAnims=[]; holePopups=[]; holePulses=[]; holeFxShown="";
   holeInput.active=false; holeKeys={};
   $("hole-lobby").hidden=true;
   $("hole-finished").hidden=true;
   $("hole-game").hidden=false;
   $("hole-status").textContent=duo
-    ? "C’est parti ! Avale plus que "+holeOther(liveMyName)+" 🎆"
-    : "C’est parti ! Commence par les bonbons 🍬, les étoiles ⭐ et les cupcakes 🧁";
-  holeBanner("🎆 Prêt ? Avale tout !");
+    ? "C’est parti sur la carte "+holeMapDef(mapId).name+" ! Grossis plus que "
+      +holeOther(liveMyName)+", ramasse les bonus… et si tu deviens beaucoup plus gros, avale-le ! 🕳️"
+    : "C’est parti sur la carte "+holeMapDef(mapId).name+" ! Commence par les plus petits objets, ramasse les bonus qui brillent ⭐";
+  holeBanner(holeMapDef(mapId).icon+" "+holeMapDef(mapId).name+" — avale tout !");
   hole.sorted=hole.objects.slice().sort(function(a,b){ return a.r-b.r; });
   holeResize();
   holeHud();
@@ -7032,16 +7247,22 @@ function holeStartBtn(){
   var seed=Math.floor(Math.random()*4294967295);
   var startAt=Date.now()+700;
   if(liveConnected){
-    liveSend({type:"hole-start",seed:seed,duration:holeDurationChoice,startAt:startAt});
+    liveSend({type:"hole-start",seed:seed,duration:holeDurationChoice,
+      startAt:startAt,map:holeMapChoice});
   }
-  holeStartLocal(seed,holeDurationChoice,startAt,liveConnected,null);
+  holeStartLocal(seed,holeDurationChoice,startAt,liveConnected,{map:holeMapChoice});
   if(typeof progPlay==="function") progPlay("trou");
 }
 function holeSendState(final){
   if(!hole||!liveConnected) return;
+  var now=Date.now();
   liveSend({type:final?"hole-finish":"hole-state",
     x:Math.round(hole.me.x),y:Math.round(hole.me.y),
-    r:Math.round(hole.me.r*10)/10,score:hole.me.score,count:hole.me.count});
+    r:Math.round(hole.me.r*10)/10,score:hole.me.score,count:hole.me.count,
+    eatenPlayers:hole.me.eatenPlayers,endAt:hole.endAt,map:hole.map,
+    deadIn:Math.max(0,hole.me.deadUntil-now),
+    fx:{speed:hole.me.fx.speedUntil>now,magnet:hole.me.fx.magnetUntil>now,
+      shield:hole.me.fx.shieldUntil>now}});
 }
 function holeFinish(broadcast){
   if(!hole||hole.phase==="finished") return;
@@ -7054,19 +7275,25 @@ function holeFinish(broadcast){
   if(hole.duo&&remote){
     if(me.score>remote.score){
       icon="🏆"; title="Bravo "+liveMyName+", tu gagnes !";
-      sub="Ton trou noir a avalé plus que celui de "+holeOther(liveMyName)+". Quelle partie 🎆";
+      sub="Ton trou noir a avalé plus que celui de "+holeOther(liveMyName)
+        +" sur la carte "+holeMapDef(hole.map).name+". Quelle partie 🎆";
     }else if(me.score<remote.score){
       icon="🕳️"; title=holeOther(liveMyName)+" gagne cette fois !";
-      sub="Son trou noir était le plus gourmand. Revanche ?";
+      sub="Son trou noir était le plus gourmand sur la carte "
+        +holeMapDef(hole.map).name+". Revanche ?";
     }else{
       icon="🤝"; title="Égalité parfaite !";
       sub="Même score pour les deux trous noirs, bravo à vous deux 🎆";
     }
+    if(me.eatenPlayers>0)
+      sub+=" Tu as avalé "+holeOther(liveMyName)+" "+me.eatenPlayers
+        +" fois, quel ogre ! 🕳️";
   }else{
     title="Partie terminée, "+liveMyName+" !";
-    sub="Tu as avalé "+me.count+" objet"+(me.count>1?"s":"")
-      +(me.count===0?". La prochaine partie sera la bonne, commence par les bonbons 🍬 !"
-        :" et ton trou noir est devenu "+(me.r>=118?"géant 🕰️":me.r>=98?"géant 🏢":me.r>=81?"énorme 🏠":me.r>=55?"très gros 🚗":"bien gros ⭐")+".");
+    sub="Sur la carte "+holeMapDef(hole.map).name+", tu as avalé "+me.count
+      +" objet"+(me.count>1?"s":"")
+      +(me.count===0?". La prochaine partie sera la bonne, commence par les plus petits !"
+        :" et ton trou noir est devenu "+(me.r>=118?"géant 🕰️":me.r>=98?"géant 🏢":me.r>=74?"énorme 🏠":me.r>=55?"très gros 🚗":"bien gros ⭐")+".");
   }
   var scoresHtml;
   if(hole.duo&&remote){
@@ -7083,8 +7310,8 @@ function holeFinish(broadcast){
     +'<h3>'+drawEscape(title)+'</h3><p>'+drawEscape(sub)+'</p>'
     +scoresHtml
     +'<div class="hole-actions">'
-    +'<button type="button" class="btn" id="hole-replay">🕳️ Rejouer</button>'
-    +'<button type="button" class="btn ghost" id="hole-lobby-btn">Retour au menu du trou noir</button>'
+    +'<button type="button" class="btn" id="hole-replay">🕳️ Rejouer sur la même carte</button>'
+    +'<button type="button" class="btn ghost" id="hole-lobby-btn">Choisir une autre carte</button>'
     +'</div></div>';
   $("hole-game").hidden=true;
   $("hole-finished").hidden=false;
@@ -7102,9 +7329,10 @@ function holeFinish(broadcast){
     if(typeof progWin==="function") progWin("trou");
   }
 }
-function holeEat(obj,byMe){
+function holeEat(obj,byMe,respawnAt){
   if(obj.eaten) return;
   obj.eaten=true;
+  obj.respawnAt=respawnAt||(Date.now()+(obj.r>=55?45000:22000));
   holeAnims.push({kind:obj.kind,v:obj.v,rot:obj.rot,x:obj.x,y:obj.y,
     r:obj.r,t:0,byMe:byMe});
   holePulses.push({t:0,byMe:byMe});
@@ -7115,25 +7343,146 @@ function holeEat(obj,byMe){
     hole.me.r=Math.min(165,Math.sqrt(hole.me.r*hole.me.r+obj.r*obj.r*0.20));
     holePopups.push({x:obj.x,y:obj.y-obj.r,text:"+"+obj.pts,t:0});
     beep(520+Math.min(700,obj.pts*26),0.09,0,0.10);
-    for(var t=0;t<HOLE_TYPES.length;t++){
-      if(before<HOLE_TYPES[t].r/1.02&&hole.me.r>=HOLE_TYPES[t].r/1.02&&t>=7){
-        holeBanner("🎉 Tu peux avaler "+HOLE_TYPES[t].label+" "+HOLE_TYPES[t].e+" !");
+    for(var t=0;t<hole.types.length;t++){
+      if(before<hole.types[t].r/1.02&&hole.me.r>=hole.types[t].r/1.02&&hole.types[t].r>=27){
+        holeBanner("🎉 Tu peux avaler "+hole.types[t].label+" "+hole.types[t].e+" !");
         beep(880,0.14); beep(1175,0.18,0.1);
       }
     }
     if(liveConnected){
       liveSend({type:"hole-eat",id:obj.id,score:hole.me.score,count:hole.me.count,
-        r:Math.round(hole.me.r*10)/10,
+        r:Math.round(hole.me.r*10)/10,respawnAt:obj.respawnAt,
         x:Math.round(hole.me.x),y:Math.round(hole.me.y)});
     }
     holeHud();
   }
+}
+function holeBonusPickup(b,byMe,respawnAt,endAtOpt){
+  if(!b||b.taken) return;
+  var def=HOLE_BONUS[b.kind]||HOLE_BONUS.speed;
+  var now=Date.now();
+  b.taken=true;
+  b.respawnAt=respawnAt||(now+28000);
+  holePulses.push({t:0,byMe:byMe});
+  if(byMe){
+    hole.me.score+=b.kind==="grow"?25:10;
+    if(b.kind==="speed") hole.me.fx.speedUntil=now+8000;
+    else if(b.kind==="magnet") hole.me.fx.magnetUntil=now+10000;
+    else if(b.kind==="shield") hole.me.fx.shieldUntil=now+12000;
+    else if(b.kind==="grow")
+      hole.me.r=Math.min(165,hole.me.r*1.16+4);
+    else if(b.kind==="time"){ hole.endAt+=15000; hole.duration+=15; }
+    holePopups.push({x:b.x,y:b.y-30,text:def.e+" "+def.label,t:0,big:true});
+    holeBanner(def.e+" Bonus : "+def.label);
+    beep(880,0.12); beep(1175,0.14,0.09); beep(1568,0.18,0.18);
+    if(liveConnected){
+      liveSend({type:"hole-bonus",id:b.id,kind:b.kind,respawnAt:b.respawnAt,
+        endAt:hole.endAt,score:hole.me.score,
+        r:Math.round(hole.me.r*10)/10,
+        x:Math.round(hole.me.x),y:Math.round(hole.me.y)});
+    }
+  }else{
+    if(b.kind==="time"&&typeof endAtOpt==="number")
+      hole.endAt=Math.max(hole.endAt,endAtOpt);
+    holePopups.push({x:b.x,y:b.y-30,text:def.e,t:0,big:true});
+    $("hole-status").textContent=holeOther(liveMyName)
+      +" a ramassé un bonus "+def.e+" "+def.label
+      +(b.kind==="time"?" Vous gagnez tous les deux 15 secondes !":"");
+  }
+  holeHud();
+}
+/* Avaler l'autre joueur : seulement si on est beaucoup plus gros */
+function holeEatPlayer(){
+  var now=Date.now(), remote=hole.remote;
+  if(!remote||remote.deadUntil>now) return;
+  hole.pendingEat={score:hole.me.score,r:hole.me.r,
+    eatenPlayers:hole.me.eatenPlayers,at:now};
+  remote.deadUntil=now+3000;
+  hole.me.score+=120;
+  hole.me.eatenPlayers++;
+  hole.me.r=Math.min(165,Math.sqrt(hole.me.r*hole.me.r+remote.r*remote.r*0.14));
+  holePopups.push({x:remote.dx,y:remote.dy-remote.r,text:"+120 🕳️",t:0,big:true});
+  holePulses.push({t:0,byMe:true});
+  holeBanner("🕳️ Tu as avalé "+holeOther(liveMyName)+" ! +120 points");
+  $("hole-status").textContent=holeOther(liveMyName)
+    +" réapparaît dans quelques secondes, plus petit. Continue de grossir !";
+  beep(392,0.16); beep(587,0.16,0.12); beep(880,0.22,0.24);
+  if(liveConnected){
+    liveSend({type:"hole-eat-player",respawnIn:3000,score:hole.me.score,
+      r:Math.round(hole.me.r*10)/10,eatenPlayers:hole.me.eatenPlayers,
+      x:Math.round(hole.me.x),y:Math.round(hole.me.y)});
+  }
+  holeHud();
+}
+function holeEatenByRemote(data){
+  var now=Date.now();
+  if(hole.me.deadUntil>now) return;
+  if(hole.me.fx.shieldUntil>now){
+    holeBanner("🛡️ Ton bouclier t’a protégé !");
+    $("hole-status").textContent=holeOther(liveMyName)
+      +" a essayé de t’avaler, mais ton bouclier t’a protégé. Fuis et grossis !";
+    beep(740,0.14); beep(988,0.18,0.1);
+    if(liveConnected) liveSend({type:"hole-eat-blocked"});
+    holeSendState(false);
+    return;
+  }
+  hole.me.deadUntil=now+((data&&data.respawnIn)||3000);
+  hole.me.respawnR=Math.max(24,hole.me.r*0.55);
+  hole.me.fx.speedUntil=0; hole.me.fx.magnetUntil=0;
+  holeBanner("🕳️ "+holeOther(liveMyName)+" t’a avalé !");
+  $("hole-status").textContent="Tu réapparais dans quelques secondes, plus petit et protégé un instant. Évite les très gros trous !";
+  beep(587,0.16); beep(392,0.2,0.14); beep(262,0.26,0.28);
+  holeSendState(false);
+  holeHud();
+}
+function holeRespawnMe(){
+  var now=Date.now();
+  var spawn=holeSpawn(liveMyName);
+  if(hole.remote&&hole.remote.seen&&hole.remote.deadUntil<=now){
+    var dx=hole.remote.dx-spawn.x, dy=hole.remote.dy-spawn.y;
+    if(dx*dx+dy*dy<340*340) spawn=holeSpawn(holeOther(liveMyName));
+  }
+  hole.me.x=spawn.x; hole.me.y=spawn.y;
+  hole.me.r=hole.me.respawnR||24;
+  hole.me.deadUntil=0;
+  hole.me.fx.shieldUntil=now+3000;
+  holeBanner("✨ Tu réapparais ! Bouclier 3 secondes");
+  $("hole-status").textContent="Te revoilà, plus petit mais protégé un instant. Avale vite les petits objets pour regrossir !";
+  beep(659,0.12); beep(988,0.16,0.1);
+  holeSendState(false);
 }
 function holeStep(dt){
   if(!hole||hole.phase!=="playing") return;
   var now=Date.now();
   if(now>=hole.endAt){ holeFinish(true); return; }
   if(now<hole.startAt){ holeHud(); return; }
+  /* Les objets et bonus avalés reviennent, pour les longues parties */
+  var i, o;
+  for(i=0;i<hole.objects.length;i++){
+    o=hole.objects[i];
+    if(o.eaten&&o.respawnAt&&now>=o.respawnAt){
+      o.eaten=false; o.respawnAt=0; o.x=o.ox; o.y=o.oy; o.bornAt=now;
+    }
+  }
+  for(i=0;i<hole.bonuses.length;i++){
+    var bb=hole.bonuses[i];
+    if(bb.taken&&bb.respawnAt&&now>=bb.respawnAt){
+      bb.taken=false; bb.respawnAt=0;
+    }
+  }
+  if(hole.remote){
+    hole.remote.dx+=(hole.remote.x-hole.remote.dx)*Math.min(1,dt*9);
+    hole.remote.dy+=(hole.remote.y-hole.remote.dy)*Math.min(1,dt*9);
+  }
+  /* Avalé : on attend, puis on réapparaît plus petit */
+  if(hole.me.deadUntil>now){
+    if(liveConnected&&now-holeLastSent>130){
+      holeLastSent=now; holeSendState(false);
+    }
+    holeHud();
+    return;
+  }
+  if(hole.me.deadUntil){ holeRespawnMe(); }
   var vx=0, vy=0;
   if(holeInput.active){ vx=holeInput.x; vy=holeInput.y; }
   if(holeKeys.left) vx-=1;
@@ -7144,19 +7493,29 @@ function holeStep(dt){
   if(len>0.08){
     if(len>1){ vx/=len; vy/=len; }
     var speed=Math.max(185,340*Math.pow(24/hole.me.r,0.25));
+    if(hole.me.fx.speedUntil>now) speed*=1.55;
     hole.me.x+=vx*speed*dt;
     hole.me.y+=vy*speed*dt;
   }
   hole.me.x=Math.max(hole.me.r,Math.min(HOLE_WORLD-hole.me.r,hole.me.x));
   hole.me.y=Math.max(hole.me.r,Math.min(HOLE_WORLD-hole.me.r,hole.me.y));
-  /* Manger ce qui est plus petit, être bloqué par ce qui est trop gros */
+  /* Manger ce qui est plus petit, être bloqué par ce qui est trop gros.
+     L'aimant attire les objets mangeables autour du trou. */
+  var magnet=hole.me.fx.magnetUntil>now;
+  var magnetR=Math.max(270,hole.me.r*4.2);
   var blocked=false;
-  for(var i=0;i<hole.objects.length;i++){
-    var o=hole.objects[i];
+  for(i=0;i<hole.objects.length;i++){
+    o=hole.objects[i];
     if(o.eaten) continue;
     var dx=o.x-hole.me.x, dy=o.y-hole.me.y;
     var dist=Math.sqrt(dx*dx+dy*dy);
     if(o.r<=hole.me.r*1.02){
+      if(magnet&&dist<magnetR&&dist>hole.me.r*0.55&&dist>0.01){
+        var pull=Math.min(dist-hole.me.r*0.4,480*dt);
+        o.x-=dx/dist*pull; o.y-=dy/dist*pull;
+        dx=o.x-hole.me.x; dy=o.y-hole.me.y;
+        dist=Math.sqrt(dx*dx+dy*dy);
+      }
       if(dist<hole.me.r*0.92) holeEat(o,true);
     }else if(dist<hole.me.r*0.72+o.r*0.55&&dist>0.01){
       var push=(hole.me.r*0.72+o.r*0.55-dist);
@@ -7169,9 +7528,45 @@ function holeStep(dt){
     hole.blockedAt=now;
     $("hole-status").textContent="Trop gros pour l’instant ! Grossis encore, puis reviens l’avaler 🕳️";
   }
-  if(hole.remote){
-    hole.remote.dx+=(hole.remote.x-hole.remote.dx)*Math.min(1,dt*9);
-    hole.remote.dy+=(hole.remote.y-hole.remote.dy)*Math.min(1,dt*9);
+  /* Ramasser les bonus */
+  for(i=0;i<hole.bonuses.length;i++){
+    var b=hole.bonuses[i];
+    if(b.taken) continue;
+    var bdx=b.x-hole.me.x, bdy=b.y-hole.me.y;
+    if(bdx*bdx+bdy*bdy<(hole.me.r+22)*(hole.me.r+22))
+      holeBonusPickup(b,true);
+  }
+  /* Se manger entre joueurs */
+  if(hole.duo&&hole.remote&&hole.remote.seen&&hole.remote.deadUntil<=now){
+    var pdx=hole.remote.dx-hole.me.x, pdy=hole.remote.dy-hole.me.y;
+    var pdist=Math.sqrt(pdx*pdx+pdy*pdy);
+    var iCanEat=hole.me.r>=hole.remote.r*1.25
+      &&pdist<hole.me.r-hole.remote.r*0.30;
+    var heCanEat=hole.remote.r>=hole.me.r*1.25
+      &&pdist<hole.remote.r-hole.me.r*0.30;
+    if(iCanEat){
+      if(hole.remote.fx.shield){
+        if(now-(hole.shieldMsgAt||0)>3000){
+          hole.shieldMsgAt=now;
+          holeBanner("🛡️ "+holeOther(liveMyName)+" a un bouclier, impossible de l’avaler !");
+        }
+        if(pdist>0.01){
+          hole.me.x-=pdx/pdist*3; hole.me.y-=pdy/pdist*3;
+        }
+      }else{
+        holeEatPlayer();
+      }
+    }else if(heCanEat&&hole.me.fx.shieldUntil>now){
+      if(now-(hole.shieldMsgAt||0)>3000){
+        hole.shieldMsgAt=now;
+        holeBanner("🛡️ Ton bouclier te protège, fuis !");
+      }
+    }else if(pdist>0.01&&pdist<(hole.me.r+hole.remote.r)*0.72){
+      /* Tailles proches : on se repousse doucement au lieu de se traverser */
+      var ppush=((hole.me.r+hole.remote.r)*0.72-pdist)*0.45;
+      hole.me.x-=pdx/pdist*ppush;
+      hole.me.y-=pdy/pdist*ppush;
+    }
   }
   if(liveConnected&&now-holeLastSent>130){
     holeLastSent=now;
@@ -7228,7 +7623,29 @@ var HOLE_COLORS={
   building:[["#7cc7ff","#24357a"],["#ffb3c9","#7c2d4e"],["#a7e8d5","#14532d"],
             ["#ffd166","#92400e"],["#c4b5fd","#3b2a6e"]],
   tower:[["#f3ddba","#e05252"],["#ffe9d2","#2563eb"],["#fbeed3","#059669"],
-         ["#f3ddba","#8b5cf6"],["#fff1d6","#b45309"]]
+         ["#f3ddba","#8b5cf6"],["#fff1d6","#b45309"]],
+  cone:[["#f97316","#ffffff"],["#ff5c8a","#ffffff"],["#f5c04e","#24357a"],
+        ["#38bdf8","#ffffff"],["#2dd4bf","#ffffff"]],
+  mailbox:[["#e05252","#f5c04e"],["#2563eb","#ffffff"],["#059669","#fde68a"],
+           ["#8b5cf6","#ffffff"],["#f97316","#fff7e8"]],
+  hydrant:[["#e05252","#f5c04e"],["#f97316","#ffffff"],["#2563eb","#fde68a"],
+           ["#ec4899","#ffffff"],["#059669","#f5c04e"]],
+  bench:[["#b07a45","#1e9e6a"],["#8a5a33","#2563eb"],["#d9a05b","#e83e7a"],
+         ["#9c6642","#f5c04e"],["#7c4a2d","#38bdf8"]],
+  shell:[["#ffb3c9","#e83e7a"],["#ffe3ee","#f59e0b"],["#c4b5fd","#8b5cf6"],
+         ["#a7e8d5","#0ea5e9"],["#ffd166","#e05252"]],
+  crab:[["#e05252","#ffb3c9"],["#f97316","#ffe3ee"],["#ec4899","#ffd1e3"],
+        ["#dc2626","#fde68a"],["#f43f5e","#ffffff"]],
+  bucket:[["#38bdf8","#f5c04e"],["#ff5c8a","#ffffff"],["#2dd4bf","#f97316"],
+          ["#8b5cf6","#ffd166"],["#f5c04e","#e05252"]],
+  icecream:[["#ff8fb5","#fff7e8"],["#a7e8d5","#ffffff"],["#c4b5fd","#ffe3ee"],
+            ["#ffd166","#ffffff"],["#93c5fd","#ffffff"]],
+  palm:[["#1e9e6a","#b07a45"],["#27ae72","#8a5a33"],["#178a5c","#d9a05b"],
+        ["#1e9e6a","#7c4a2d"],["#2fbf71","#b07a45"]],
+  boat:[["#ffffff","#e05252"],["#fff7e8","#2563eb"],["#ffffff","#059669"],
+        ["#ffe3ee","#8b5cf6"],["#ffffff","#f97316"]],
+  lighthouse:[["#ffffff","#e05252"],["#fff7e8","#2563eb"],["#ffffff","#059669"],
+              ["#ffe3ee","#8b5cf6"],["#ffffff","#f97316"]]
 };
 function holeRR(ctx,x,y,w,h,r){
   r=Math.min(r,w/2,h/2);
@@ -7484,6 +7901,139 @@ function holeDrawObject(ctx,kind,v,r,x,y,rot,shadow){
     holeCirc(ctx,0,-0.12*u,0.05*u,"#e83e7a",null,0);
     holeRR(ctx,-0.14*u,0.18*u,0.28*u,0.34*u,0.13*u); holeShape(ctx,"#7cc7ff",ink,lw*0.7);
     holeRR(ctx,-0.2*u,0.6*u,0.4*u,0.38*u,0.18*u); holeShape(ctx,"#7c4a2d",ink,lw*0.8);
+  }else if(kind==="cone"){
+    holePoly(ctx,[-0.34*u,-0.95*u,0.34*u,-0.95*u,0.72*u,0.78*u,-0.72*u,0.78*u],p[0],ink,lw);
+    holePoly(ctx,[-0.5*u,-0.05*u,0.5*u,-0.05*u,0.6*u,0.38*u,-0.6*u,0.38*u],p[1],ink,lw*0.7);
+    holeRR(ctx,-0.92*u,0.72*u,1.84*u,0.28*u,0.1*u); holeShape(ctx,p[0],ink,lw);
+    holeCirc(ctx,0,-0.95*u,0.13*u,p[1],ink,lw*0.7);
+  }else if(kind==="mailbox"){
+    ctx.fillStyle="#5b3a29";
+    ctx.fillRect(-0.5*u,0.42*u,0.18*u,0.58*u);
+    ctx.fillRect(0.32*u,0.42*u,0.18*u,0.58*u);
+    holeRR(ctx,-0.82*u,-0.78*u,1.64*u,1.28*u,0.34*u); holeShape(ctx,p[0],ink,lw);
+    holeRR(ctx,-0.55*u,-0.42*u,1.1*u,0.2*u,0.09*u); holeShape(ctx,"#24357a",ink,lw*0.7);
+    holeCirc(ctx,0,0.18*u,0.17*u,p[1],ink,lw*0.7);
+    holeLine(ctx,0.82*u,-0.5*u,0.82*u,-1.02*u,ink,lw);
+    holePoly(ctx,[0.82*u,-1.02*u,1.22*u,-0.88*u,0.82*u,-0.72*u],p[1],ink,lw*0.7);
+  }else if(kind==="hydrant"){
+    holeCirc(ctx,-0.62*u,-0.05*u,0.26*u,p[0],ink,lw);
+    holeCirc(ctx,0.62*u,-0.05*u,0.26*u,p[0],ink,lw);
+    holeCirc(ctx,-0.62*u,-0.05*u,0.11*u,p[1],ink,lw*0.6);
+    holeCirc(ctx,0.62*u,-0.05*u,0.11*u,p[1],ink,lw*0.6);
+    holeRR(ctx,-0.42*u,-0.55*u,0.84*u,1.35*u,0.2*u); holeShape(ctx,p[0],ink,lw);
+    holeEll(ctx,0,-0.58*u,0.42*u,0.3*u,0,p[0],ink,lw);
+    holeCirc(ctx,0,-0.92*u,0.15*u,p[1],ink,lw*0.7);
+    holeCirc(ctx,0,0.05*u,0.2*u,p[1],ink,lw*0.7);
+    holeRR(ctx,-0.58*u,0.74*u,1.16*u,0.26*u,0.09*u); holeShape(ctx,p[0],ink,lw);
+  }else if(kind==="bench"){
+    for(i=0;i<2;i++){
+      holeRR(ctx,-0.95*u,(-0.88+i*0.42)*u,1.9*u,0.3*u,0.12*u);
+      holeShape(ctx,p[0],ink,lw*0.8);
+    }
+    holeRR(ctx,-1.0*u,0.08*u,2.0*u,0.32*u,0.12*u); holeShape(ctx,p[1],ink,lw);
+    ctx.fillStyle="#3f2a1c";
+    ctx.fillRect(-0.82*u,0.4*u,0.2*u,0.6*u);
+    ctx.fillRect(0.62*u,0.4*u,0.2*u,0.6*u);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.6;
+    ctx.strokeRect(-0.82*u,0.4*u,0.2*u,0.6*u);
+    ctx.strokeRect(0.62*u,0.4*u,0.2*u,0.6*u);
+    holeLine(ctx,-0.9*u,-0.55*u,-0.9*u,0.1*u,ink,lw);
+    holeLine(ctx,0.9*u,-0.55*u,0.9*u,0.1*u,ink,lw);
+  }else if(kind==="shell"){
+    ctx.beginPath();
+    ctx.arc(0,0.55*u,0.95*u,Math.PI,0);
+    ctx.quadraticCurveTo(0.5*u,0.95*u,0,0.78*u);
+    ctx.quadraticCurveTo(-0.5*u,0.95*u,-0.95*u,0.55*u);
+    ctx.closePath(); holeShape(ctx,p[0],ink,lw);
+    for(i=-2;i<=2;i++){
+      var sa=-Math.PI/2+i*0.42;
+      holeLine(ctx,0,0.72*u,Math.cos(sa)*0.88*u,0.55*u+Math.sin(sa)*0.88*u,p[1],lw*0.9);
+    }
+    ctx.beginPath(); ctx.arc(0,0.55*u,0.62*u,Math.PI,0);
+    ctx.strokeStyle=p[1]; ctx.lineWidth=lw*0.9; ctx.stroke();
+    holeCirc(ctx,0,0.72*u,0.14*u,p[1],ink,lw*0.6);
+  }else if(kind==="crab"){
+    for(i=0;i<3;i++){
+      holeLine(ctx,-0.55*u,(0.05+i*0.3)*u,-1.05*u,(-0.15+i*0.42)*u,p[0],lw*1.3);
+      holeLine(ctx,0.55*u,(0.05+i*0.3)*u,1.05*u,(-0.15+i*0.42)*u,p[0],lw*1.3);
+    }
+    holeCirc(ctx,-0.82*u,-0.62*u,0.34*u,p[0],ink,lw);
+    holeCirc(ctx,0.82*u,-0.62*u,0.34*u,p[0],ink,lw);
+    holePoly(ctx,[-0.82*u,-0.62*u,-1.12*u,-0.95*u,-0.52*u,-0.9*u],p[1],ink,lw*0.7);
+    holePoly(ctx,[0.82*u,-0.62*u,1.12*u,-0.95*u,0.52*u,-0.9*u],p[1],ink,lw*0.7);
+    holeEll(ctx,0,0.18*u,0.72*u,0.55*u,0,p[0],ink,lw);
+    holeEll(ctx,0,0.3*u,0.44*u,0.32*u,0,p[1],null,0);
+    holeLine(ctx,-0.22*u,-0.3*u,-0.3*u,-0.68*u,ink,lw);
+    holeLine(ctx,0.22*u,-0.3*u,0.3*u,-0.68*u,ink,lw);
+    holeCirc(ctx,-0.3*u,-0.74*u,0.14*u,"#ffffff",ink,lw*0.7);
+    holeCirc(ctx,0.3*u,-0.74*u,0.14*u,"#ffffff",ink,lw*0.7);
+    holeCirc(ctx,-0.3*u,-0.74*u,0.06*u,"#2b1a12",null,0);
+    holeCirc(ctx,0.3*u,-0.74*u,0.06*u,"#2b1a12",null,0);
+    ctx.beginPath(); ctx.arc(0,0.18*u,0.24*u,0.25,Math.PI-0.25);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw*0.8; ctx.stroke();
+  }else if(kind==="bucket"){
+    ctx.beginPath(); ctx.arc(0,-0.28*u,0.72*u,Math.PI,0);
+    ctx.strokeStyle=ink; ctx.lineWidth=lw; ctx.stroke();
+    holeEll(ctx,0,-0.3*u,0.62*u,0.3*u,0,"#f3ddba",ink,lw*0.8);
+    holePoly(ctx,[-0.78*u,-0.28*u,0.78*u,-0.28*u,0.6*u,0.95*u,-0.6*u,0.95*u],p[0],ink,lw);
+    holeRR(ctx,-0.86*u,-0.42*u,1.72*u,0.28*u,0.12*u); holeShape(ctx,p[1],ink,lw*0.8);
+    holePoly(ctx,holeStarPts(0,0.32*u,0.34*u,0),p[1],ink,lw*0.6);
+    holeLine(ctx,0.45*u,-0.55*u,0.95*u,-1.05*u,"#b07a45",lw*1.2);
+    holeEll(ctx,1.0*u,-1.1*u,0.2*u,0.3*u,0.7,p[1],ink,lw*0.7);
+  }else if(kind==="icecream"){
+    holePoly(ctx,[-0.55*u,0.05*u,0.55*u,0.05*u,0,1.05*u],"#d9a05b",ink,lw);
+    holeLine(ctx,-0.42*u,0.28*u,0.2*u,0.78*u,"rgba(124,74,45,.65)",lw*0.8);
+    holeLine(ctx,0.42*u,0.28*u,-0.2*u,0.78*u,"rgba(124,74,45,.65)",lw*0.8);
+    holeCirc(ctx,-0.42*u,-0.18*u,0.42*u,p[0],ink,lw);
+    holeCirc(ctx,0.42*u,-0.18*u,0.42*u,p[1],ink,lw);
+    holeCirc(ctx,0,-0.55*u,0.5*u,p[0],ink,lw);
+    holeCirc(ctx,0,-1.05*u,0.15*u,"#e11d48",ink,lw*0.7);
+    holeCirc(ctx,-0.18*u,-0.68*u,0.07*u,"#ffffff",null,0);
+    holeCirc(ctx,0.2*u,-0.4*u,0.07*u,"#e83e7a",null,0);
+    holeCirc(ctx,-0.45*u,-0.25*u,0.07*u,"#38bdf8",null,0);
+  }else if(kind==="palm"){
+    ctx.beginPath();
+    ctx.moveTo(-0.1*u,1.0*u);
+    ctx.quadraticCurveTo(0.05*u,0.1*u,0.28*u,-0.55*u);
+    ctx.strokeStyle=p[1]; ctx.lineWidth=u*0.3; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-0.1*u,1.0*u);
+    ctx.quadraticCurveTo(0.05*u,0.1*u,0.28*u,-0.55*u);
+    ctx.strokeStyle="rgba(91,58,41,.55)"; ctx.lineWidth=lw; ctx.stroke();
+    for(i=0;i<6;i++){
+      var pa=Math.PI*(0.05+i*0.18);
+      var px2=0.28*u+Math.cos(pa)*1.05*u, py2=-0.55*u-Math.sin(pa)*0.75*u+0.35*u;
+      ctx.beginPath();
+      ctx.moveTo(0.28*u,-0.55*u);
+      ctx.quadraticCurveTo(0.28*u+Math.cos(pa)*0.7*u,-0.55*u-Math.sin(pa)*0.85*u,px2,py2);
+      ctx.strokeStyle=p[0]; ctx.lineWidth=u*0.17; ctx.stroke();
+    }
+    holeCirc(ctx,0.08*u,-0.42*u,0.17*u,"#7c4a2d",ink,lw*0.7);
+    holeCirc(ctx,0.48*u,-0.4*u,0.17*u,"#7c4a2d",ink,lw*0.7);
+    holeEll(ctx,-0.1*u,1.0*u,0.62*u,0.16*u,0,"#f3ddba",ink,lw*0.7);
+  }else if(kind==="boat"){
+    holeLine(ctx,0,-1.05*u,0,0.45*u,"#7c4a2d",lw*1.3);
+    holePoly(ctx,[0.06*u,-1.0*u,0.06*u,0.3*u,0.85*u,0.3*u],p[0],ink,lw);
+    holePoly(ctx,[-0.06*u,-0.82*u,-0.06*u,0.3*u,-0.68*u,0.3*u],p[1],ink,lw);
+    holePoly(ctx,[0,-1.18*u,0.42*u,-1.05*u,0,-0.92*u],p[1],ink,lw*0.7);
+    holePoly(ctx,[-0.95*u,0.42*u,0.95*u,0.42*u,0.68*u,0.92*u,-0.68*u,0.92*u],p[1],ink,lw);
+    holeLine(ctx,-0.8*u,0.66*u,0.8*u,0.66*u,"rgba(255,255,255,.8)",lw);
+    ctx.beginPath();
+    ctx.arc(-0.55*u,1.02*u,0.3*u,Math.PI,0);
+    ctx.arc(0.05*u,1.02*u,0.3*u,Math.PI,0);
+    ctx.arc(0.65*u,1.02*u,0.3*u,Math.PI,0);
+    ctx.strokeStyle="#bfe9ff"; ctx.lineWidth=lw*1.1; ctx.stroke();
+  }else if(kind==="lighthouse"){
+    holePoly(ctx,[-0.52*u,0.98*u,-0.34*u,-0.5*u,0.34*u,-0.5*u,0.52*u,0.98*u],p[0],ink,lw);
+    holePoly(ctx,[-0.47*u,0.55*u,-0.42*u,0.08*u,0.42*u,0.08*u,0.47*u,0.55*u],p[1],ink,lw*0.7);
+    holePoly(ctx,[-0.38*u,-0.18*u,-0.35*u,-0.5*u,0.35*u,-0.5*u,0.38*u,-0.18*u],p[1],ink,lw*0.7);
+    holeRR(ctx,-0.46*u,-0.68*u,0.92*u,0.2*u,0.07*u); holeShape(ctx,"#24357a",ink,lw*0.8);
+    holeRR(ctx,-0.3*u,-1.02*u,0.6*u,0.36*u,0.07*u); holeShape(ctx,"#ffe9a8",ink,lw);
+    holeCirc(ctx,0,-0.84*u,0.13*u,"#f5c04e",ink,lw*0.6);
+    holePoly(ctx,[-0.44*u,-1.02*u,0,-1.38*u,0.44*u,-1.02*u],p[1],ink,lw);
+    holeRR(ctx,-0.15*u,0.62*u,0.3*u,0.36*u,0.13*u); holeShape(ctx,"#24357a",ink,lw*0.7);
+    holeEll(ctx,-0.55*u,1.0*u,0.45*u,0.16*u,0,"#8d99ae",ink,lw*0.7);
+    holeEll(ctx,0.55*u,1.0*u,0.45*u,0.16*u,0,"#8d99ae",ink,lw*0.7);
   }
   ctx.restore();
 }
@@ -7491,10 +8041,28 @@ function holeDrawObject(ctx,kind,v,r,x,y,rot,shadow){
    net (turquoise pour Flo, rose pour Maéva) qui montre sa taille,
    fin liseré blanc pour ressortir sur la carte, reflets qui tournent
    doucement sur le bord et tourbillon d'aspiration à l'intérieur. */
-function holeDrawHole(ctx,x,y,r,name,isMe,t,scale){
+function holeDrawHole(ctx,x,y,r,name,isMe,t,scale,fx){
   var color=holeColor(name);
   ctx.save();
   ctx.lineJoin="round"; ctx.lineCap="round";
+  /* Anneaux des bonus actifs : bouclier violet, vitesse dorée */
+  if(fx&&fx.shield){
+    ctx.beginPath();
+    ctx.arc(x,y,r*1.2,0,6.283);
+    ctx.strokeStyle="rgba(167,139,250,.95)";
+    ctx.lineWidth=Math.max(3,r*0.09);
+    ctx.setLineDash([r*0.32,r*0.2]);
+    ctx.lineDashOffset=-t/28;
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  if(fx&&fx.speed){
+    ctx.strokeStyle="rgba(245,192,78,.9)";
+    ctx.lineWidth=Math.max(2.5,r*0.07);
+    for(var s2=0;s2<3;s2++){
+      var sa=t/240+s2*2.094;
+      ctx.beginPath(); ctx.arc(x,y,r*1.14,sa,sa+0.8); ctx.stroke();
+    }
+  }
   holeEll(ctx,x,y+r*0.14,r*1.04,r*0.94,0,"rgba(3,5,20,.45)",null,0);
   holeCirc(ctx,x,y,r,"#ffffff",null,0);
   holeCirc(ctx,x,y,r*0.965,color,null,0);
@@ -7537,6 +8105,166 @@ function holeDrawHole(ctx,x,y,r,name,isMe,t,scale){
   ctx.fillText(label,x,ly+bh/2+1/(scale||1));
   ctx.restore();
 }
+/* Bonus qui brillent sur la carte, icônes vectorielles nettes */
+function holeDrawBonus(ctx,b,t){
+  var def=HOLE_BONUS[b.kind]||HOLE_BONUS.speed;
+  var bob=Math.sin(t/320+b.id*1.7)*5;
+  var x=b.x, y=b.y+bob, u=26;
+  ctx.save();
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  holeEll(ctx,x,b.y+u*0.95,u*0.8,u*0.22,0,"rgba(5,8,28,.30)",null,0);
+  var pulse=1+0.1*Math.sin(t/260+b.id);
+  ctx.beginPath(); ctx.arc(x,y,u*1.28*pulse,0,6.283);
+  ctx.strokeStyle=def.color; ctx.globalAlpha=0.55;
+  ctx.lineWidth=4; ctx.stroke(); ctx.globalAlpha=1;
+  holeCirc(ctx,x,y,u,"rgba(7,11,32,.92)",def.color,5);
+  var ink="rgba(18,24,58,.92)";
+  if(b.kind==="speed"){
+    holePoly(ctx,[4,-19,-11,3,-2,3,-5,19,12,-4,2,-4],def.color,ink,2.4);
+  }else if(b.kind==="magnet"){
+    ctx.beginPath(); ctx.arc(x,y-3,12,Math.PI,0);
+    ctx.strokeStyle="#e05252"; ctx.lineWidth=11; ctx.stroke();
+    ctx.fillStyle="#e05252";
+    ctx.fillRect(x-17.5,y-3,11,13); ctx.fillRect(x+6.5,y-3,11,13);
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(x-17.5,y+4,11,7); ctx.fillRect(x+6.5,y+4,11,7);
+    ctx.strokeStyle=ink; ctx.lineWidth=2;
+    ctx.strokeRect(x-17.5,y-3,11,14); ctx.strokeRect(x+6.5,y-3,11,14);
+  }else if(b.kind==="grow"){
+    holePoly(ctx,[0,-19,13,-4,6,-4,6,17,-6,17,-6,-4,-13,-4],
+      def.color,ink,2.4);
+  }else if(b.kind==="time"){
+    holeCirc(ctx,x,y,16,"#ffffff",ink,2.6);
+    holeLine(ctx,x,y,x,y-10,"#24357a",3.4);
+    holeLine(ctx,x,y,x+8,y+4,"#24357a",3.4);
+    holeCirc(ctx,x,y,2.6,def.color,ink,1.6);
+  }else if(b.kind==="shield"){
+    ctx.beginPath();
+    ctx.moveTo(x,y-19);
+    ctx.quadraticCurveTo(x+15,y-13,x+14,y-2);
+    ctx.quadraticCurveTo(x+13,y+12,x,y+19);
+    ctx.quadraticCurveTo(x-13,y+12,x-14,y-2);
+    ctx.quadraticCurveTo(x-15,y-13,x,y-19);
+    ctx.closePath(); holeShape(ctx,def.color,ink,2.6);
+    ctx.beginPath();
+    ctx.moveTo(x-7,y); ctx.lineTo(x-2,y+6); ctx.lineTo(x+8,y-6);
+    ctx.strokeStyle="#ffffff"; ctx.lineWidth=4; ctx.stroke();
+  }
+  /* Petites étincelles */
+  ctx.fillStyle="#fff7e8";
+  for(var i=0;i<3;i++){
+    var a=t/500+i*2.094+b.id;
+    ctx.beginPath();
+    ctx.arc(x+Math.cos(a)*u*1.45,y+Math.sin(a)*u*1.45,2.6,0,6.283);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+/* Sol de chaque carte : fête, ville, parc, plage */
+function holeDrawGround(ctx,camX,camY,viewW,viewH,t){
+  var cell=325, gx, gy;
+  var gx0=Math.max(0,Math.floor(camX/cell)-1), gx1=Math.min(8,Math.ceil((camX+viewW)/cell)+1);
+  var gy0=Math.max(0,Math.floor(camY/cell)-1), gy1=Math.min(8,Math.ceil((camY+viewH)/cell)+1);
+  function checker(alpha){
+    for(gx=gx0;gx<gx1;gx++) for(gy=gy0;gy<gy1;gy++){
+      if((gx+gy)%2===0){
+        ctx.fillStyle="rgba(255,255,255,"+alpha+")";
+        ctx.fillRect(gx*cell,gy*cell,cell,cell);
+      }
+    }
+  }
+  if(hole.map==="ville"){
+    ctx.fillStyle="#2b3658"; ctx.fillRect(0,0,HOLE_WORLD,HOLE_WORLD);
+    checker(0.05);
+    /* Rues */
+    ctx.fillStyle="#161e36";
+    for(gx=gx0;gx<=gx1;gx++) ctx.fillRect(gx*cell-48,0,96,HOLE_WORLD);
+    for(gy=gy0;gy<=gy1;gy++) ctx.fillRect(0,gy*cell-48,HOLE_WORLD,96);
+    /* Lignes au milieu des rues */
+    ctx.strokeStyle="rgba(245,192,78,.75)"; ctx.lineWidth=4;
+    ctx.setLineDash([30,34]);
+    for(gx=gx0;gx<=gx1;gx++){
+      ctx.beginPath(); ctx.moveTo(gx*cell,0); ctx.lineTo(gx*cell,HOLE_WORLD); ctx.stroke();
+    }
+    for(gy=gy0;gy<=gy1;gy++){
+      ctx.beginPath(); ctx.moveTo(0,gy*cell); ctx.lineTo(HOLE_WORLD,gy*cell); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    /* Passages piétons aux croisements visibles */
+    ctx.fillStyle="rgba(255,255,255,.55)";
+    for(gx=gx0;gx<=gx1;gx++) for(gy=gy0;gy<=gy1;gy++){
+      for(var k=-1;k<=1;k++){
+        ctx.fillRect(gx*cell-40,gy*cell+k*26-7,80,13);
+        ctx.fillRect(gx*cell+k*26-7,gy*cell-40,13,80);
+      }
+    }
+  }else if(hole.map==="parc"){
+    ctx.fillStyle="#1e6b43"; ctx.fillRect(0,0,HOLE_WORLD,HOLE_WORLD);
+    checker(0.06);
+    /* Allées sablées */
+    ctx.fillStyle="rgba(217,189,138,.85)";
+    for(gx=gx0;gx<=gx1;gx++) ctx.fillRect(gx*cell-28,0,56,HOLE_WORLD);
+    for(gy=gy0;gy<=gy1;gy++) ctx.fillRect(0,gy*cell-28,HOLE_WORLD,56);
+    ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=3;
+    ctx.setLineDash([22,26]);
+    for(gx=gx0;gx<=gx1;gx++){
+      ctx.beginPath(); ctx.moveTo(gx*cell,0); ctx.lineTo(gx*cell,HOLE_WORLD); ctx.stroke();
+    }
+    for(gy=gy0;gy<=gy1;gy++){
+      ctx.beginPath(); ctx.moveTo(0,gy*cell); ctx.lineTo(HOLE_WORLD,gy*cell); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    /* Mares */
+    HOLE_PONDS.forEach(function(pd){
+      if(pd.x+pd.rx<camX||pd.x-pd.rx>camX+viewW||pd.y+pd.ry<camY||pd.y-pd.ry>camY+viewH) return;
+      holeEll(ctx,pd.x,pd.y,pd.rx,pd.ry,0,"#2e9cca","rgba(217,189,138,.9)",10);
+      holeEll(ctx,pd.x-pd.rx*0.25,pd.y-pd.ry*0.3,pd.rx*0.45,pd.ry*0.32,0,"rgba(255,255,255,.22)",null,0);
+    });
+  }else if(hole.map==="plage"){
+    ctx.fillStyle="#eccf95"; ctx.fillRect(0,0,HOLE_WORLD,HOLE_WORLD);
+    checker(0.10);
+    /* Sable mouillé puis mer en haut de la carte */
+    ctx.fillStyle="#dfbd7f"; ctx.fillRect(0,560,HOLE_WORLD,90);
+    var grad=ctx.createLinearGradient(0,0,0,560);
+    grad.addColorStop(0,"#0f7fb8"); grad.addColorStop(1,"#35c4e8");
+    ctx.fillStyle=grad; ctx.fillRect(0,0,HOLE_WORLD,560);
+    /* Vagues qui bougent doucement */
+    ctx.strokeStyle="rgba(255,255,255,.65)"; ctx.lineWidth=5;
+    var off=(t/45)%130;
+    for(var wy=80;wy<540;wy+=82){
+      for(var wx=camX-160;wx<camX+viewW+160;wx+=130){
+        var sx=wx+((wy/82)%2)*65-off;
+        ctx.beginPath(); ctx.arc(sx,wy,34,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+      }
+    }
+    /* Écume au bord de l'eau */
+    ctx.fillStyle="rgba(255,255,255,.9)";
+    for(var fx2=camX-80;fx2<camX+viewW+80;fx2+=64){
+      ctx.beginPath();
+      ctx.arc(fx2+((t/60)%64),562,30,0,Math.PI);
+      ctx.fill();
+    }
+  }else{
+    /* Fête du Nouvel An : place de nuit, rues dorées */
+    ctx.fillStyle="#1a2a66"; ctx.fillRect(0,0,HOLE_WORLD,HOLE_WORLD);
+    checker(0.05);
+    ctx.strokeStyle="#101d4a"; ctx.lineWidth=40;
+    for(gx=gx0;gx<=gx1;gx++){
+      ctx.beginPath(); ctx.moveTo(gx*cell,0); ctx.lineTo(gx*cell,HOLE_WORLD); ctx.stroke();
+    }
+    for(gy=gy0;gy<=gy1;gy++){
+      ctx.beginPath(); ctx.moveTo(0,gy*cell); ctx.lineTo(HOLE_WORLD,gy*cell); ctx.stroke();
+    }
+    ctx.strokeStyle="rgba(245,192,78,.5)"; ctx.lineWidth=3; ctx.setLineDash([26,30]);
+    for(gx=gx0;gx<=gx1;gx++){
+      ctx.beginPath(); ctx.moveTo(gx*cell,0); ctx.lineTo(gx*cell,HOLE_WORLD); ctx.stroke();
+    }
+    for(gy=gy0;gy<=gy1;gy++){
+      ctx.beginPath(); ctx.moveTo(0,gy*cell); ctx.lineTo(HOLE_WORLD,gy*cell); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+}
 function holeDraw(t){
   var canvas=$("hole-canvas");
   if(!canvas||!hole) return;
@@ -7558,37 +8286,27 @@ function holeDraw(t){
   ctx.save();
   ctx.scale(scale,scale);
   ctx.translate(-camX,-camY);
-  /* Sol de la carte de fête */
-  ctx.fillStyle="#1a2a66";
-  ctx.fillRect(0,0,HOLE_WORLD,HOLE_WORLD);
-  var cell=325, gx, gy;
-  for(gx=0;gx<HOLE_WORLD/cell;gx++) for(gy=0;gy<HOLE_WORLD/cell;gy++){
-    if((gx+gy)%2===0){ ctx.fillStyle="rgba(255,255,255,.05)"; ctx.fillRect(gx*cell,gy*cell,cell,cell); }
-  }
-  ctx.strokeStyle="#101d4a"; ctx.lineWidth=40;
-  for(gx=0;gx<=HOLE_WORLD/cell;gx++){
-    ctx.beginPath(); ctx.moveTo(gx*cell,0); ctx.lineTo(gx*cell,HOLE_WORLD); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0,gx*cell); ctx.lineTo(HOLE_WORLD,gx*cell); ctx.stroke();
-  }
-  ctx.strokeStyle="rgba(245,192,78,.5)"; ctx.lineWidth=3; ctx.setLineDash([26,30]);
-  for(gx=0;gx<=HOLE_WORLD/cell;gx++){
-    ctx.beginPath(); ctx.moveTo(gx*cell,0); ctx.lineTo(gx*cell,HOLE_WORLD); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0,gx*cell); ctx.lineTo(HOLE_WORLD,gx*cell); ctx.stroke();
-  }
-  ctx.setLineDash([]);
+  holeDrawGround(ctx,camX,camY,viewW,viewH,t);
   hole.dots.forEach(function(d){
     if(d.x<camX-20||d.x>camX+viewW+20||d.y<camY-20||d.y>camY+viewH+20) return;
     ctx.globalAlpha=0.75; ctx.fillStyle=d.c;
     ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.283); ctx.fill();
   });
   ctx.globalAlpha=1;
+  /* Bonus qui brillent sur la carte */
+  hole.bonuses.forEach(function(b){
+    if(b.taken) return;
+    if(b.x<camX-70||b.x>camX+viewW+70||b.y<camY-70||b.y>camY+viewH+70) return;
+    holeDrawBonus(ctx,b,t);
+  });
   /* Objets nets dessinés en formes, les plus gros par-dessus */
   ctx.textAlign="center"; ctx.textBaseline="middle";
   var sorted=hole.sorted||hole.objects;
   sorted.forEach(function(o){
     if(o.eaten) return;
     if(o.x<camX-o.r*2||o.x>camX+viewW+o.r*2||o.y<camY-o.r*2||o.y>camY+viewH+o.r*2) return;
-    holeDrawObject(ctx,o.kind,o.v,o.r,o.x,o.y,o.rot,true);
+    var bornScale=o.bornAt?Math.min(1,0.35+0.65*(Date.now()-o.bornAt)/420):1;
+    holeDrawObject(ctx,o.kind,o.v,o.r*bornScale,o.x,o.y,o.rot,true);
   });
   /* Aspiration : l'objet tourne en spirale, rétrécit et plonge
      dans le trou noir (dessiné juste après, il passe dessous). */
@@ -7613,10 +8331,47 @@ function holeDraw(t){
     var k=1+0.07*Math.sin(Math.min(1,pl.t)*Math.PI);
     if(pl.byMe) mePulse=Math.max(mePulse,k); else remotePulse=Math.max(remotePulse,k);
   });
-  if(hole.remote&&hole.remote.seen){
-    holeDrawHole(ctx,hole.remote.dx,hole.remote.dy,hole.remote.r*remotePulse,holeOther(liveMyName),false,t,scale);
+  var nowD=Date.now();
+  if(hole.me.fx.magnetUntil>nowD&&hole.me.deadUntil<=nowD){
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(hole.me.x,hole.me.y,Math.max(270,hole.me.r*4.2),0,6.283);
+    ctx.strokeStyle="rgba(255,92,138,.45)"; ctx.lineWidth=4;
+    ctx.setLineDash([18,22]); ctx.lineDashOffset=-t/30;
+    ctx.stroke(); ctx.restore();
   }
-  holeDrawHole(ctx,hole.me.x,hole.me.y,hole.me.r*mePulse,liveMyName,true,t,scale);
+  function deadMarker(x,y,r,deadUntil,name){
+    var left=Math.max(1,Math.ceil((deadUntil-nowD)/1000));
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x,y,Math.max(34,r),0,6.283);
+    ctx.strokeStyle="rgba(255,255,255,.75)"; ctx.lineWidth=4;
+    ctx.setLineDash([12,12]); ctx.lineDashOffset=t/40; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.font="900 30px 'Baloo 2',sans-serif";
+    ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillStyle="#fff7e8";
+    ctx.strokeStyle="rgba(7,11,32,.85)"; ctx.lineWidth=6;
+    ctx.strokeText("🕳️ "+left,x,y);
+    ctx.fillText("🕳️ "+left,x,y);
+    ctx.font="900 17px Nunito, sans-serif";
+    ctx.strokeText(name+" réapparaît…",x,y+Math.max(34,r)+24);
+    ctx.fillText(name+" réapparaît…",x,y+Math.max(34,r)+24);
+    ctx.restore();
+  }
+  if(hole.remote&&hole.remote.seen){
+    if(hole.remote.deadUntil>nowD)
+      deadMarker(hole.remote.dx,hole.remote.dy,hole.remote.r,
+        hole.remote.deadUntil,holeOther(liveMyName));
+    else
+      holeDrawHole(ctx,hole.remote.dx,hole.remote.dy,hole.remote.r*remotePulse,
+        holeOther(liveMyName),false,t,scale,hole.remote.fx);
+  }
+  if(hole.me.deadUntil>nowD)
+    deadMarker(hole.me.x,hole.me.y,hole.me.r,hole.me.deadUntil,liveMyName);
+  else
+    holeDrawHole(ctx,hole.me.x,hole.me.y,hole.me.r*mePulse,liveMyName,true,t,scale,
+      {shield:hole.me.fx.shieldUntil>nowD,speed:hole.me.fx.speedUntil>nowD,
+       magnet:hole.me.fx.magnetUntil>nowD});
   /* Anneau coloré et traits d'aspiration autour du trou */
   for(var q=holePulses.length-1;q>=0;q--){
     var pl2=holePulses[q];
@@ -7649,7 +8404,7 @@ function holeDraw(t){
     p.t+=0.02;
     ctx.save();
     ctx.globalAlpha=Math.max(0,1-p.t);
-    ctx.font="900 30px 'Baloo 2',sans-serif";
+    ctx.font="900 "+(p.big?34:30)+"px 'Baloo 2',sans-serif";
     ctx.fillStyle="#f5c04e";
     ctx.strokeStyle="rgba(7,11,32,.8)"; ctx.lineWidth=5;
     ctx.strokeText(p.text,p.x,p.y-p.t*64);
@@ -7657,7 +8412,7 @@ function holeDraw(t){
     ctx.restore();
     if(p.t>=1) holePopups.splice(j,1);
   }
-  ctx.strokeStyle="#f5c04e"; ctx.lineWidth=8;
+  ctx.strokeStyle=holeMapDef(hole.map).border; ctx.lineWidth=8;
   ctx.strokeRect(4,4,HOLE_WORLD-8,HOLE_WORLD-8);
   ctx.restore();
   /* Mini-carte */
@@ -7674,9 +8429,14 @@ function holeDraw(t){
     ctx.fillStyle=color; ctx.fill();
     ctx.strokeStyle="#fff"; ctx.lineWidth=1.6; ctx.stroke();
   }
+  hole.bonuses.forEach(function(b){
+    if(!b.taken) miniDot(b.x,b.y,"#f5c04e",3);
+  });
   if(hole.remote&&hole.remote.seen)
-    miniDot(hole.remote.dx,hole.remote.dy,holeColor(holeOther(liveMyName)),5);
-  miniDot(hole.me.x,hole.me.y,holeColor(liveMyName),6);
+    miniDot(hole.remote.dx,hole.remote.dy,
+      hole.remote.deadUntil>Date.now()?"#9aa3b2":holeColor(holeOther(liveMyName)),5);
+  miniDot(hole.me.x,hole.me.y,
+    hole.me.deadUntil>Date.now()?"#9aa3b2":holeColor(liveMyName),6);
   ctx.restore();
 }
 function holeLoopStart(){
@@ -7697,44 +8457,83 @@ function holeLoopStop(){
   if(holeRaf) cancelAnimationFrame(holeRaf);
   holeRaf=null;
 }
+function holeApplyRemote(data){
+  if(!hole.remote){
+    var sp=holeSpawn(holeOther(liveMyName));
+    hole.remote=holeFreshPlayer(sp);
+    hole.duo=true;
+  }
+  hole.remote.seen=true;
+  if(typeof data.x==="number") hole.remote.x=data.x;
+  if(typeof data.y==="number") hole.remote.y=data.y;
+  if(typeof data.r==="number") hole.remote.r=data.r;
+  if(typeof data.score==="number") hole.remote.score=data.score;
+  if(typeof data.count==="number") hole.remote.count=data.count;
+  if(typeof data.eatenPlayers==="number")
+    hole.remote.eatenPlayers=data.eatenPlayers;
+  if(data.fx){
+    hole.remote.fx.shield=!!data.fx.shield;
+    hole.remote.fx.speed=!!data.fx.speed;
+    hole.remote.fx.magnet=!!data.fx.magnet;
+  }
+  if(typeof data.deadIn==="number"){
+    hole.remote.deadUntil=data.deadIn>0?Date.now()+data.deadIn:0;
+  }
+  if(typeof data.endAt==="number"&&data.endAt>hole.endAt)
+    hole.endAt=data.endAt;
+}
 function holeHandleData(data){
   if(data.type==="hole-start"){
     if(typeof data.seed!=="number") return;
-    var duration=[60,90,120].indexOf(data.duration)>=0?data.duration:90;
+    var duration=[120,180,300].indexOf(data.duration)>=0?data.duration:180;
     var startAt=typeof data.startAt==="number"?data.startAt:Date.now()+700;
+    var mapId=HOLE_MAPS[data.map]?data.map:"fete";
     showGame("trou",false);
-    holeStartLocal(data.seed,duration,startAt,true,
-      Array.isArray(data.eaten)?data.eaten:null);
-    liveAddChat("",liveRemoteName+" a lancé une partie de trou noir 🕳️","system");
+    holeStartLocal(data.seed,duration,startAt,true,{
+      map:mapId,
+      eaten:Array.isArray(data.eaten)?data.eaten:null,
+      bonuses:Array.isArray(data.bonuses)?data.bonuses:null,
+      endAt:typeof data.endAt==="number"?data.endAt:null});
+    liveAddChat("",liveRemoteName+" a lancé une partie de trou noir sur la carte "
+      +holeMapDef(mapId).name+" "+holeMapDef(mapId).icon,"system");
     return;
   }
   if(!hole) return;
   if(data.type==="hole-eat"){
     var obj=hole.objects[data.id];
-    if(obj&&!obj.eaten) holeEat(obj,false);
-    if(hole.remote){
-      hole.remote.seen=true;
-      if(typeof data.score==="number") hole.remote.score=data.score;
-      if(typeof data.count==="number") hole.remote.count=data.count;
-      if(typeof data.r==="number") hole.remote.r=data.r;
-      if(typeof data.x==="number") hole.remote.x=data.x;
-      if(typeof data.y==="number") hole.remote.y=data.y;
+    if(obj&&!obj.eaten) holeEat(obj,false,data.respawnAt);
+    holeApplyRemote(data);
+    holeHud();
+    return;
+  }
+  if(data.type==="hole-bonus"){
+    holeBonusPickup(hole.bonuses[data.id],false,data.respawnAt,data.endAt);
+    holeApplyRemote(data);
+    holeHud();
+    return;
+  }
+  if(data.type==="hole-eat-player"){
+    holeApplyRemote(data);
+    holeEatenByRemote(data);
+    holeHud();
+    return;
+  }
+  if(data.type==="hole-eat-blocked"){
+    /* L'autre avait un bouclier : on annule les points gagnés */
+    if(hole.pendingEat){
+      hole.me.score=hole.pendingEat.score;
+      hole.me.r=hole.pendingEat.r;
+      hole.me.eatenPlayers=hole.pendingEat.eatenPlayers;
+      hole.pendingEat=null;
     }
+    if(hole.remote) hole.remote.deadUntil=0;
+    holeBanner("🛡️ "+holeOther(liveMyName)+" avait un bouclier, impossible de l’avaler !");
+    holeSendState(false);
     holeHud();
     return;
   }
   if(data.type==="hole-state"||data.type==="hole-finish"){
-    if(!hole.remote){
-      var sp=holeSpawn(holeOther(liveMyName));
-      hole.remote={x:sp.x,y:sp.y,dx:sp.x,dy:sp.y,r:24,score:0,count:0,seen:false};
-      hole.duo=true;
-    }
-    hole.remote.seen=true;
-    if(typeof data.x==="number") hole.remote.x=data.x;
-    if(typeof data.y==="number") hole.remote.y=data.y;
-    if(typeof data.r==="number") hole.remote.r=data.r;
-    if(typeof data.score==="number") hole.remote.score=data.score;
-    if(typeof data.count==="number") hole.remote.count=data.count;
+    holeApplyRemote(data);
     holeHud();
     if(data.type==="hole-finish"&&hole.phase==="playing") holeFinish(false);
   }
@@ -7742,21 +8541,30 @@ function holeHandleData(data){
 function holeSyncOnConnect(){
   holeRender();
   if(hole&&hole.phase==="playing"&&liveConnected){
-    var eaten=[];
+    var eaten=[], taken=[];
     hole.objects.forEach(function(o){ if(o.eaten) eaten.push(o.id); });
+    hole.bonuses.forEach(function(b){ if(b.taken) taken.push(b.id); });
     liveSend({type:"hole-start",seed:hole.seed,duration:hole.duration,
-      startAt:hole.startAt,eaten:eaten});
+      startAt:hole.startAt,map:hole.map,eaten:eaten,bonuses:taken,
+      endAt:hole.endAt});
     hole.duo=true;
     if(!hole.remote){
       var sp=holeSpawn(holeOther(liveMyName));
-      hole.remote={x:sp.x,y:sp.y,dx:sp.x,dy:sp.y,r:24,score:0,count:0,seen:false};
+      hole.remote=holeFreshPlayer(sp);
     }
     holeSendState(false);
   }
 }
+document.querySelectorAll("[data-hole-map]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    holeMapChoice=btn.getAttribute("data-hole-map")||"fete";
+    holeMapUi();
+    beep(740,0.1);
+  });
+});
 document.querySelectorAll("[data-hole-time]").forEach(function(btn){
   btn.addEventListener("click",function(){
-    holeDurationChoice=parseInt(btn.getAttribute("data-hole-time"),10)||90;
+    holeDurationChoice=parseInt(btn.getAttribute("data-hole-time"),10)||180;
     document.querySelectorAll("[data-hole-time]").forEach(function(b){
       b.classList.toggle("on",b===btn);
     });
